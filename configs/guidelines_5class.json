@@ -1,0 +1,40 @@
+{
+  "basis": "Research summaries of AHA/ACCF/HRS recommendations for ECG standardization and interpretation (Parts II–VI). The project J+40 and T amplitude bins are descriptive probe thresholds.",
+  "anatomical_lead_groups": {
+    "inferior": ["II", "III", "AVF"],
+    "high_lateral": ["I", "AVL"],
+    "lateral": ["I", "AVL", "V5", "V6"],
+    "septal": ["V1", "V2"],
+    "anterior": ["V3", "V4"],
+    "anteroseptal": ["V1", "V2", "V3", "V4"],
+    "right_precordial": ["V1", "V2"],
+    "posterior_reciprocal": ["V1", "V2", "V3"]
+  },
+  "cards": {
+    "NORM": {
+      "name": "Normal ECG",
+      "interpretation": "Describe the normal classification. State rate or rhythm only if supplied. Omit abnormal lead and wave findings.",
+      "source": "https://doi.org/10.1161/CIRCULATIONAHA.106.180201"
+    },
+    "MI": {
+      "name": "Myocardial Infarction",
+      "interpretation": "Localize only when supported by contiguous case lead evidence. ST deviation and T inversion can support a pattern. Acuity, coronary culprit and pathologic Q waves require separate evidence. V1–V3 can show reciprocal posterior findings.",
+      "source": "https://doi.org/10.1161/CIRCULATIONAHA.108.191098"
+    },
+    "STTC": {
+      "name": "ST/T Change",
+      "interpretation": "Describe supported ST elevation/depression and T polarity per lead. Repolarization changes may be primary or secondary to ventricular conduction abnormalities or hypertrophy. Assign a cause only when independently supported.",
+      "source": "https://doi.org/10.1161/CIRCULATIONAHA.108.191096"
+    },
+    "CD": {
+      "name": "Conduction Disturbance",
+      "interpretation": "Use QRS duration and measured morphology to describe intraventricular conduction. Bundle-branch and AV block subtypes require their defining morphology or PR/atrial evidence. Rate and QRS duration alone are insufficient.",
+      "source": "https://doi.org/10.1161/CIRCULATIONAHA.108.191095"
+    },
+    "HYP": {
+      "name": "Hypertrophy",
+      "interpretation": "Ventricular hypertrophy includes LVH and RVH. Report Sokolow–Lyon voltage |S(V1)| + max(R(V5), R(V6)) if supplied with high confidence. Describe ST-T strain only when supported. RVH requires separate right-precordial and axis evidence. Voltage alone cannot establish an anatomical diagnosis.",
+      "source": "https://doi.org/10.1161/CIRCULATIONAHA.108.191097"
+    }
+  }
+}

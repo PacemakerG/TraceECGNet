@@ -56,3 +56,18 @@
   - `TraceNet w/o Hard-Neg`：定位 `R@1 = 0.5426`, 部位匹配`@3 = 0.6409`, 跨部位误召`@3 = 0.0519 (5.19%)`。
   - **`TraceNet 128-d Full (XResNet)`**：全量 `R@1 = 0.6474`, 定位 **`R@1 = 0.5612` (+11.83%)**, 部位匹配**`@3 = 0.6553` (+10.78%)**, 同大类跨部位误召**`@3 = 0.0395 (3.95%)`（较原生 FAISS 下降 74.9%）**。
   - 跨骨干 `Inception1D`：定位 `R@5 = 0.7774`, 跨部位误召`@3 = 0.0399 (3.99%)`。
+
+---
+
+## Phase 2：500Hz 软门控形态探针、校验器与 Fold 9 20 例 Dry-Run（完成于 2026-11-27 05:11）
+
+- **执行者**：Codex (`gpt-6.2-sol`, `xhigh`)；**主控审阅**：通过（全仓 47/47 `pytest` 通过，发现 3 处可在 Fold 9 优化后锁定再跑 Fold 10 的细节）。
+- **核心产出与环境验证**：
+  - 500Hz 探针 100% 覆盖 Fold 9（2,155 条）与 Fold 10（2,163 条）全量记录；
+  - ACC/AHA 5 类条件指南卡（`configs/guidelines_5class.json`）已锁定 `HYP = Hypertrophy`；
+  - 云端 `DeepSeek-V4.1-Flash`（`reasoning_effort="none"`, `temp=0.2`, JSON mode）Fold 9 20 例四组（`G1/G2/G6/G7`）实测 80/80 合法 JSON，G7 首轮通过 18/20、1 轮修复后 20/20 全过；全量 Fold 10 7 组预计成本约 `$3.29–$6.58`；
+  - 跨语言 `FacebookAI/xlm-roberta-large` 与本机离线 `mlx-community/Qwen2.5-7B-Instruct-4bit`（4.28 GB，SHA-256 校验通过）均已在 Apple M5 离线加载运行，本地 Qwen 解码速度 **21.10 tok/s**（峰值内存 5.09 GB）。
+- **主控审阅捕获的 3 项 Fold 9 调优项（在启动 Fold 10 盲测前修复并锁死）**：
+  1. 多病种 `allowed_leads` 原本取各病种 Top-4 无上限并集导致单病例多达 6–7 条导联，改为按 `prob × lead_score` 排序公平限额（单病种 ≤3、多病种 ≤4，`G2` 采用完全一致的公平限额）；
+  2. 形态学评测器原先用全 10s 均值比对局部窗测量，改为局部+全段一致性门控并与评测器对齐同一 500Hz 基准；
+  3. 明确纯 `NORM` 时 `morphological_findings = []`，提升本地 `Qwen2.5-7B` 严格 schema 通过率。
