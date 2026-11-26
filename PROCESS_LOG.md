@@ -34,3 +34,25 @@
     - Fold 9：Macro-AUC = **0.931043**, Macro-F1 = **0.755385**
     - Fold 10：Macro-AUC = **0.926167**, Macro-F1 = **0.740689**（NORM `0.9482/0.8565`, MI `0.9207/0.7158`, STTC `0.9359/0.7635`, CD `0.9209/0.7576`, HYP `0.9052/0.6101`）
 - **审阅结论**：不针对 Fold 10 调参（严守零测试集泄露铁律），两套冻结底座均达到 PTB-XL 公开基准水准，正式冻结进入 Phase 1。
+
+---
+
+## Phase 1：离线因果蒸馏、`TraceNet` 联合训练与 Table I / II（完成于 2026-11-27 04:43）
+
+- **执行者**：Codex (`gpt-6.2-sol`, `xhigh`)；**主控审阅**：通过（16/16 `pytest` 通过，耗时 2.52s；两张 `.tex` 表已验证 IEEEtran 编译通过）。
+- **核心防线确认**：
+  - `LeadStem` 严格 `groups=12` 逐导联独立卷积，单元测试确认跨导联梯度严格为 `0.0`；
+  - `TraceNet` 训练全程零接触 `configs/anatomical_leads.json`，通过 `lead_dist` 注意力瓶颈自然学习解剖导联定位；
+  - `XResNet1d101` 版 `TraceNet` 参数量 **2,425,944**，`Inception1D` 版 **2,409,560**，均在 Fold 9 早停锁定权重（Best Epoch 5），FAISS 索引严格仅入库 Train 17,104 条。
+- **Table I 核心实测（Fold 10，主底座 `XResNet1d101`）**：
+  - `Window-Gated IG (16-step)`：Deletion `0.6836`, Insertion `0.7000`, 解剖 `P@3 = 0.4777`, `R@4 = 0.3829`, `Any-Hit@3 = 0.8062`, 延迟 `103.16 ms (B=1)` / `104.38 ms (B=64)`。
+  - `Pure Window Causal Ablation`（因果教师上限）：Deletion `0.6632`, Insertion `0.7208`, `P@3 = 0.5117`, `R@4 = 0.4024`, `Any-Hit@3 = 0.8835`, 延迟 `39.47 ms (B=1)` / `29.61 ms (B=64)`。
+  - **`TraceNet Full (XResNet)`**：Deletion **`0.6702`**, Insertion **`0.7121`**, **`P@3 = 0.5498` (+7.21% vs Window-IG, +3.81% vs Pure Ablation)**, **`R@4 = 0.4121`**, **`Any-Hit@3 = 0.8886`**, 延迟 **`12.24 ms (B=1)` / `0.70 ms (B=64)`（较 Window-IG 批量提速 149×，较纯遮挡提速 42×）**。
+  - 消融验证：去掉 $\mathcal{L}_{\text{causal}}$ 后 Deletion 退化至 `0.6920`、`P@3` 跌至 `0.4764`；去掉 $\mathcal{L}_{\text{sub}}$ 后 `P@3` 跌至 `0.5346`、`Any-Hit@3` 跌至 `0.8656`。
+  - 跨骨干 `TraceNet Full (Inception1D)`：Deletion `0.6415`, **`P@3 = 0.5782`**, **`R@4 = 0.4485`**, **`Any-Hit@3 = 0.8992`**, `B=1` 延迟 `4.23 ms`。
+- **Table II 核心实测（Fold 10 查 Train 17,104 条 FAISS 库）**：
+  - `Frozen XResNet Global Feature + FAISS`：定位 `R@1 = 0.4429`, 部位匹配`@3 = 0.5475`, 同大类跨部位误召`@3 = 0.1573 (15.73%)`。
+  - `Simple Metric MLP + FAISS`：定位 `R@1 = 0.4464`, 部位匹配`@3 = 0.5549`, 跨部位误召`@3 = 0.1361 (13.61%)`。
+  - `TraceNet w/o Hard-Neg`：定位 `R@1 = 0.5426`, 部位匹配`@3 = 0.6409`, 跨部位误召`@3 = 0.0519 (5.19%)`。
+  - **`TraceNet 128-d Full (XResNet)`**：全量 `R@1 = 0.6474`, 定位 **`R@1 = 0.5612` (+11.83%)**, 部位匹配**`@3 = 0.6553` (+10.78%)**, 同大类跨部位误召**`@3 = 0.0395 (3.95%)`（较原生 FAISS 下降 74.9%）**。
+  - 跨骨干 `Inception1D`：定位 `R@5 = 0.7774`, 跨部位误召`@3 = 0.0399 (3.99%)`。

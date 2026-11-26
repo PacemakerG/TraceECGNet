@@ -1,0 +1,470 @@
+{
+  "cohort": {
+    "train": 17104,
+    "val": 2155,
+    "test": 2163,
+    "test_localized": 853
+  },
+  "overlap": {
+    "patient_id": {
+      "train/val": 0,
+      "train/test": 0,
+      "val/test": 0
+    },
+    "sha256_100hz": {
+      "train/val": 0,
+      "train/test": 0,
+      "val/test": 0
+    },
+    "sha256_500hz_dat": {
+      "train/val": 0,
+      "train/test": 0,
+      "val/test": 0
+    }
+  },
+  "runtime": {
+    "torch": "2.15.0",
+    "python": "3.11.15",
+    "chip": "Apple M5",
+    "device": "mps",
+    "dtype": "float32"
+  },
+  "model_lock": {
+    "locked_at": "2026-11-26T20:30:00.486410+00:00",
+    "checkpoints": {
+      "xresnet1d101_best.pt": "3044c50fbcc84b1b07892099a7312d896758b553a99bd602c9a5bd9997b16e7c",
+      "inception1d_best.pt": "fe090ed8a2cd41cb067eb588b18a3724fd91bca4c685a9bc21478fe66f67976a",
+      "tracenet_xresnet1d101_full.pt": "24580110d1aa2ff6eb850566c5f7cf3fd20c19803c1309f2204a187acdf719b4",
+      "tracenet_xresnet1d101_wo_sub.pt": "2b968e3b41bc2840b1a3341b81337407e9a27bc506a95ab67a7252299c4f1566",
+      "tracenet_xresnet1d101_wo_causal.pt": "1b271d3fc6e49ca5ceb0551d607ae73d227ffc97c8a021121bbd66a1d295253b",
+      "tracenet_xresnet1d101_wo_hardneg.pt": "28f69c0bde2eaea8ade8703ae5666809707476dcf88280044b86f39d12a9dab1",
+      "metric_mlp_xresnet1d101.pt": "97a4506bb7ab37591e82cfcf108d29b51be38b932cbcc5f73769547f2d44948b",
+      "tracenet_inception1d_full.pt": "ca46c1234091c18cc49197159f4a1834400a48159ad654bee5bfdcbd3bccecef"
+    },
+    "protocol": {
+      "configs/anatomical_leads.json": "796d460b5e65c0ca8e1c1a6be755d1511475884c6d28aa432e8b769234cfe517",
+      "src/backbones.py": "f148ce6740ae2313338cf8008231e2c67833b79c3a5705a86c88d6ed3f47fc53",
+      "src/dataset.py": "cb5cb360af87fdddd92b8f1fd6a3f0134aa170a5f0c5c5539ad137062b92aa61",
+      "src/evaluation.py": "2c51182f40e985114b737c542343b9eafe119970d4d500804dd0d40471db8ef1",
+      "src/causal_ablation.py": "e7f51cd8150c885c0923d3ffebb3a7217d5b0e17a883e28aa4271f4996d3a8cd",
+      "src/phase1_models.py": "4aed8a6a9145135e8e22401e4f653c5585a3fd71521e9f6c7da66f86b056363e",
+      "src/tracenet.py": "b69869a403db96ab1c6ef6ef08d19df277ee5aca1b5a4215e2afc51e730c1922",
+      "src/rag_index.py": "4acc21cf31d3b982148c36bd257fd72ace224d01533b193ba741d9dd051c280e",
+      "scripts/02_cache_causal_targets.py": "f8b04c1ca04f700b50832d77a8b99732b27c967d80ffe97588c844a04836ffdd",
+      "scripts/03_train_tracenet.py": "4fb8ea3a2d0f0ca0d0f8e145bcaeeaab96bfd57bcfe6abd50484856e0a760e6d",
+      "scripts/04_eval_table1_table2.py": "cece612ec41853a8b11b034bdf329bf4c072255b0586d6ed2d1d82f565a7554e"
+    },
+    "inputs": {
+      "data/cache/ptbxl_metadata.csv": "04c601dd85e2778898b3bcd528ac978fff07fde7b989f8b32fa155103a8a7b35",
+      "data/cache/scaler_stats.json": "a4a04f075fa8e32a3072264e8ad7c754d654018c1e2a56680d95a1d27fa7e233",
+      "data/ptbxl/scp_statements.csv": "ad05b0b1fcae83bb1230755ad9cfc7c96f303feddc08a4a9ad5bdc9ca63bac8f",
+      "data/cache/frozen_xresnet1d101_outputs_train.npz": "bd8dd7b9b19468f16f4fcd4d82ba325439960e4c7b43c09b40b5438cccb48c4e",
+      "data/cache/causal_targets_xresnet1d101_train.npz": "67515856828ca2ccaac556b50700903792c23c7cc0eafe307763a3a86ee32b01",
+      "data/cache/frozen_xresnet1d101_outputs_val.npz": "8abe35d771df9a8b7e1271c6ef88d0c363807ecb7dabfbbe4c4f9ae785fc5f80",
+      "data/cache/causal_targets_xresnet1d101_val.npz": "3214b2db97b339ea967d97acc90093447061a57f993f69f90199f6e43ff07415",
+      "data/cache/frozen_inception1d_outputs_train.npz": "f3e1132cd6550b1d4a4f8d0ab455d7a4c0d8bc268be727910c7c115269909647",
+      "data/cache/causal_targets_inception1d_train.npz": "3e45bf870558043c6c767211de17ee2bbac545fa77b4f6726a43354465409009",
+      "data/cache/frozen_inception1d_outputs_val.npz": "109cdaebb115e7da815257e064e357423fd49d091fa2de5b0734ed10d29ab5aa",
+      "data/cache/causal_targets_inception1d_val.npz": "9a337785dda99f57192c12580f547fa37959e8ea742c0f10144cc16551a81d4a"
+    },
+    "runtime": {
+      "torch": "2.15.0",
+      "python": "3.11.15",
+      "chip": "Apple M5",
+      "device": "mps",
+      "dtype": "float32"
+    },
+    "fit_folds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "selection_fold": 9,
+    "final_fold": 10
+  },
+  "backbones": {
+    "xresnet1d101": {
+      "positive_abnormal_pairs": 2100,
+      "records_with_positive_abnormal": 1232,
+      "pairs_by_class": {
+        "NORM": 0,
+        "MI": 696,
+        "STTC": 580,
+        "CD": 512,
+        "HYP": 312
+      },
+      "fold9_probability_thresholds": {
+        "NORM": 0.5261770486831665,
+        "MI": 0.2112039178609848,
+        "STTC": 0.39814338088035583,
+        "CD": 0.35532018542289734,
+        "HYP": 0.2672432065010071
+      },
+      "unique_nonidentity_curve_interventions": 235343
+    },
+    "inception1d": {
+      "positive_abnormal_pairs": 1915,
+      "records_with_positive_abnormal": 1139,
+      "pairs_by_class": {
+        "NORM": 0,
+        "MI": 520,
+        "STTC": 627,
+        "CD": 418,
+        "HYP": 350
+      },
+      "fold9_probability_thresholds": {
+        "NORM": 0.5380670428276062,
+        "MI": 0.3114349842071533,
+        "STTC": 0.2681000828742981,
+        "CD": 0.3671875298023224,
+        "HYP": 0.21143482625484467
+      },
+      "unique_nonidentity_curve_interventions": 43804
+    }
+  },
+  "localization_pairs": 1080,
+  "protocol": {
+    "curves": "Macro-average over locked predicted-positive abnormal pairs, raw probabilities, normalized trapezoids.",
+    "localization": "Union of mapped lead sets per ground-truth superclass, average classes within each localized record.",
+    "gradients": "Logit gradient with L1 time reduction and 16 IG midpoints. Window IG keeps the outside signal intact.",
+    "latency": "All five class attributions including frozen forward, standardized inputs already on MPS, CPU result.",
+    "latency_warmup": 5,
+    "latency_repeats": 10,
+    "latency_seed": 42
+  },
+  "rows": [
+    {
+      "backbone": "xresnet1d101",
+      "method": "1D Input×Grad (Grad-CAM proxy)",
+      "deletion_auc": 0.6838150473845945,
+      "insertion_auc": 0.7001896153985419,
+      "precision_at_3": 0.48189396899830667,
+      "recall_at_4": 0.38798684381920057,
+      "any_hit_at_3": 0.8112543962485346,
+      "ms_per_sample_batch_1": 29.652554099448025,
+      "ms_per_sample_batch_64": 5.723613021837082,
+      "deletion_curve": [
+        0.7185690931762968,
+        0.702408211696006,
+        0.6950429361597413,
+        0.6889993616122575,
+        0.6848687521155391,
+        0.6814956710771436,
+        0.6792021540108891,
+        0.675842535699762,
+        0.673495405243621,
+        0.6716823983210183,
+        0.6711932580456847,
+        0.675533592505824,
+        0.6934634910789984
+      ],
+      "insertion_curve": [
+        0.6934634910789984,
+        0.6747089428827167,
+        0.6819980541031275,
+        0.6874754363564508,
+        0.6930910003114314,
+        0.6982040528101581,
+        0.7021722756432636,
+        0.7054691582705294,
+        0.7093500091703165,
+        0.7120507371993292,
+        0.7148923763561816,
+        0.7168470495513507,
+        0.7185690931762968
+      ]
+    },
+    {
+      "backbone": "xresnet1d101",
+      "method": "Vanilla IG (16-step)",
+      "deletion_auc": 0.684058154476437,
+      "insertion_auc": 0.6994782091691234,
+      "precision_at_3": 0.46886804741435456,
+      "recall_at_4": 0.38231553518775063,
+      "any_hit_at_3": 0.8028526768268853,
+      "ms_per_sample_batch_1": 102.84424999845214,
+      "ms_per_sample_batch_64": 83.37941770778343,
+      "deletion_curve": [
+        0.7185690931762968,
+        0.7033989650117499,
+        0.6958575822909673,
+        0.6903904237775575,
+        0.6858427999771777,
+        0.6819770452486618,
+        0.6792451605839389,
+        0.6765877024811648,
+        0.6735334964859344,
+        0.6707140522450209,
+        0.6701856364451704,
+        0.6749486970422524,
+        0.6934634910789984
+      ],
+      "insertion_curve": [
+        0.6934634910789984,
+        0.6745129902217359,
+        0.6810522665526896,
+        0.6862656497848886,
+        0.6923655769477288,
+        0.6966910104134253,
+        0.7010590730820383,
+        0.7049028318552744,
+        0.7083480515366509,
+        0.7116223988149847,
+        0.7141553857958033,
+        0.7167469828966118,
+        0.7185690931762968
+      ]
+    },
+    {
+      "backbone": "xresnet1d101",
+      "method": "Window-Gated IG (16-step)",
+      "deletion_auc": 0.6836026032322958,
+      "insertion_auc": 0.6999923426194471,
+      "precision_at_3": 0.477660544483522,
+      "recall_at_4": 0.38290239947625654,
+      "any_hit_at_3": 0.8061742868307933,
+      "ms_per_sample_batch_1": 103.16456249565817,
+      "ms_per_sample_batch_64": 104.3844610031556,
+      "deletion_curve": [
+        0.7185690931762968,
+        0.7017038747313477,
+        0.6956244582789285,
+        0.6897134140524126,
+        0.686359587709109,
+        0.6818313633189315,
+        0.6791936891880773,
+        0.6750374372764713,
+        0.6730043346612227,
+        0.6704827583598949,
+        0.669817270384658,
+        0.6744467586988494,
+        0.6934634910789984
+      ],
+      "insertion_curve": [
+        0.6934634910789984,
+        0.6755565478209229,
+        0.6816695979024683,
+        0.687690897498812,
+        0.6925364037532182,
+        0.6971826189649957,
+        0.7015942293689365,
+        0.7052311713780676,
+        0.7082818721234798,
+        0.7121000254934743,
+        0.7147696546003932,
+        0.7172788004009497,
+        0.7185690931762968
+      ]
+    },
+    {
+      "backbone": "xresnet1d101",
+      "method": "Pure Window Causal Ablation",
+      "deletion_auc": 0.663219359360177,
+      "insertion_auc": 0.7208230797122307,
+      "precision_at_3": 0.5117233294255572,
+      "recall_at_4": 0.40244716043367823,
+      "any_hit_at_3": 0.8835482610394685,
+      "ms_per_sample_batch_1": 39.474129100563005,
+      "ms_per_sample_batch_64": 29.60612727811167,
+      "deletion_curve": [
+        0.7185690931762968,
+        0.6766485148171584,
+        0.6586538052062193,
+        0.6516192096986231,
+        0.6490433199277946,
+        0.6485147667197244,
+        0.6509606583700294,
+        0.6552224046080595,
+        0.661303577309563,
+        0.6648659244002331,
+        0.6677790783434396,
+        0.668004760793632,
+        0.6934634910789984
+      ],
+      "insertion_curve": [
+        0.6934634910789984,
+        0.6807715059337871,
+        0.6971602971355121,
+        0.7100376922672703,
+        0.7203734317883139,
+        0.7276952708122276,
+        0.732909567714447,
+        0.7364582619000049,
+        0.7386400106123515,
+        0.7374598584075769,
+        0.7340599822430384,
+        0.7282947856045905,
+        0.7185690931762968
+      ]
+    },
+    {
+      "backbone": "xresnet1d101",
+      "method": "TraceNet w/o L_sub",
+      "deletion_auc": 0.671040731633215,
+      "insertion_auc": 0.7117832057399025,
+      "precision_at_3": 0.5346489514133133,
+      "recall_at_4": 0.40759920846380376,
+      "any_hit_at_3": 0.8655724892536147,
+      "ms_per_sample_batch_1": 11.206108296755701,
+      "ms_per_sample_batch_64": 0.6620321610171231,
+      "deletion_curve": [
+        0.7185690931762968,
+        0.6943415375692504,
+        0.6803114173916124,
+        0.6712722728578817,
+        0.6654220484445492,
+        0.6614773007375854,
+        0.6597959857398555,
+        0.6595824063764442,
+        0.6599490791701135,
+        0.6606292897728937,
+        0.6629251065690602,
+        0.6707660428416871,
+        0.6934634910789984
+      ],
+      "insertion_curve": [
+        0.6934634910789984,
+        0.6798949096937265,
+        0.6949352056018654,
+        0.703966871237471,
+        0.7095707075759059,
+        0.7145221751999288,
+        0.718715489148384,
+        0.7211629401040929,
+        0.7227519030265865,
+        0.7231061490447749,
+        0.7240069987873237,
+        0.7227488273311229,
+        0.7185690931762968
+      ]
+    },
+    {
+      "backbone": "xresnet1d101",
+      "method": "TraceNet w/o L_causal",
+      "deletion_auc": 0.6919855682762516,
+      "insertion_auc": 0.6906696662334134,
+      "precision_at_3": 0.47635795232512684,
+      "recall_at_4": 0.3740352782556766,
+      "any_hit_at_3": 0.8601016021883547,
+      "ms_per_sample_batch_1": 11.3876249990426,
+      "ms_per_sample_batch_64": 0.6053919922123896,
+      "deletion_curve": [
+        0.7185690931762968,
+        0.7134113918280318,
+        0.7074687732188475,
+        0.7021081089015518,
+        0.6962147863741432,
+        0.6914259192418485,
+        0.6889047093937795,
+        0.6849597144233329,
+        0.6818721040036707,
+        0.6801665709203197,
+        0.6772794213997466,
+        0.6739990274821009,
+        0.6934634910789984
+      ],
+      "insertion_curve": [
+        0.6934634910789984,
+        0.6726173200121238,
+        0.6755790655421359,
+        0.679256772689876,
+        0.6821481490277108,
+        0.6841972880881457,
+        0.6881543042049522,
+        0.6916423439908596,
+        0.694820415306659,
+        0.6988299702462696,
+        0.7040323343943982,
+        0.7107417391701824,
+        0.7185690931762968
+      ]
+    },
+    {
+      "backbone": "xresnet1d101",
+      "method": "TraceNet (Ours Full)",
+      "deletion_auc": 0.6701701331746928,
+      "insertion_auc": 0.7121314329696109,
+      "precision_at_3": 0.5498241500586172,
+      "recall_at_4": 0.4121031534571971,
+      "any_hit_at_3": 0.8886283704572097,
+      "ms_per_sample_batch_1": 12.23566250409931,
+      "ms_per_sample_batch_64": 0.6985075515331118,
+      "deletion_curve": [
+        0.7185690931762968,
+        0.6942446535045192,
+        0.6802399061052572,
+        0.671102421553362,
+        0.6644929572833436,
+        0.6608357225358487,
+        0.6583970614522695,
+        0.6583651510129372,
+        0.6580119135053385,
+        0.6584440653629247,
+        0.6604863368063456,
+        0.6714051168465188,
+        0.6934634910789984
+      ],
+      "insertion_curve": [
+        0.6934634910789984,
+        0.6803188133009133,
+        0.6950510955318099,
+        0.7046106015890836,
+        0.7111863416114024,
+        0.7147695586723941,
+        0.7188671172765039,
+        0.7221133745106912,
+        0.7231266245068538,
+        0.7233820708450817,
+        0.7236723079922653,
+        0.7224629976706846,
+        0.7185690931762968
+      ]
+    },
+    {
+      "backbone": "inception1d",
+      "method": "TraceNet (Ours Full)",
+      "deletion_auc": 0.6414671119596576,
+      "insertion_auc": 0.6920000259469452,
+      "precision_at_3": 0.5782206591116331,
+      "recall_at_4": 0.4484968805455327,
+      "any_hit_at_3": 0.8991793669402111,
+      "ms_per_sample_batch_1": 4.229625000152737,
+      "ms_per_sample_batch_64": 0.8190634765924187,
+      "deletion_curve": [
+        0.6921523160940674,
+        0.6688756884408837,
+        0.6538396611258962,
+        0.6445039508051352,
+        0.6378868973829757,
+        0.6333207215746627,
+        0.6300233769088293,
+        0.6277352403457868,
+        0.6273808013263594,
+        0.6287764263201953,
+        0.6331597075412201,
+        0.6403769669334548,
+        0.6512994935269183
+      ],
+      "insertion_curve": [
+        0.6512994935269183,
+        0.6598642789240801,
+        0.672884122898204,
+        0.6850511602434882,
+        0.6934861641289671,
+        0.6999041206064797,
+        0.7027656976590736,
+        0.7053712295917867,
+        0.7059838559585514,
+        0.705229399366883,
+        0.7030892451733896,
+        0.6986451320019466,
+        0.6921523160940674
+      ]
+    }
+  ]
+}

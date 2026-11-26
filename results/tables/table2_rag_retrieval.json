@@ -1,0 +1,199 @@
+{
+  "cohort": {
+    "train": 17104,
+    "val": 2155,
+    "test": 2163,
+    "test_localized": 853
+  },
+  "overlap": {
+    "patient_id": {
+      "train/val": 0,
+      "train/test": 0,
+      "val/test": 0
+    },
+    "sha256_100hz": {
+      "train/val": 0,
+      "train/test": 0,
+      "val/test": 0
+    },
+    "sha256_500hz_dat": {
+      "train/val": 0,
+      "train/test": 0,
+      "val/test": 0
+    }
+  },
+  "runtime": {
+    "torch": "2.15.0",
+    "python": "3.11.15",
+    "chip": "Apple M5",
+    "device": "mps",
+    "dtype": "float32"
+  },
+  "model_lock": {
+    "locked_at": "2026-11-26T20:30:00.486410+00:00",
+    "checkpoints": {
+      "xresnet1d101_best.pt": "3044c50fbcc84b1b07892099a7312d896758b553a99bd602c9a5bd9997b16e7c",
+      "inception1d_best.pt": "fe090ed8a2cd41cb067eb588b18a3724fd91bca4c685a9bc21478fe66f67976a",
+      "tracenet_xresnet1d101_full.pt": "24580110d1aa2ff6eb850566c5f7cf3fd20c19803c1309f2204a187acdf719b4",
+      "tracenet_xresnet1d101_wo_sub.pt": "2b968e3b41bc2840b1a3341b81337407e9a27bc506a95ab67a7252299c4f1566",
+      "tracenet_xresnet1d101_wo_causal.pt": "1b271d3fc6e49ca5ceb0551d607ae73d227ffc97c8a021121bbd66a1d295253b",
+      "tracenet_xresnet1d101_wo_hardneg.pt": "28f69c0bde2eaea8ade8703ae5666809707476dcf88280044b86f39d12a9dab1",
+      "metric_mlp_xresnet1d101.pt": "97a4506bb7ab37591e82cfcf108d29b51be38b932cbcc5f73769547f2d44948b",
+      "tracenet_inception1d_full.pt": "ca46c1234091c18cc49197159f4a1834400a48159ad654bee5bfdcbd3bccecef"
+    },
+    "protocol": {
+      "configs/anatomical_leads.json": "796d460b5e65c0ca8e1c1a6be755d1511475884c6d28aa432e8b769234cfe517",
+      "src/backbones.py": "f148ce6740ae2313338cf8008231e2c67833b79c3a5705a86c88d6ed3f47fc53",
+      "src/dataset.py": "cb5cb360af87fdddd92b8f1fd6a3f0134aa170a5f0c5c5539ad137062b92aa61",
+      "src/evaluation.py": "2c51182f40e985114b737c542343b9eafe119970d4d500804dd0d40471db8ef1",
+      "src/causal_ablation.py": "e7f51cd8150c885c0923d3ffebb3a7217d5b0e17a883e28aa4271f4996d3a8cd",
+      "src/phase1_models.py": "4aed8a6a9145135e8e22401e4f653c5585a3fd71521e9f6c7da66f86b056363e",
+      "src/tracenet.py": "b69869a403db96ab1c6ef6ef08d19df277ee5aca1b5a4215e2afc51e730c1922",
+      "src/rag_index.py": "4acc21cf31d3b982148c36bd257fd72ace224d01533b193ba741d9dd051c280e",
+      "scripts/02_cache_causal_targets.py": "f8b04c1ca04f700b50832d77a8b99732b27c967d80ffe97588c844a04836ffdd",
+      "scripts/03_train_tracenet.py": "4fb8ea3a2d0f0ca0d0f8e145bcaeeaab96bfd57bcfe6abd50484856e0a760e6d",
+      "scripts/04_eval_table1_table2.py": "cece612ec41853a8b11b034bdf329bf4c072255b0586d6ed2d1d82f565a7554e"
+    },
+    "inputs": {
+      "data/cache/ptbxl_metadata.csv": "04c601dd85e2778898b3bcd528ac978fff07fde7b989f8b32fa155103a8a7b35",
+      "data/cache/scaler_stats.json": "a4a04f075fa8e32a3072264e8ad7c754d654018c1e2a56680d95a1d27fa7e233",
+      "data/ptbxl/scp_statements.csv": "ad05b0b1fcae83bb1230755ad9cfc7c96f303feddc08a4a9ad5bdc9ca63bac8f",
+      "data/cache/frozen_xresnet1d101_outputs_train.npz": "bd8dd7b9b19468f16f4fcd4d82ba325439960e4c7b43c09b40b5438cccb48c4e",
+      "data/cache/causal_targets_xresnet1d101_train.npz": "67515856828ca2ccaac556b50700903792c23c7cc0eafe307763a3a86ee32b01",
+      "data/cache/frozen_xresnet1d101_outputs_val.npz": "8abe35d771df9a8b7e1271c6ef88d0c363807ecb7dabfbbe4c4f9ae785fc5f80",
+      "data/cache/causal_targets_xresnet1d101_val.npz": "3214b2db97b339ea967d97acc90093447061a57f993f69f90199f6e43ff07415",
+      "data/cache/frozen_inception1d_outputs_train.npz": "f3e1132cd6550b1d4a4f8d0ab455d7a4c0d8bc268be727910c7c115269909647",
+      "data/cache/causal_targets_inception1d_train.npz": "3e45bf870558043c6c767211de17ee2bbac545fa77b4f6726a43354465409009",
+      "data/cache/frozen_inception1d_outputs_val.npz": "109cdaebb115e7da815257e064e357423fd49d091fa2de5b0734ed10d29ab5aa",
+      "data/cache/causal_targets_inception1d_val.npz": "9a337785dda99f57192c12580f547fa37959e8ea742c0f10144cc16551a81d4a"
+    },
+    "runtime": {
+      "torch": "2.15.0",
+      "python": "3.11.15",
+      "chip": "Apple M5",
+      "device": "mps",
+      "dtype": "float32"
+    },
+    "fit_folds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "selection_fold": 9,
+    "final_fold": 10
+  },
+  "protocol": {
+    "recall": "Per-query fraction of official diagnostic subclasses covered by the union of Top-k neighbors.",
+    "territory": "Fraction of Top-3 neighbors with overlap in at least one documented query territory within its superclass. Compound infarct territories are decomposed.",
+    "confusion": "Documented disjoint territories among neighbors sharing a localized query superclass. Unknown territories remain in the denominator and are reported separately."
+  },
+  "rows": [
+    {
+      "backbone": "xresnet1d101",
+      "method": "Random Retrieval",
+      "recall_at_1_all": 0.24726460163353364,
+      "recall_at_1_localized": 0.09818288393903869,
+      "recall_at_3_all": 0.4920866081060255,
+      "recall_at_3_localized": 0.25484564282923017,
+      "recall_at_5_all": 0.6141316073354909,
+      "recall_at_5_localized": 0.3795818679171551,
+      "territory_match_at_3": 0.10590074247753029,
+      "same_superclass_cross_territory_confusion_at_3": 0.2643856920684292,
+      "territory_match_pairs": 271,
+      "same_superclass_pairs": 643,
+      "cross_territory_pairs": 170,
+      "same_superclass_unknown_territory": 202,
+      "cross_territory_confusion_at_3_known_only": 0.3854875283446712
+    },
+    {
+      "backbone": "xresnet1d101",
+      "method": "Frozen XResNet1d101 Global Feature + FAISS",
+      "recall_at_1_all": 0.6044691015564803,
+      "recall_at_1_localized": 0.44290738569753807,
+      "recall_at_3_all": 0.7613885036215133,
+      "recall_at_3_localized": 0.6714146150840172,
+      "recall_at_5_all": 0.8123285560178763,
+      "recall_at_5_localized": 0.7493942946463462,
+      "territory_match_at_3": 0.5474794841735052,
+      "same_superclass_cross_territory_confusion_at_3": 0.15728155339805824,
+      "territory_match_pairs": 1401,
+      "same_superclass_pairs": 2060,
+      "cross_territory_pairs": 324,
+      "same_superclass_unknown_territory": 335,
+      "cross_territory_confusion_at_3_known_only": 0.18782608695652173
+    },
+    {
+      "backbone": "xresnet1d101",
+      "method": "Simple Metric MLP + FAISS",
+      "recall_at_1_all": 0.6083217753120667,
+      "recall_at_1_localized": 0.4464243845252051,
+      "recall_at_3_all": 0.7664432115888427,
+      "recall_at_3_localized": 0.6786635404454866,
+      "recall_at_5_all": 0.8102712282323934,
+      "recall_at_5_localized": 0.7421258304025011,
+      "territory_match_at_3": 0.5549042594763579,
+      "same_superclass_cross_territory_confusion_at_3": 0.13612056392805055,
+      "territory_match_pairs": 1420,
+      "same_superclass_pairs": 2057,
+      "cross_territory_pairs": 280,
+      "same_superclass_unknown_territory": 357,
+      "cross_territory_confusion_at_3_known_only": 0.16470588235294117
+    },
+    {
+      "backbone": "xresnet1d101",
+      "method": "TraceNet 128-d (w/o Hard-Neg Weighting)",
+      "recall_at_1_all": 0.6420711974110033,
+      "recall_at_1_localized": 0.5425556858147713,
+      "recall_at_3_all": 0.7665664971490214,
+      "recall_at_3_localized": 0.697831184056272,
+      "recall_at_5_all": 0.8083680073971337,
+      "recall_at_5_localized": 0.7565455255959358,
+      "territory_match_at_3": 0.6408753419304416,
+      "same_superclass_cross_territory_confusion_at_3": 0.05188005711565921,
+      "territory_match_pairs": 1640,
+      "same_superclass_pairs": 2101,
+      "cross_territory_pairs": 109,
+      "same_superclass_unknown_territory": 352,
+      "cross_territory_confusion_at_3_known_only": 0.062321326472269865
+    },
+    {
+      "backbone": "xresnet1d101",
+      "method": "TraceNet 128-d (Ours Full)",
+      "recall_at_1_all": 0.6474264139312682,
+      "recall_at_1_localized": 0.5612153184837828,
+      "recall_at_3_all": 0.7794883649252581,
+      "recall_at_3_localized": 0.7158460336068777,
+      "recall_at_5_all": 0.8176375404530745,
+      "recall_at_5_localized": 0.7698905822586949,
+      "territory_match_at_3": 0.6553341148886284,
+      "same_superclass_cross_territory_confusion_at_3": 0.0394990366088632,
+      "territory_match_pairs": 1677,
+      "same_superclass_pairs": 2076,
+      "cross_territory_pairs": 82,
+      "same_superclass_unknown_territory": 317,
+      "cross_territory_confusion_at_3_known_only": 0.046617396247868106
+    },
+    {
+      "backbone": "inception1d",
+      "method": "TraceNet 128-d (Ours Full)",
+      "recall_at_1_all": 0.6282092772384035,
+      "recall_at_1_localized": 0.5230363423212192,
+      "recall_at_3_all": 0.7788102943442748,
+      "recall_at_3_localized": 0.7150058616647128,
+      "recall_at_5_all": 0.8231391585760517,
+      "recall_at_5_localized": 0.7773935130910511,
+      "territory_match_at_3": 0.6361860101602188,
+      "same_superclass_cross_territory_confusion_at_3": 0.0399002493765586,
+      "territory_match_pairs": 1628,
+      "same_superclass_pairs": 2005,
+      "cross_territory_pairs": 80,
+      "same_superclass_unknown_territory": 297,
+      "cross_territory_confusion_at_3_known_only": 0.0468384074941452
+    }
+  ]
+}

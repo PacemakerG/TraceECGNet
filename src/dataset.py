@@ -39,8 +39,9 @@ def read_500hz(metadata_row, data_dir: Path = PTBXL_DIR) -> np.ndarray:
     return read_waveform(data_dir / metadata_row["filename_hr"], sample_rate=500)
 
 
-def read_metadata(cache_dir: Path = CACHE_DIR) -> pd.DataFrame:
-    return pd.read_csv(cache_dir / "ptbxl_metadata.csv", keep_default_na=False, na_values={"age": [""]})
+def read_metadata(cache_dir: Path = CACHE_DIR, *, columns=None) -> pd.DataFrame:
+    return pd.read_csv(cache_dir / "ptbxl_metadata.csv", keep_default_na=False,
+                       na_values={"age": [""]}, usecols=columns)
 
 
 def split_mask(metadata: pd.DataFrame, split: str) -> np.ndarray:
@@ -68,8 +69,10 @@ class PTBXLDataset(Dataset):
     `metadata` follows the sample order and retains subtype targets and cache row IDs.
     """
 
-    def __init__(self, split: str, cache_dir: Path = CACHE_DIR):
-        metadata = read_metadata(cache_dir)
+    def __init__(self, split: str, cache_dir: Path = CACHE_DIR, *, columns=None):
+        if columns is not None and not callable(columns):
+            columns = {*columns, "strat_fold", "benchmark_eligible", "patient_id", "signal_index", *SUPERCLASSES}
+        metadata = read_metadata(cache_dir, columns=columns)
         disjoint_groups(metadata, "patient_id")
         self.metadata = metadata.loc[split_mask(metadata, split)].reset_index(drop=True)
         self.rows = self.metadata["signal_index"].to_numpy()
