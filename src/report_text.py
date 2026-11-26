@@ -2,6 +2,8 @@
 
 import re
 
+MORPHOLOGY_FEATURES = {'ST': ('st_polarity', 'st_j40_mv'), 'T': ('t_polarity', 't_wave_mv')}
+
 from src.dataset import LEAD_NAMES
 
 _LEAD = r'(?:aV[RLF]|V[1-9]|I{1,3})'

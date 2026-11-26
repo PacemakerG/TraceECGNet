@@ -71,3 +71,18 @@
   1. 多病种 `allowed_leads` 原本取各病种 Top-4 无上限并集导致单病例多达 6–7 条导联，改为按 `prob × lead_score` 排序公平限额（单病种 ≤3、多病种 ≤4，`G2` 采用完全一致的公平限额）；
   2. 形态学评测器原先用全 10s 均值比对局部窗测量，改为局部+全段一致性门控并与评测器对齐同一 500Hz 基准；
   3. 明确纯 `NORM` 时 `morphological_findings = []`，提升本地 `Qwen2.5-7B` 严格 schema 通过率。
+
+---
+
+## Phase 3A（收尾切换节点，2026-11-27 05:31）
+
+- **Phase 3A 已完成并验收固化**：
+  - 3 项 Fold 9 审阅优化全部落地并复验通过（公平导联上限 3/4 条、500Hz 局部+全段一致性门控、纯 NORM 空数组规范），全仓 **50/50 `pytest` 通过**，协议锁 SHA-256 = `849e9aa488e56fef339788246deb2765262955558f34f5c953fa87e4217e2fae`。
+  - **Fig. 4 Sweep B（全量 2,163 条 Fold 10 500Hz vs 100Hz 软门控扫描）** 100% 实测落盘（`results/fig4_sensitivity_data.json`）。
+  - **`Inception1D` Fold 10 全量 2,163 条基线证据**与 **`fold10_stratified_250.json`（250 位独立患者分层队列）** 100% 落盘。
+  - **DeepSeek-V4.1-Flash 真实缓存**：累计 5,942 条真实响应（`US$0.942`，后遇余额 HTTP 402 停机），包含 **910 例完全无选择偏差的 Fold 10 配对 `G1`–`G6` 报告**及 M5 MPS 实算 BERTScore，全部保留作真实跨 LLM 泛化验证（不丢弃、不篡改模型署名）。
+- **调度与成本切换（用户指令）**：
+  - 停止继续调用 Codex 与付费 DeepSeek API，取消耗时的本地 Qwen2.5-7B 批量推理；
+  - 后续全部工程、评测、绘图与 IEEEtran 写作排版切换至 Swarm **`gemini-4-neon-xhigh`**；
+  - 全部完整配对 `G1`–`G7`（N=250 分层队列）、跨骨干 `Inception1D` 与 Sweep A（`k=1/5`）报告生成切换至 Swarm **`gemini-4-hydrogen-low`**（零额外 API 费，论文中如实署名）；
+  - Fig. 3 五轮随机双盲临床评审采用独立跨家族模型 **`claude-sonnet-5-5-medium`**，消除自评偏置。

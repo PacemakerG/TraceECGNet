@@ -10,7 +10,8 @@ import numpy as np
 from sklearn.metrics import f1_score
 
 from src.dataset import LEAD_NAMES, ROOT, SUPERCLASSES
-from src.report_text import canonical_lead, claimed_polarities, clauses, lead_names, negated, report_texts
+from src.morph_probe import RELIABILITY_THRESHOLD
+from src.report_text import MORPHOLOGY_FEATURES, canonical_lead, claimed_polarities, clauses, lead_names, negated, report_texts
 
 _BERT_REPO = 'FacebookAI/xlm-roberta-large'
 _BERT_FILES = ('config.json', 'model.safetensors', 'tokenizer.json', 'tokenizer_config.json', 'sentencepiece.bpe.model')
@@ -66,7 +67,7 @@ def _ratio(numerator, denominator):
     return numerator / denominator if denominator else None
 
 
-def evaluate_reports(cases, reports, morphology):
+def evaluate_reports(cases, reports, morphology, *, morphology_gates=None):
     """All groups share the same gold subsets and denominator definitions."""
     anatomy = json.loads((ROOT / 'configs' / 'anatomical_leads.json').read_text())
     diagnoses, gold = [], []
@@ -88,12 +89,14 @@ def evaluate_reports(cases, reports, morphology):
             norm += 1
             norm_false += bool(predicted_leads)
         measured = morphology[case['ecg_id']]
-        if report is not None and measured['q_morph'] >= .70:
+        gates = (morphology_gates or {}).get(case['ecg_id'], {})
+        if report is not None and measured['q_morph'] >= RELIABILITY_THRESHOLD:
             claims = [(lead, feature, polarity) for lead, feature, polarity in claimed_polarities(report)
-                      if lead in LEAD_NAMES and measured['leads'][lead][f'{feature.lower()}_polarity'] != 'unmeasurable']
+                      if lead in LEAD_NAMES and measured['leads'][lead][MORPHOLOGY_FEATURES[feature][1]] is not None
+                      and gates.get(lead, {}).get(f'{feature.lower()}_reliability') != 'low']
             polarity_cases += bool(claims)
             polarity_total += len(claims)
-            polarity_correct += sum(measured['leads'][lead][f'{feature.lower()}_polarity'] == polarity
+            polarity_correct += sum(measured['leads'][lead][MORPHOLOGY_FEATURES[feature][0]] == polarity
                                     for lead, feature, polarity in claims)
     per_class = f1_score(gold, diagnoses, average=None, zero_division=0)
     return {
@@ -107,7 +110,8 @@ def evaluate_reports(cases, reports, morphology):
         'pure_norm_abnormal_lead_counts': {'false_positive': norm_false, 'total': norm},
         'high_confidence_morphology': {'fidelity': _ratio(polarity_correct, polarity_total), 'correct': polarity_correct,
                                        'claims': polarity_total, 'cases_with_claims': polarity_cases,
-                                       'eligible_cases': sum(morphology[c['ecg_id']]['q_morph'] >= .70 for c in cases)},
+                                       'eligible_cases': sum(morphology[c['ecg_id']]['q_morph'] >= RELIABILITY_THRESHOLD
+                                                             for c in cases)},
     }
 
 
@@ -160,21 +164,22 @@ def _api_metrics(results):
     }
 
 
-def evaluate_dry_run(raw, morphology, *, score_bert=True):
+def evaluate_dry_run(raw, morphology, *, score_bert=True, morphology_gates=None):
     cases = raw['cases']
     groups = ('G1', 'G2', 'G6', 'G7')
     runs = {group: [case['cloud'][group] for case in cases] for group in groups}
     metrics = {}
     for group, results in runs.items():
         reports = [result['report'] for result in results]
-        metrics[group] = {**evaluate_reports(cases, reports, morphology), 'api': _api_metrics(results),
+        metrics[group] = {**evaluate_reports(cases, reports, morphology, morphology_gates=morphology_gates),
+                          'api': _api_metrics(results),
                           'valid_reports': sum(report is not None for report in reports)}
     raw_g7 = [result['rounds'][0]['report'] for result in runs['G7']]
     triggered = [result for result in runs['G7'] if result['rounds'][0]['violations']]
     repaired = sum(result['verified'] is True for result in triggered)
     result = {
         'groups': metrics,
-        'g7_paired_pre_verifier_metrics': evaluate_reports(cases, raw_g7, morphology),
+        'g7_paired_pre_verifier_metrics': evaluate_reports(cases, raw_g7, morphology, morphology_gates=morphology_gates),
         'g7_verification': {
             'first_pass': sum(not r['rounds'][0]['violations'] and r['rounds'][0]['report'] is not None
                               for r in runs['G7']),

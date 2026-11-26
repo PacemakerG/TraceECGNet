@@ -2,6 +2,7 @@
 
 import asyncio
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from hashlib import sha256
 import json
 import logging
@@ -12,6 +13,7 @@ from time import perf_counter
 
 from src.dataset import LEAD_NAMES, ROOT, SUPERCLASSES
 from src.morph_probe import RELIABILITY_THRESHOLD, measure_window
+from src.report_text import MORPHOLOGY_FEATURES
 from src.verifier import verify_report
 
 LOGGER = logging.getLogger(__name__)
@@ -29,6 +31,7 @@ POLARITIES = {'ST': {'elevated', 'depressed', 'isoelectric'},
 SYSTEM = """Write a concise English research ECG interpretation as exactly one strict JSON object, with these keys:
 {"primary_diagnoses":[],"abnormal_leads":[],"morphological_findings":[],"rhythm_and_rate":"","clinical_report":"","evidence_trace":[]}
 Use only NORM, MI, STTC, CD, HYP in primary_diagnoses. Include exactly the categories flagged positive in classifier. No positive categories means an empty list. HYP means Hypertrophy. For a concurrent NORM threshold flag and disease, include both flags in the array and describe the diseases without asserting a normal ECG in prose. Do not infer disease subtypes, acuity, sinus rhythm, or unmeasured rate.
+If primary_diagnoses is ['NORM'] or empty, set abnormal_leads and morphological_findings to [].
 Use official uppercase lead names from patient evidence only. Never mention leads for pure normal or absent positive disease. Omit lead-specific findings when evidence is unavailable. Each morphology object has exactly lead, feature (ST or T), polarity, value_mv (number or null). ST polarity is elevated, depressed, or isoelectric. T polarity is inverted, upright, or flat_or_biphasic. Summarize at most three measured findings. Use null for unavailable values. Low morphology confidence means omit uncertain polarity or voltage and note the limitation. State bpm only if supplied. Use very short source labels in evidence_trace (string array), with no new diagnoses, lead names, or numbers. clinical_report should be 1–3 short sentences. Explain uncertainty where applicable. Use no Markdown."""
 STYLE_ONLY = '[STYLE REFERENCE ONLY — DO NOT COPY LEADS OR VALUES]'
 
@@ -47,35 +50,54 @@ def conditional_guidelines(positive, *, static=False):
     }
 
 
-def _morphology(record, trace, diseases):
+def _select_leads(classes, diseases):
+    ranked = sorted(((classes[code]['probability'] * item['score'], code, item['lead'])
+                     for code in diseases for item in classes[code]['top_leads']),
+                    key=lambda row: -row[0])
+    owners = {}
+    for _, code, lead in ranked:
+        owners.setdefault(lead, code)
+        if len(owners) == (3 if len(diseases) == 1 else 4):
+            break
+    by_class = {code: [item for item in classes[code]['top_leads'] if item['lead'] in owners]
+                for code in diseases}
+    return by_class, owners
+
+
+def _morphology(record, trace, diseases, owners):
     global_values = {key: record[key] for key in ('heart_rate_bpm', 'rr_cv') if record['rate_reliable'] and record[key] is not None}
     if record['q_morph'] >= RELIABILITY_THRESHOLD and diseases:
         global_values.update({key: round(record[key], 3) for key in ('qrs_duration_ms', 'sokolow_lyon_mv')
                               if record[key] is not None and (key != 'sokolow_lyon_mv' or 'HYP' in diseases)})
-    by_lead, priority, windows = {}, {}, {}
+    by_lead, windows, local_by_class = {}, {}, {}
     for code in diseases:
         item = trace['classes'][code]
         local = measure_window(record, item['window_sec'])
+        local_by_class[code] = local
         quality = min(record['q_morph'], local['q_morph'])
         windows[code] = {'seconds': local['window_sec'], 'q_morph': quality,
                          'complete_beats': local['complete_beats']}
-        for attribution in item['top_leads']:
-            lead = attribution['lead']
-            rank = item['probability'] * attribution['score']
-            if rank <= priority.get(lead, -1):
-                continue
-            priority[lead] = rank
-            by_lead[lead] = {'window_class': code, 'q_morph': quality,
-                             'reliability': 'high' if quality >= RELIABILITY_THRESHOLD else 'low'}
-            if quality >= RELIABILITY_THRESHOLD:
-                by_lead[lead].update({k: round(v, 3) if isinstance(v, float) else v
-                                      for k, v in local['leads'][lead].items()})
+    for lead, code in owners.items():
+        quality = windows[code]['q_morph']
+        local = local_by_class[code]['leads'][lead]
+        global_lead = record['leads'][lead]
+        item = {'window_class': code, 'q_morph': quality}
+        for feature, (polarity, voltage) in MORPHOLOGY_FEATURES.items():
+            high = (quality >= RELIABILITY_THRESHOLD and local[voltage] is not None
+                    and global_lead[voltage] is not None and local[polarity] == global_lead[polarity])
+            item[f'{feature.lower()}_reliability'] = 'high' if high else 'low'
+            if high:
+                item[polarity] = local[polarity]
+                item[voltage] = local[voltage]
+        item['reliability'] = 'high' if any(item[f'{f.lower()}_reliability'] == 'high'
+                                            for f in MORPHOLOGY_FEATURES) else 'low'
+        by_lead[lead] = item
     return {'q_morph': record['q_morph'], 'reliability': record['reliability'],
             'global': global_values, 'windows': windows, 'lead_measurements': by_lead,
             'allowed_leads': list(by_lead)}
 
 
-def build_evidence(group, baseline, trace, morph, thresholds):
+def build_evidence(group, baseline, trace, morph, thresholds, *, rag_k=3):
     """Build the exact Group G1–G7 payload. G6 and G7 share initial conditions."""
     if group not in GROUPS:
         raise ValueError(f'Unknown experiment group: {group}')
@@ -86,7 +108,7 @@ def build_evidence(group, baseline, trace, morph, thresholds):
     diseases = [code for code in positive if code != 'NORM']
     evidence = {'classifier': classifier}
     if group == 'G2':
-        evidence['input_x_gradient_leads'] = {code: baseline['classes'][code]['top_leads'] for code in diseases}
+        evidence['input_x_gradient_leads'], _ = _select_leads(baseline['classes'], diseases)
     if group in {'G2', 'G4', 'G5', 'G6', 'G7'}:
         guide = conditional_guidelines(positive, static=group == 'G2')
         if guide:
@@ -96,10 +118,10 @@ def build_evidence(group, baseline, trace, morph, thresholds):
     if group == 'G4':
         evidence['heart_rate_bpm'] = morph['heart_rate_bpm'] if morph['rate_reliable'] else None
     if group in {'G5', 'G6', 'G7'}:
-        evidence['tracenet_leads'] = {code: trace['classes'][code]['top_leads'] for code in diseases}
-        evidence['morphology'] = _morphology(morph, trace, diseases)
+        evidence['tracenet_leads'], owners = _select_leads(trace['classes'], diseases)
+        evidence['morphology'] = _morphology(morph, trace, diseases, owners)
     if group in {'G6', 'G7'}:
-        evidence['style_references'] = [f"{STYLE_ONLY} {row['report']}" for row in trace['neighbors'][:3]]
+        evidence['style_references'] = [f"{STYLE_ONLY} {row['report']}" for row in trace['neighbors'][:rag_k]]
     return evidence
 
 
@@ -189,6 +211,7 @@ class DeepSeekClient:
             try:
                 async with self.semaphore:
                     start = perf_counter()
+                    started_at = datetime.now(timezone.utc).isoformat()
                     response = await self.client.chat.completions.create(
                         model=self.model, messages=messages, extra_body={'reasoning_effort': 'none'},
                         temperature=TEMPERATURE, max_tokens=MAX_TOKENS, response_format={'type': 'json_object'})
@@ -196,6 +219,8 @@ class DeepSeekClient:
                 choice = response.choices[0]
                 usage = response.usage.model_dump(exclude_none=True) if response.usage else {}
                 return {'raw': choice.message.content or '', 'response_id': response.id,
+                        'requested_at_utc': started_at,
+                        'provider_created_utc': datetime.fromtimestamp(response.created, timezone.utc).isoformat(),
                         'response_model': response.model, 'finish_reason': choice.finish_reason,
                         'latency_seconds': elapsed, 'elapsed_with_retries_seconds': perf_counter() - overall,
                         'wire_attempts': attempt + 1, 'usage': usage}
@@ -264,17 +289,25 @@ class ReportGenerator:
     cache: JSONLCache
     schema_attempts: int = 3
 
-    async def generate(self, group, evidence, *, case_key):
+    async def generate(self, group, evidence, *, case_key, initial=None):
         if group not in GROUPS:
             raise ValueError(f'Unknown experiment group: {group}')
-        # Separate G6 and G7 initial requests, with exactly the same prompt for each case.
         messages = [{'role': 'system', 'content': SYSTEM},
                     {'role': 'user', 'content': json.dumps(evidence, ensure_ascii=False, separators=(',', ':'))}]
+        prompt_hash = sha256(json.dumps(messages, ensure_ascii=False).encode()).hexdigest()
+        if initial is not None and (group != 'G7' or initial['prompt_sha256'] != prompt_hash
+                                    or initial['case_key'] != case_key or initial['group'] != 'G6'
+                                    or initial['client_identity'] != self.client.identity):
+            raise ValueError('G7 requires the paired G6 response for this exact case and prompt')
         verify = group in {'G4', 'G5', 'G7'}
         rounds = []
         for revision in range(3 if verify else 1):
             report, calls = None, []
             for attempt in range(self.schema_attempts):
+                if revision == 0 and initial is not None:
+                    report = initial['report']
+                    calls = [{**call, 'paired_reuse': True} for call in initial['rounds'][0]['calls']]
+                    break
                 request = [self.client.identity, case_key, group, revision, attempt, TEMPERATURE, MAX_TOKENS, messages]
                 key = sha256(json.dumps(request, ensure_ascii=False).encode()).hexdigest()
                 call = self.cache.items.get(key)
@@ -298,4 +331,6 @@ class ReportGenerator:
             messages = messages + [{'role': 'assistant', 'content': json.dumps(report, ensure_ascii=False)},
                                    {'role': 'user', 'content': 'Return the corrected full JSON object. ' + ' '.join(hints)}]
         return {'report': report, 'rounds': rounds, 'verification_enabled': verify,
+                'prompt_sha256': prompt_hash, 'case_key': case_key, 'group': group,
+                'client_identity': self.client.identity,
                 'verified': (report is not None and not issues) if verify else None}

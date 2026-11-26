@@ -1,0 +1,415 @@
+{
+  "protocol_sha256": "849e9aa488e56fef339788246deb2765262955558f34f5c953fa87e4217e2fae",
+  "subset_sha256": "bd1f5f75d6ce2b2d473eac299d7bd9fb264a4786f2f0d5e74aa6872518c76d4e",
+  "sweep_b": {
+    "n": 2163,
+    "thresholds": [
+      0.0,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "high_noise_n": 276,
+    "points": [
+      {
+        "tau": 0.0,
+        "measurements": {
+          "100": {
+            "record_coverage": {
+              "count": 2163,
+              "denominator": 2163,
+              "rate": 1.0
+            },
+            "lead_feature_coverage": {
+              "count": 7782,
+              "denominator": 8656,
+              "rate": 0.8990295748613678
+            },
+            "high_noise_interception": {
+              "count": 0,
+              "denominator": 276,
+              "rate": 0.0
+            }
+          },
+          "500": {
+            "record_coverage": {
+              "count": 2162,
+              "denominator": 2163,
+              "rate": 0.9995376791493297
+            },
+            "lead_feature_coverage": {
+              "count": 7785,
+              "denominator": 8656,
+              "rate": 0.8993761552680222
+            },
+            "high_noise_interception": {
+              "count": 0,
+              "denominator": 276,
+              "rate": 0.0
+            }
+          }
+        },
+        "polarity_vs_500hz": {
+          "ST": {
+            "reversal_false_positive": {
+              "count": 0,
+              "denominator": 3948,
+              "rate": 0.0
+            },
+            "any_polarity_disagreement": {
+              "count": 80,
+              "denominator": 3948,
+              "rate": 0.020263424518743668
+            }
+          },
+          "T": {
+            "reversal_false_positive": {
+              "count": 9,
+              "denominator": 3834,
+              "rate": 0.002347417840375587
+            },
+            "any_polarity_disagreement": {
+              "count": 59,
+              "denominator": 3834,
+              "rate": 0.015388628064684403
+            }
+          }
+        }
+      },
+      {
+        "tau": 0.5,
+        "measurements": {
+          "100": {
+            "record_coverage": {
+              "count": 2162,
+              "denominator": 2163,
+              "rate": 0.9995376791493297
+            },
+            "lead_feature_coverage": {
+              "count": 7782,
+              "denominator": 8656,
+              "rate": 0.8990295748613678
+            },
+            "high_noise_interception": {
+              "count": 0,
+              "denominator": 276,
+              "rate": 0.0
+            }
+          },
+          "500": {
+            "record_coverage": {
+              "count": 2162,
+              "denominator": 2163,
+              "rate": 0.9995376791493297
+            },
+            "lead_feature_coverage": {
+              "count": 7785,
+              "denominator": 8656,
+              "rate": 0.8993761552680222
+            },
+            "high_noise_interception": {
+              "count": 0,
+              "denominator": 276,
+              "rate": 0.0
+            }
+          }
+        },
+        "polarity_vs_500hz": {
+          "ST": {
+            "reversal_false_positive": {
+              "count": 0,
+              "denominator": 3948,
+              "rate": 0.0
+            },
+            "any_polarity_disagreement": {
+              "count": 80,
+              "denominator": 3948,
+              "rate": 0.020263424518743668
+            }
+          },
+          "T": {
+            "reversal_false_positive": {
+              "count": 9,
+              "denominator": 3834,
+              "rate": 0.002347417840375587
+            },
+            "any_polarity_disagreement": {
+              "count": 59,
+              "denominator": 3834,
+              "rate": 0.015388628064684403
+            }
+          }
+        }
+      },
+      {
+        "tau": 0.6,
+        "measurements": {
+          "100": {
+            "record_coverage": {
+              "count": 2162,
+              "denominator": 2163,
+              "rate": 0.9995376791493297
+            },
+            "lead_feature_coverage": {
+              "count": 7637,
+              "denominator": 8656,
+              "rate": 0.8822781885397413
+            },
+            "high_noise_interception": {
+              "count": 0,
+              "denominator": 276,
+              "rate": 0.0
+            }
+          },
+          "500": {
+            "record_coverage": {
+              "count": 2162,
+              "denominator": 2163,
+              "rate": 0.9995376791493297
+            },
+            "lead_feature_coverage": {
+              "count": 7630,
+              "denominator": 8656,
+              "rate": 0.8814695009242144
+            },
+            "high_noise_interception": {
+              "count": 0,
+              "denominator": 276,
+              "rate": 0.0
+            }
+          }
+        },
+        "polarity_vs_500hz": {
+          "ST": {
+            "reversal_false_positive": {
+              "count": 0,
+              "denominator": 3872,
+              "rate": 0.0
+            },
+            "any_polarity_disagreement": {
+              "count": 80,
+              "denominator": 3872,
+              "rate": 0.02066115702479339
+            }
+          },
+          "T": {
+            "reversal_false_positive": {
+              "count": 9,
+              "denominator": 3765,
+              "rate": 0.002390438247011952
+            },
+            "any_polarity_disagreement": {
+              "count": 58,
+              "denominator": 3765,
+              "rate": 0.015405046480743692
+            }
+          }
+        }
+      },
+      {
+        "tau": 0.7,
+        "measurements": {
+          "100": {
+            "record_coverage": {
+              "count": 2160,
+              "denominator": 2163,
+              "rate": 0.9986130374479889
+            },
+            "lead_feature_coverage": {
+              "count": 7396,
+              "denominator": 8656,
+              "rate": 0.8544362292051756
+            },
+            "high_noise_interception": {
+              "count": 1,
+              "denominator": 276,
+              "rate": 0.0036231884057971015
+            }
+          },
+          "500": {
+            "record_coverage": {
+              "count": 2161,
+              "denominator": 2163,
+              "rate": 0.9990753582986592
+            },
+            "lead_feature_coverage": {
+              "count": 7367,
+              "denominator": 8656,
+              "rate": 0.8510859519408502
+            },
+            "high_noise_interception": {
+              "count": 0,
+              "denominator": 276,
+              "rate": 0.0
+            }
+          }
+        },
+        "polarity_vs_500hz": {
+          "ST": {
+            "reversal_false_positive": {
+              "count": 0,
+              "denominator": 3751,
+              "rate": 0.0
+            },
+            "any_polarity_disagreement": {
+              "count": 78,
+              "denominator": 3751,
+              "rate": 0.02079445481205012
+            }
+          },
+          "T": {
+            "reversal_false_positive": {
+              "count": 9,
+              "denominator": 3645,
+              "rate": 0.0024691358024691358
+            },
+            "any_polarity_disagreement": {
+              "count": 57,
+              "denominator": 3645,
+              "rate": 0.015637860082304528
+            }
+          }
+        }
+      },
+      {
+        "tau": 0.8,
+        "measurements": {
+          "100": {
+            "record_coverage": {
+              "count": 2130,
+              "denominator": 2163,
+              "rate": 0.984743411927878
+            },
+            "lead_feature_coverage": {
+              "count": 7200,
+              "denominator": 8656,
+              "rate": 0.8317929759704251
+            },
+            "high_noise_interception": {
+              "count": 28,
+              "denominator": 276,
+              "rate": 0.10144927536231885
+            }
+          },
+          "500": {
+            "record_coverage": {
+              "count": 2132,
+              "denominator": 2163,
+              "rate": 0.9856680536292187
+            },
+            "lead_feature_coverage": {
+              "count": 7158,
+              "denominator": 8656,
+              "rate": 0.8269408502772643
+            },
+            "high_noise_interception": {
+              "count": 25,
+              "denominator": 276,
+              "rate": 0.09057971014492754
+            }
+          }
+        },
+        "polarity_vs_500hz": {
+          "ST": {
+            "reversal_false_positive": {
+              "count": 0,
+              "denominator": 3654,
+              "rate": 0.0
+            },
+            "any_polarity_disagreement": {
+              "count": 75,
+              "denominator": 3654,
+              "rate": 0.020525451559934318
+            }
+          },
+          "T": {
+            "reversal_false_positive": {
+              "count": 9,
+              "denominator": 3546,
+              "rate": 0.0025380710659898475
+            },
+            "any_polarity_disagreement": {
+              "count": 55,
+              "denominator": 3546,
+              "rate": 0.01551043429216018
+            }
+          }
+        }
+      },
+      {
+        "tau": 0.9,
+        "measurements": {
+          "100": {
+            "record_coverage": {
+              "count": 1700,
+              "denominator": 2163,
+              "rate": 0.7859454461396209
+            },
+            "lead_feature_coverage": {
+              "count": 5420,
+              "denominator": 8656,
+              "rate": 0.6261552680221811
+            },
+            "high_noise_interception": {
+              "count": 247,
+              "denominator": 276,
+              "rate": 0.894927536231884
+            }
+          },
+          "500": {
+            "record_coverage": {
+              "count": 1781,
+              "denominator": 2163,
+              "rate": 0.8233934350439205
+            },
+            "lead_feature_coverage": {
+              "count": 5733,
+              "denominator": 8656,
+              "rate": 0.6623151571164511
+            },
+            "high_noise_interception": {
+              "count": 227,
+              "denominator": 276,
+              "rate": 0.822463768115942
+            }
+          }
+        },
+        "polarity_vs_500hz": {
+          "ST": {
+            "reversal_false_positive": {
+              "count": 0,
+              "denominator": 2742,
+              "rate": 0.0
+            },
+            "any_polarity_disagreement": {
+              "count": 55,
+              "denominator": 2742,
+              "rate": 0.020058351568198397
+            }
+          },
+          "T": {
+            "reversal_false_positive": {
+              "count": 5,
+              "denominator": 2678,
+              "rate": 0.0018670649738610904
+            },
+            "any_polarity_disagreement": {
+              "count": 41,
+              "denominator": 2678,
+              "rate": 0.015309932785660941
+            }
+          }
+        }
+      }
+    ],
+    "high_noise_rule": "min of 500 Hz baseline_snr and hf_snr < 0.70",
+    "coverage_rule": "record has a complete beat and q >= tau; selected feature additionally requires measurable local/global agreement and min(local, global q) >= tau",
+    "reversal_reference": "500 Hz full-record median polarity; denominator is 100 Hz accepted lead-feature pairs with a measurable 500 Hz reference",
+    "probe_100hz_sha256": "310aa6689dd32656de6fc24bbf8bfcba1595a26e1ca1a909e375446328e1361e"
+  },
+  "sweep_a": {
+    "status": "pending_cloud_reports"
+  }
+}

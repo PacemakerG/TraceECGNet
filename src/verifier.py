@@ -3,7 +3,8 @@
 import re
 
 from src.morph_probe import RELIABILITY_THRESHOLD
-from src.report_text import VOLTAGE_RE, canonical_lead, claimed_polarities, clauses, lead_names, negated, polarities, report_texts
+from src.report_text import (MORPHOLOGY_FEATURES, VOLTAGE_RE, canonical_lead, claimed_polarities,
+                             clauses, lead_names, negated, polarities, report_texts)
 
 _DIAGNOSES = {
     "NORM": r'\b(?:NORM|normal (?:ECG|electrocardiogram)|(?:ECG|electrocardiogram) (?:is )?(?:classified as )?normal|'
@@ -88,25 +89,30 @@ def verify_report(report, evidence, *, diagnosis_only=False):
     morphology = evidence.get('morphology', {})
     record_high = morphology.get('q_morph', 0) >= RELIABILITY_THRESHOLD
     measured = morphology.get('lead_measurements', {}) if record_high else {}
-    for lead, feature, polarity in sorted(claimed_polarities(report)):
+
+    def validated(lead, feature):
         item = measured.get(lead, {})
-        key = f'{feature.lower()}_polarity'
-        if item.get('q_morph', 0) >= RELIABILITY_THRESHOLD and key in item and polarity != item[key]:
-            add("morphology_polarity", f"{lead} {feature}: {polarity} vs {item[key]}",
-                f"Describe {lead} {feature} as {item[key]} or omit this finding.")
+        if (item.get('q_morph', 0) < RELIABILITY_THRESHOLD
+                or item.get(f'{feature.lower()}_reliability') == 'low'):
+            return None, None
+        polarity, voltage = MORPHOLOGY_FEATURES[feature]
+        return item.get(polarity), item.get(voltage)
+
+    for lead, feature, polarity in sorted(claimed_polarities(report)):
+        measured_polarity, _ = validated(lead, feature)
+        if measured_polarity is not None and polarity != measured_polarity:
+            add("morphology_polarity", f"{lead} {feature}: {polarity} vs {measured_polarity}",
+                f"Describe {lead} {feature} as {measured_polarity} or omit this finding.")
 
     sokolow = morphology.get('global', {}).get('sokolow_lyon_mv') if record_high else None
     voltage_sources = [('Sokolow-Lyon', sokolow)]
-    for lead, item in measured.items():
-        if item.get('q_morph', 0) < RELIABILITY_THRESHOLD:
-            continue
-        voltage_sources.extend((f'{lead} {feature}', item.get(key)) for feature, key in
-                               [('ST', 'st_j40_mv'), ('T', 't_wave_mv')])
+    for lead in measured:
+        voltage_sources.extend((f'{lead} {feature}', validated(lead, feature)[1])
+                               for feature in MORPHOLOGY_FEATURES)
     for item in report['morphological_findings']:
         value = item['value_mv']
-        key = 'st_j40_mv' if item['feature'] == 'ST' else 't_wave_mv'
-        m = measured.get(canonical_lead(item['lead']), {})
-        if value is not None and (m.get('q_morph', 0) < RELIABILITY_THRESHOLD or not _matches(value, m.get(key))):
+        _, measured_voltage = validated(canonical_lead(item['lead']), item['feature'])
+        if value is not None and not _matches(value, measured_voltage):
             add("unsupported_voltage", f"{item['lead']} {item['feature']}: {value} mV",
                 "Set unsupported value_mv fields to null. Retain only directly supplied measurements.")
     for text in texts:

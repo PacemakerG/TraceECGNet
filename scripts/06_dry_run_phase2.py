@@ -91,19 +91,28 @@ def select_cases(morph):
     return cases
 
 
-async def run_cloud(cases, payloads, output_path, output, concurrency, write_json):
+async def run_cloud(cases, payloads, output_path, output, concurrency, write_json, *, phase3=False):
     client = DeepSeekClient(concurrency=concurrency)
-    engine = ReportGenerator(client, JSONLCache(CACHE_DIR / 'phase2_deepseek_fold9.jsonl'))
+    phase = 'phase3a' if phase3 else 'phase2'
+    engine = ReportGenerator(client, JSONLCache(CACHE_DIR / f'{phase}_deepseek_fold9.jsonl'),
+                             schema_attempts=8 if phase3 else 3)
     start = perf_counter()
 
-    async def one(case, group):
+    async def one(case, group, paired=None):
         ecg_id = case['ecg_id']
-        result = await engine.generate(group, payloads[ecg_id][group], case_key=f'fold9:{ecg_id}')
+        initial = (await paired)[2] if paired is not None else None
+        result = await engine.generate(group, payloads[ecg_id][group], case_key=f'fold9:{ecg_id}', initial=initial)
         print(f'Cloud {ecg_id} {group}: {len(result["rounds"])} clinical round(s), '
               f'schema={result["report"] is not None}, verified={result["verified"]}', flush=True)
         return ecg_id, group, result
 
-    tasks = [asyncio.create_task(one(case, group)) for case in cases for group in CLOUD_GROUPS]
+    tasks = []
+    for case in cases:
+        case_tasks = {}
+        for group in CLOUD_GROUPS:
+            paired = case_tasks.get('G6') if phase3 and group == 'G7' else None
+            case_tasks[group] = asyncio.create_task(one(case, group, paired))
+        tasks.extend(case_tasks.values())
     by_id = {case['ecg_id']: case for case in output['cases']}
     try:
         for task in asyncio.as_completed(tasks):
@@ -122,10 +131,12 @@ async def run_cloud(cases, payloads, output_path, output, concurrency, write_jso
         raise RuntimeError('At least one of the 80 cloud reports failed the JSON schema')
 
 
-async def run_local(cases, payloads, output_path, output, write_json):
+async def run_local(cases, payloads, output_path, output, write_json, *, phase3=False):
     client = LocalMLXClient()
     # Capture the first response as the smoke-test validity result, including any schema failure.
-    engine = ReportGenerator(client, JSONLCache(CACHE_DIR / 'phase2_mlx_fold9.jsonl'), schema_attempts=1)
+    phase = 'phase3a' if phase3 else 'phase2'
+    engine = ReportGenerator(client, JSONLCache(CACHE_DIR / f'{phase}_mlx_fold9.jsonl'),
+                             schema_attempts=5 if phase3 else 1)
     smoke = [next(c for c in cases if c['stratum'] == name)
              for name in ('NORM', 'localized_MI', 'CD', 'STTC', 'multimorbidity')]
     output['local_mlx'] = {'model': client.model, 'load_attempts': client.load_attempts,
@@ -136,7 +147,8 @@ async def run_local(cases, payloads, output_path, output, write_json):
         result = await engine.generate('G6', payloads[ecg_id]['G6'], case_key=f'fold9:{ecg_id}')
         output['local_mlx']['records'].append({'ecg_id': ecg_id, **result})
         call = result['rounds'][0]['calls'][0]
-        print(f'Local {ecg_id}: {call["generation_tps"]:.2f} tok/s, schema={result["report"] is not None}', flush=True)
+        print(f'Local {ecg_id}: {call["generation_tps"]:.2f} tok/s, first_schema={call["schema_error"] is None}, '
+              f'final_schema={result["report"] is not None}', flush=True)
         write_json(output_path, output, indent=None)
 
 
@@ -144,6 +156,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--stage', choices=('all', 'cloud', 'local', 'score'), default='all')
     parser.add_argument('--concurrency', type=int, default=8)
+    parser.add_argument('--phase3', action='store_true')
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO)
     if args.concurrency < 1:
@@ -156,7 +169,8 @@ def main():
     payloads = {c['ecg_id']: {group: build_evidence(group, baseline[c['ecg_id']], trace[c['ecg_id']],
                                                    morph[c['ecg_id']], thresholds) for group in CLOUD_GROUPS}
                 for c in cases}
-    output = json.loads(OUTPUT.read_text()) if OUTPUT.exists() else {
+    output_path = OUTPUT.with_name('dry_run_20_fold9_phase3a.json') if args.phase3 else OUTPUT
+    output = json.loads(output_path.read_text()) if output_path.exists() else {
         'query_fold': 9, 'retrieval_index_folds': list(range(1, 9)), 'sample_seed': SEED, 'stratum_quotas': QUOTAS,
         'input_sha256': inputs, 'cases': [{**c, 'cloud': {}} for c in cases],
     }
@@ -164,14 +178,15 @@ def main():
         raise RuntimeError('Dry-run protocol and saved result disagree')
     write_json = import_module('scripts.04_eval_table1_table2').write_json
     if args.stage in ('all', 'cloud'):
-        asyncio.run(run_cloud(cases, payloads, OUTPUT, output, args.concurrency, write_json))
+        asyncio.run(run_cloud(cases, payloads, output_path, output, args.concurrency, write_json, phase3=args.phase3))
     if args.stage in ('all', 'local'):
-        asyncio.run(run_local(cases, payloads, OUTPUT, output, write_json))
+        asyncio.run(run_local(cases, payloads, output_path, output, write_json, phase3=args.phase3))
     if args.stage in ('all', 'score'):
         from src.report_evaluator import evaluate_dry_run
 
-        output['evaluation'] = evaluate_dry_run(output, morph)
-        write_json(OUTPUT, output, indent=None)
+        gates = {i: e['G7']['morphology']['lead_measurements'] for i, e in payloads.items()} if args.phase3 else None
+        output['evaluation'] = evaluate_dry_run(output, morph, morphology_gates=gates)
+        write_json(output_path, output, indent=None)
         print('Independent Fold 9 evaluation saved', flush=True)
 
 
