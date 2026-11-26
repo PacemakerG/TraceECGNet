@@ -1,0 +1,17 @@
+[project]
+name = "traceecg"
+version = "0.1.0"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "torch", "numpy", "scipy", "pandas", "scikit-learn", "wfdb",
+    "neurokit2", "faiss-cpu", "tqdm", "pyyaml", "openai", "python-dotenv",
+    "httpx", "matplotlib", "seaborn", "transformers", "sentencepiece",
+    "protobuf", "bert-score", "pytest",
+]
+
+[project.optional-dependencies]
+mlx = ["mlx-lm; sys_platform == 'darwin' and platform_machine == 'arm64'"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

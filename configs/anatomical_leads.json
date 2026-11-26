@@ -1,0 +1,29 @@
+{
+  "likelihood_min": 50,
+  "definition": "Prespecified standard 12-lead reference sets derived from diagnostic SCP codes and ECG literature. They do not encode per-record findings or independent lead annotations.",
+  "sources": {
+    "territory": "https://www.maine.gov/ems/sites/maine.gov.ems/files/inline-files/20211116-MEMS-EMT-12-Lead-Placement-JobAid.pdf",
+    "posterior": "https://doi.org/10.1016/j.jacc.2018.08.1038",
+    "conduction": "https://doi.org/10.1161/CIRCULATIONAHA.108.191095",
+    "hypertrophy": "https://doi.org/10.1161/CIRCULATIONAHA.108.191097",
+    "septal_hypertrophy": "https://doi.org/10.1161/CIRCULATIONAHA.118.036273"
+  },
+  "groups": [
+    {"name": "Anterior", "codes": ["AMI", "ISCAN"], "leads": ["V1", "V2", "V3", "V4"], "source": "territory"},
+    {"name": "Anteroseptal", "codes": ["ASMI", "INJAS", "ISCAS"], "leads": ["V1", "V2", "V3", "V4"], "source": "territory", "note": "Union of septal and anterior territories."},
+    {"name": "Anterolateral", "codes": ["ALMI", "INJAL", "ISCAL"], "leads": ["I", "AVL", "V3", "V4", "V5", "V6"], "source": "territory", "note": "Union of anterior V3/V4 and lateral territories."},
+    {"name": "Lateral", "codes": ["LMI", "INJLA", "ISCLA"], "leads": ["I", "AVL", "V5", "V6"], "source": "territory"},
+    {"name": "Inferior", "codes": ["IMI", "INJIN", "ISCIN"], "leads": ["II", "III", "AVF"], "source": "territory"},
+    {"name": "Inferolateral", "codes": ["ILMI", "INJIL"], "leads": ["I", "II", "III", "AVL", "AVF", "V5", "V6"], "source": "territory", "note": "Union of inferior and lateral territories."},
+    {"name": "Posterior", "codes": ["PMI"], "leads": ["V1", "V2", "V3"], "source": "posterior", "note": "Reciprocal changes only. Direct posterior leads V7–V9 are absent from PTB-XL."},
+    {"name": "Inferoposterior", "codes": ["IPMI"], "leads": ["II", "III", "AVF", "V1", "V2", "V3"], "source": "posterior", "note": "Inferior territory plus reciprocal posterior leads."},
+    {"name": "Inferoposterolateral", "codes": ["IPLMI"], "leads": ["I", "II", "III", "AVL", "AVF", "V1", "V2", "V3", "V5", "V6"], "source": "posterior", "note": "Inferolateral territory plus reciprocal posterior leads."},
+    {"name": "Left bundle branch block", "codes": ["CLBBB", "ILBBB"], "leads": ["I", "AVL", "V5", "V6"], "source": "conduction", "note": "Leads in the common lateral morphology criteria."},
+    {"name": "Right bundle branch block", "codes": ["CRBBB", "IRBBB"], "leads": ["I", "V1", "V2", "V6"], "source": "conduction"},
+    {"name": "Left anterior fascicular block", "codes": ["LAFB"], "leads": ["I", "II", "III", "AVL", "AVF"], "source": "conduction", "note": "aVL morphology with limb leads for frontal-axis assessment."},
+    {"name": "Left posterior fascicular block", "codes": ["LPFB"], "leads": ["I", "III", "AVL", "AVF"], "source": "conduction"},
+    {"name": "Left ventricular hypertrophy", "codes": ["LVH"], "leads": ["AVL", "V1", "V3", "V5", "V6"], "source": "hypertrophy", "note": "Union of Sokolow-Lyon and Cornell voltage leads."},
+    {"name": "Septal hypertrophy", "codes": ["SEHYP"], "leads": ["I", "II", "III", "AVL", "AVF", "V1", "V5", "V6"], "source": "septal_hypertrophy", "note": "Project proxy using V1 and inferolateral Q-wave evidence described for asymmetric septal hypertrophy. No universal ECG lead criterion."},
+    {"name": "Right ventricular hypertrophy", "codes": ["RVH"], "leads": ["I", "AVL", "V1", "V2", "V5", "V6"], "source": "hypertrophy", "note": "Selected right-precordial and opposing lateral voltage criteria."}
+  ]
+}
