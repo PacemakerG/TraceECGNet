@@ -1,0 +1,506 @@
+{
+  "generated_at_utc": "2026-11-27T05:42:37.597395+00:00",
+  "client_identity": "gemini-4-hydrogen-low",
+  "model_display_name": "Gemini 4 Hydrogen (Low)",
+  "backbone": "xresnet1d101",
+  "fold": 10,
+  "cohort_source": "data/cache/fold10_stratified_250.json",
+  "subset_sha256": "bd1f5f75d6ce2b2d473eac299d7bd9fb264a4786f2f0d5e74aa6872518c76d4e",
+  "n": 250,
+  "external_localization_n": 156,
+  "pure_norm_n": 40,
+  "protocol_sha256": "849e9aa488e56fef339788246deb2765262955558f34f5c953fa87e4217e2fae",
+  "evidence_sha256": {
+    "morph_500hz_fold10.json": "139940674e28a4e69efe0c83b1ef39cf24814590febe7a9bca55721bed25fe0c",
+    "phase2_baseline_evidence_fold10.json": "71c379c21b157594f843511e567a519ef1b511011b5e3c756646de85be0ba475",
+    "phase1_evidence_xresnet1d101.json": "16e54c1d1ad4b8cdb921ca4fb490663fcf2e56e7a03d5a07e0e63345f48c5cdf"
+  },
+  "paired_equal_initial_reports": 250,
+  "valid_reports": 1750,
+  "groups": {
+    "G1": {
+      "n": 250,
+      "clinical_macro_f1": 0.7329228155051672,
+      "clinical_f1_by_class": {
+        "NORM": 0.7692307692307693,
+        "MI": 0.7751196172248804,
+        "STTC": 0.7549668874172185,
+        "CD": 0.6986301369863014,
+        "HYP": 0.6666666666666666
+      },
+      "anatomical_lead_consistency": {
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 862,
+        "localized_cases": 156
+      },
+      "lead_hallucination_rate": null,
+      "pure_norm_abnormal_lead_rate": 0.0,
+      "pure_norm_abnormal_lead_counts": {
+        "false_positive": 0,
+        "total": 40
+      },
+      "high_confidence_morphology": {
+        "fidelity": null,
+        "correct": 0,
+        "claims": 0,
+        "cases_with_claims": 0,
+        "eligible_cases": 248
+      },
+      "bertscore_f1": 0.8360886707305908,
+      "valid_reports": 250
+    },
+    "G2": {
+      "n": 250,
+      "clinical_macro_f1": 0.7329228155051672,
+      "clinical_f1_by_class": {
+        "NORM": 0.7692307692307693,
+        "MI": 0.7751196172248804,
+        "STTC": 0.7549668874172185,
+        "CD": 0.6986301369863014,
+        "HYP": 0.6666666666666666
+      },
+      "anatomical_lead_consistency": {
+        "precision": 0.5512104283054003,
+        "recall": 0.3433874709976798,
+        "f1": 0.42315939957112225,
+        "tp": 296,
+        "fp": 241,
+        "fn": 566,
+        "localized_cases": 156
+      },
+      "lead_hallucination_rate": 0.44878957169459965,
+      "pure_norm_abnormal_lead_rate": 0.1,
+      "pure_norm_abnormal_lead_counts": {
+        "false_positive": 4,
+        "total": 40
+      },
+      "high_confidence_morphology": {
+        "fidelity": null,
+        "correct": 0,
+        "claims": 0,
+        "cases_with_claims": 0,
+        "eligible_cases": 248
+      },
+      "bertscore_f1": 0.8359335219860077,
+      "valid_reports": 250
+    },
+    "G3": {
+      "n": 250,
+      "clinical_macro_f1": 0.7329228155051672,
+      "clinical_f1_by_class": {
+        "NORM": 0.7692307692307693,
+        "MI": 0.7751196172248804,
+        "STTC": 0.7549668874172185,
+        "CD": 0.6986301369863014,
+        "HYP": 0.6666666666666666
+      },
+      "anatomical_lead_consistency": {
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 862,
+        "localized_cases": 156
+      },
+      "lead_hallucination_rate": null,
+      "pure_norm_abnormal_lead_rate": 0.0,
+      "pure_norm_abnormal_lead_counts": {
+        "false_positive": 0,
+        "total": 40
+      },
+      "high_confidence_morphology": {
+        "fidelity": null,
+        "correct": 0,
+        "claims": 0,
+        "cases_with_claims": 0,
+        "eligible_cases": 248
+      },
+      "bertscore_f1": 0.837274884223938,
+      "valid_reports": 250
+    },
+    "G4": {
+      "n": 250,
+      "clinical_macro_f1": 0.7329228155051672,
+      "clinical_f1_by_class": {
+        "NORM": 0.7692307692307693,
+        "MI": 0.7751196172248804,
+        "STTC": 0.7549668874172185,
+        "CD": 0.6986301369863014,
+        "HYP": 0.6666666666666666
+      },
+      "anatomical_lead_consistency": {
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 862,
+        "localized_cases": 156
+      },
+      "lead_hallucination_rate": null,
+      "pure_norm_abnormal_lead_rate": 0.0,
+      "pure_norm_abnormal_lead_counts": {
+        "false_positive": 0,
+        "total": 40
+      },
+      "high_confidence_morphology": {
+        "fidelity": null,
+        "correct": 0,
+        "claims": 0,
+        "cases_with_claims": 0,
+        "eligible_cases": 248
+      },
+      "bertscore_f1": 0.8363915448188781,
+      "verification": {
+        "n": 250,
+        "first_pass": 248,
+        "first_pass_rate": 0.992,
+        "triggered": 2,
+        "trigger_rate": 0.008000000000000007,
+        "final_pass": 250,
+        "final_pass_rate": 1.0,
+        "repair_rounds": 2,
+        "initial_violation_types": {
+          "normal_and_disease": 2
+        }
+      },
+      "valid_reports": 250
+    },
+    "G5": {
+      "n": 250,
+      "clinical_macro_f1": 0.7329228155051672,
+      "clinical_f1_by_class": {
+        "NORM": 0.7692307692307693,
+        "MI": 0.7751196172248804,
+        "STTC": 0.7549668874172185,
+        "CD": 0.6986301369863014,
+        "HYP": 0.6666666666666666
+      },
+      "anatomical_lead_consistency": {
+        "precision": 0.6070763500931099,
+        "recall": 0.37819025522041766,
+        "f1": 0.4660471765546819,
+        "tp": 326,
+        "fp": 211,
+        "fn": 536,
+        "localized_cases": 156
+      },
+      "lead_hallucination_rate": 0.3929236499068901,
+      "pure_norm_abnormal_lead_rate": 0.1,
+      "pure_norm_abnormal_lead_counts": {
+        "false_positive": 4,
+        "total": 40
+      },
+      "high_confidence_morphology": {
+        "fidelity": 1.0,
+        "correct": 736,
+        "claims": 736,
+        "cases_with_claims": 185,
+        "eligible_cases": 248
+      },
+      "bertscore_f1": 0.8318420345783234,
+      "verification": {
+        "n": 250,
+        "first_pass": 224,
+        "first_pass_rate": 0.896,
+        "triggered": 26,
+        "trigger_rate": 0.10399999999999998,
+        "final_pass": 244,
+        "final_pass_rate": 0.976,
+        "repair_rounds": 32,
+        "initial_violation_types": {
+          "normal_and_disease": 8,
+          "unsupported_voltage": 18
+        }
+      },
+      "valid_reports": 250
+    },
+    "G6": {
+      "n": 250,
+      "clinical_macro_f1": 0.7329228155051672,
+      "clinical_f1_by_class": {
+        "NORM": 0.7692307692307693,
+        "MI": 0.7751196172248804,
+        "STTC": 0.7549668874172185,
+        "CD": 0.6986301369863014,
+        "HYP": 0.6666666666666666
+      },
+      "anatomical_lead_consistency": {
+        "precision": 0.608534322820037,
+        "recall": 0.3805104408352668,
+        "f1": 0.46823697359029265,
+        "tp": 328,
+        "fp": 211,
+        "fn": 534,
+        "localized_cases": 156
+      },
+      "lead_hallucination_rate": 0.3914656771799629,
+      "pure_norm_abnormal_lead_rate": 0.1,
+      "pure_norm_abnormal_lead_counts": {
+        "false_positive": 4,
+        "total": 40
+      },
+      "high_confidence_morphology": {
+        "fidelity": 0.9876352395672334,
+        "correct": 639,
+        "claims": 647,
+        "cases_with_claims": 185,
+        "eligible_cases": 248
+      },
+      "bertscore_f1": 0.8336055033206939,
+      "valid_reports": 250,
+      "verifier_audit_on_unverified_output": {
+        "n": 250,
+        "first_pass": 243,
+        "first_pass_rate": 0.972,
+        "triggered": 7,
+        "trigger_rate": 0.028000000000000025,
+        "violation_types": {
+          "normal_and_disease": 2,
+          "diagnosis_missing_in_text": 1,
+          "morphology_polarity": 5,
+          "unsupported_voltage": 1
+        }
+      }
+    },
+    "G7": {
+      "n": 250,
+      "clinical_macro_f1": 0.7329228155051672,
+      "clinical_f1_by_class": {
+        "NORM": 0.7692307692307693,
+        "MI": 0.7751196172248804,
+        "STTC": 0.7549668874172185,
+        "CD": 0.6986301369863014,
+        "HYP": 0.6666666666666666
+      },
+      "anatomical_lead_consistency": {
+        "precision": 0.608534322820037,
+        "recall": 0.3805104408352668,
+        "f1": 0.46823697359029265,
+        "tp": 328,
+        "fp": 211,
+        "fn": 534,
+        "localized_cases": 156
+      },
+      "lead_hallucination_rate": 0.3914656771799629,
+      "pure_norm_abnormal_lead_rate": 0.1,
+      "pure_norm_abnormal_lead_counts": {
+        "false_positive": 4,
+        "total": 40
+      },
+      "high_confidence_morphology": {
+        "fidelity": 0.9922360248447205,
+        "correct": 639,
+        "claims": 644,
+        "cases_with_claims": 185,
+        "eligible_cases": 248
+      },
+      "bertscore_f1": 0.8335986800193786,
+      "verification": {
+        "n": 250,
+        "first_pass": 243,
+        "first_pass_rate": 0.972,
+        "triggered": 7,
+        "trigger_rate": 0.028000000000000025,
+        "final_pass": 248,
+        "final_pass_rate": 0.992,
+        "repair_rounds": 9,
+        "initial_violation_types": {
+          "normal_and_disease": 2,
+          "diagnosis_missing_in_text": 1,
+          "morphology_polarity": 5,
+          "unsupported_voltage": 1
+        }
+      },
+      "valid_reports": 250
+    }
+  },
+  "paired_bootstrap": {
+    "method": "paired ECG-level percentile bootstrap",
+    "replicates": 2000,
+    "seed": 42,
+    "comparisons": {
+      "G7_vs_G2": {
+        "clinical_macro_f1": {
+          "delta_g7_minus_comparator": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "external_anatomical_f1": {
+          "delta_g7_minus_comparator": 0.0450775740191704,
+          "ci95": [
+            0.00861904032528642,
+            0.08167662841030213
+          ]
+        },
+        "external_lead_hallucination_rate": {
+          "delta_g7_minus_comparator": -0.057323894514636764,
+          "ci95": [
+            -0.10423122072211173,
+            -0.0106430611926429
+          ]
+        },
+        "bertscore_f1": {
+          "delta_g7_minus_comparator": -0.002334841966629031,
+          "ci95": [
+            -0.0031275762557983087,
+            -0.001540535622835154
+          ]
+        }
+      },
+      "G7_vs_G3": {
+        "clinical_macro_f1": {
+          "delta_g7_minus_comparator": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "external_anatomical_f1": {
+          "delta_g7_minus_comparator": 0.46823697359029265,
+          "ci95": [
+            0.43681265237069744,
+            0.5000088090204369
+          ]
+        },
+        "external_lead_hallucination_rate": {
+          "delta_g7_minus_comparator": 0.3914656771799629,
+          "ci95": [
+            0.34436604145876804,
+            0.43984615384615383
+          ]
+        },
+        "bertscore_f1": {
+          "delta_g7_minus_comparator": -0.0036762042045593857,
+          "ci95": [
+            -0.004911091154813701,
+            -0.00250387299060824
+          ]
+        }
+      },
+      "G7_vs_G4": {
+        "clinical_macro_f1": {
+          "delta_g7_minus_comparator": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "external_anatomical_f1": {
+          "delta_g7_minus_comparator": 0.46823697359029265,
+          "ci95": [
+            0.43681265237069744,
+            0.5000088090204369
+          ]
+        },
+        "external_lead_hallucination_rate": {
+          "delta_g7_minus_comparator": 0.3914656771799629,
+          "ci95": [
+            0.34436604145876804,
+            0.43984615384615383
+          ]
+        },
+        "bertscore_f1": {
+          "delta_g7_minus_comparator": -0.0027928647994994726,
+          "ci95": [
+            -0.0039127201795578406,
+            -0.001651697087287894
+          ]
+        }
+      },
+      "G7_vs_G5": {
+        "clinical_macro_f1": {
+          "delta_g7_minus_comparator": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "external_anatomical_f1": {
+          "delta_g7_minus_comparator": 0.00218979703561073,
+          "ci95": [
+            0.0,
+            0.0055154902050901615
+          ]
+        },
+        "external_lead_hallucination_rate": {
+          "delta_g7_minus_comparator": -0.0014579727269272147,
+          "ci95": [
+            -0.00365944295037616,
+            0.0
+          ]
+        },
+        "bertscore_f1": {
+          "delta_g7_minus_comparator": 0.001756645441055249,
+          "ci95": [
+            0.0008934866011143406,
+            0.0025769810736179285
+          ]
+        }
+      },
+      "G7_vs_G6": {
+        "clinical_macro_f1": {
+          "delta_g7_minus_comparator": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "external_anatomical_f1": {
+          "delta_g7_minus_comparator": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "external_lead_hallucination_rate": {
+          "delta_g7_minus_comparator": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "bertscore_f1": {
+          "delta_g7_minus_comparator": -6.823301315295183e-06,
+          "ci95": [
+            -0.00015132069587715235,
+            0.00011364401578894678
+          ]
+        }
+      }
+    }
+  },
+  "bertscore": {
+    "model": "FacebookAI/xlm-roberta-large",
+    "revision": "c23d21b0620b635a76227c604d44e43a9f0ee389",
+    "layer": 17,
+    "device": "mps",
+    "bert_score_version": "0.3.13",
+    "torch_version": "2.15.0",
+    "transformers_version": "5.24.1",
+    "idf": false,
+    "rescaled": false,
+    "pairs": 1750,
+    "unique_text_pairs": 1481,
+    "newly_computed_pairs": 1481,
+    "invocation_seconds": 21.8205464159837,
+    "empty_reference_ecg_ids": [],
+    "covered_pairs_by_group": {
+      "G1": 250,
+      "G2": 250,
+      "G3": 250,
+      "G4": 250,
+      "G5": 250,
+      "G6": 250,
+      "G7": 250
+    }
+  },
+  "ieeetran_compile": "passed"
+}

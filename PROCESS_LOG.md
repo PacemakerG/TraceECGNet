@@ -86,3 +86,24 @@
   - 后续全部工程、评测、绘图与 IEEEtran 写作排版切换至 Swarm **`gemini-4-neon-xhigh`**；
   - 全部完整配对 `G1`–`G7`（N=250 分层队列）、跨骨干 `Inception1D` 与 Sweep A（`k=1/5`）报告生成切换至 Swarm **`gemini-4-hydrogen-low`**（零额外 API 费，论文中如实署名）；
   - Fig. 3 五轮随机双盲临床评审采用独立跨家族模型 **`claude-sonnet-5-5-medium`**，消除自评偏置。
+
+---
+
+## Phase 3B & 论文矢量出图：Table III/IV、1,000 对双盲评审、跨家族审计与 Fig. 1–5（完成于 2026-11-27 14:08）
+
+- **执行者**：Swarm `eng-prep`（`Gemini 4 Neon XHigh`）+ 10×`Gemini 4 Hydrogen Low`（生成）+ 5×`Gemini 4 Neon Low`（1,000 对统一双盲评审）+ 456 对 `Claude Sonnet 5.5 Medium`（跨家族审计）；**主控审阅**：全部数据、统计检验与 5 张 PNG 图像均已逐项核验通过（50/50 `pytest` 全过，协议锁零改动）。
+- **Table III 核心实测（`XResNet1d101`, `Gemini 4 Hydrogen Low`, N = 250 独立患者分层队列, 2,000 次配对 Bootstrap 95% CI）**：
+  - `G2`（Vuong 基线，Input×Grad + 静态指南）：Lead P = `55.12%`, Lead R = `34.34%`, Lead F1 = **`0.4232`**, Lead HR = **`44.88%`**, BERTScore = `0.8359`。
+  - `G5`（w/o Lead-Aware RAG）：Lead F1 = `0.4660`, Morph Fidelity = `100.00% (736/736)`, BERTScore = `0.8318`, Verifier `89.6% -> 97.6%`。
+  - `G6`（Pre-Verifier）：Lead F1 = `0.4682`, Lead HR = `39.15%`, Morph Fidelity = `98.76% (639/647)`, BERTScore = `0.8336`。
+  - **`G7`（TraceECG Full）**：Lead P = **`60.85%`**, Lead R = **`38.05%`**, Lead F1 = **`0.4682`（vs G2 `+0.0451 [+0.0086, +0.0817]` 显著提升）**, Lead HR = **`39.15%`（vs G2 `-0.0573 [-0.1042, -0.0106]` 显著下降）**, High-Conf Morph Fidelity = **`99.22% (639/644)`**, BERTScore = **`0.8336`（vs G5 `+0.0018 [+0.0009, +0.0026]` 显著提升）**, Verifier **`97.2% -> 99.2%`**。
+  - 单病种/多病并发及 4 大定位超类 6/6 全子群领先：`Single-Disease +5.35%`、`Multimorbidity +3.03%`、`MI +3.8%`、`CD +2.3%`、`STTC +13.3%`、`HYP +15.6%`。
+- **Table IV 跨骨干与跨模型泛化**：
+  - 跨骨干 `Inception1D`（N=250, Hydrogen-Low）：`G2` Lead F1 `0.4234` (HR `42.54%`) → **`G7` `0.4630 (+3.96%)` / HR `37.18% (-5.36%)` / Morph `100.00%` / Verifier `90.4% -> 99.2%`**。
+  - 跨模型严格同例配对（N=112, `XResNet1d101`）：`Hydrogen-Low` `G2 0.4014 -> G6/G7 0.4642 (+6.28%)`；`DeepSeek-V4.1-Flash` `G2 0.4021 (Morph 25.0%) -> G5/G6 0.4632 / 0.4558 (+5.37%–+6.11%, Morph 99.2%–99.6%)`；全量无偏 N=910 DeepSeek 实测同步归档（`G2 0.3977 / Morph 31.6% -> G5/G6 0.4508 / 0.4435 / Morph 99.5%–99.9%`）。
+- **Fig. 3 五轮双盲临床评审（N = 1,000 对）+ 456 对跨家族审计**：
+  - `G7 vs G2`：`overall` 胜率 **`90.0% / 9.4% / 0.6%`**（患者多数投票 **`95.0% vs 1.0%`**, $p = 2.45\times 10^{-27}$）；`lead_traceability` `53.6% vs 9.0%` ($p = 8.62\times 10^{-40}$)；`logical_consistency` `98.8% vs 0.2%` ($p = 9.70\times 10^{-147}$)。
+  - `G7 vs G3`：`overall` 胜率 **`92.2% / 5.8% / 2.0%`**（患者多数投票 **`95.0% vs 2.0%`**, $p = 6.00\times 10^{-26}$）。
+  - **跨家族交叉审计（456 对，`Gemini 4 Neon Low` vs `Claude Sonnet 5.5 Medium`）**：`overall` 原始一致率 **`99.3%`**、非平局一致率 **`100.0% (413/413)`**、**Cohen's $\kappa = 0.967$**（Neon G7 胜率 `89.3%` vs Claude `88.8%`）。
+- **Fig. 4 Sweep A（Top-$k$）**：$k=3$ 在首轮通过率（`97.2%`）、BERTScore（`0.8336`）、Lead F1（`46.82%`）与 Lead HR（`39.15%`）全面达到单峰最优。
+- **Fig. 1–5 视觉验收**：全部 5 张 300 DPI `.pdf` + `.png` 矢量图均已由主控逐张审图通过，无重叠、无截断、全部基于真实实验数据与真实 Fold 10 病例 `ECG #18712`。

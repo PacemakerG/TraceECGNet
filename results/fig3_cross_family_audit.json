@@ -1,0 +1,437 @@
+{
+  "audited_at_utc": "2026-11-27T05:59:31.665065+00:00",
+  "primary_judge_model": "gemini-4-neon-low",
+  "primary_judge_display": "Gemini 4 Neon (Low)",
+  "cross_family_judge_model": "claude-sonnet-5-5-medium",
+  "cross_family_judge_display": "Claude Sonnet 5.5 (Medium)",
+  "protocol_sha256": "849e9aa488e56fef339788246deb2765262955558f34f5c953fa87e4217e2fae",
+  "cross_family_files": [
+    "judge_shard0.jsonl",
+    "judge_shard2.jsonl",
+    "judge_shard4.jsonl",
+    "judge_shard6.jsonl",
+    "judge_shard7.jsonl",
+    "judge_shard8.jsonl"
+  ],
+  "overlap_pairs_n": 456,
+  "overlap_by_matchup": {
+    "G7_vs_G2": 230,
+    "G7_vs_G3": 226
+  },
+  "all_overlap": {
+    "clinical_accuracy": {
+      "n": 456,
+      "raw_agreement_count": 456,
+      "raw_agreement_rate": 1.0,
+      "non_tie_both_n": 0,
+      "non_tie_agreement_count": 0,
+      "non_tie_agreement_rate": null,
+      "cohen_kappa": 1.0,
+      "cohen_kappa_decisive": null,
+      "primary_judge": {
+        "n": 456,
+        "g7_wins": 0,
+        "ties": 456,
+        "comparator_wins": 0,
+        "g7_win_rate": 0.0,
+        "tie_rate": 1.0,
+        "comparator_win_rate": 0.0,
+        "decisive_n": 0,
+        "g7_non_tie_win_rate": null,
+        "exact_binomial_p_two_sided": 1.0
+      },
+      "cross_family_judge": {
+        "n": 456,
+        "g7_wins": 0,
+        "ties": 456,
+        "comparator_wins": 0,
+        "g7_win_rate": 0.0,
+        "tie_rate": 1.0,
+        "comparator_win_rate": 0.0,
+        "decisive_n": 0,
+        "g7_non_tie_win_rate": null,
+        "exact_binomial_p_two_sided": 1.0
+      }
+    },
+    "lead_traceability": {
+      "n": 456,
+      "raw_agreement_count": 452,
+      "raw_agreement_rate": 0.9912280701754386,
+      "non_tie_both_n": 310,
+      "non_tie_agreement_count": 310,
+      "non_tie_agreement_rate": 1.0,
+      "cohen_kappa": 0.9827120475418694,
+      "cohen_kappa_decisive": 1.0,
+      "primary_judge": {
+        "n": 456,
+        "g7_wins": 283,
+        "ties": 145,
+        "comparator_wins": 28,
+        "g7_win_rate": 0.6206140350877193,
+        "tie_rate": 0.31798245614035087,
+        "comparator_win_rate": 0.06140350877192982,
+        "decisive_n": 311,
+        "g7_non_tie_win_rate": 0.909967845659164,
+        "exact_binomial_p_two_sided": 3.123112003762651e-54
+      },
+      "cross_family_judge": {
+        "n": 456,
+        "g7_wins": 286,
+        "ties": 143,
+        "comparator_wins": 27,
+        "g7_win_rate": 0.6271929824561403,
+        "tie_rate": 0.31359649122807015,
+        "comparator_win_rate": 0.05921052631578947,
+        "decisive_n": 313,
+        "g7_non_tie_win_rate": 0.9137380191693291,
+        "exact_binomial_p_two_sided": 9.176969394155674e-56
+      }
+    },
+    "logical_consistency": {
+      "n": 456,
+      "raw_agreement_count": 453,
+      "raw_agreement_rate": 0.993421052631579,
+      "non_tie_both_n": 443,
+      "non_tie_agreement_count": 442,
+      "non_tie_agreement_rate": 0.9977426636568849,
+      "cohen_kappa": 0.9063783191897075,
+      "cohen_kappa_decisive": 0.8560285992850192,
+      "primary_judge": {
+        "n": 456,
+        "g7_wins": 440,
+        "ties": 12,
+        "comparator_wins": 4,
+        "g7_win_rate": 0.9649122807017544,
+        "tie_rate": 0.02631578947368421,
+        "comparator_win_rate": 0.008771929824561403,
+        "decisive_n": 444,
+        "g7_non_tie_win_rate": 0.990990990990991,
+        "exact_binomial_p_two_sided": 7.097350791538145e-125
+      },
+      "cross_family_judge": {
+        "n": 456,
+        "g7_wins": 439,
+        "ties": 12,
+        "comparator_wins": 5,
+        "g7_win_rate": 0.9627192982456141,
+        "tie_rate": 0.02631578947368421,
+        "comparator_win_rate": 0.010964912280701754,
+        "decisive_n": 444,
+        "g7_non_tie_win_rate": 0.9887387387387387,
+        "exact_binomial_p_two_sided": 6.260122055518695e-123
+      }
+    },
+    "overall": {
+      "n": 456,
+      "raw_agreement_count": 453,
+      "raw_agreement_rate": 0.993421052631579,
+      "non_tie_both_n": 413,
+      "non_tie_agreement_count": 413,
+      "non_tie_agreement_rate": 1.0,
+      "cohen_kappa": 0.9668837299377862,
+      "cohen_kappa_decisive": 1.0,
+      "primary_judge": {
+        "n": 456,
+        "g7_wins": 407,
+        "ties": 40,
+        "comparator_wins": 9,
+        "g7_win_rate": 0.8925438596491229,
+        "tie_rate": 0.08771929824561403,
+        "comparator_win_rate": 0.019736842105263157,
+        "decisive_n": 416,
+        "g7_non_tie_win_rate": 0.9783653846153846,
+        "exact_binomial_p_two_sided": 1.138804883374273e-107
+      },
+      "cross_family_judge": {
+        "n": 456,
+        "g7_wins": 405,
+        "ties": 43,
+        "comparator_wins": 8,
+        "g7_win_rate": 0.8881578947368421,
+        "tie_rate": 0.09429824561403509,
+        "comparator_win_rate": 0.017543859649122806,
+        "decisive_n": 413,
+        "g7_non_tie_win_rate": 0.9806295399515739,
+        "exact_binomial_p_two_sided": 1.8911191472560875e-108
+      }
+    }
+  },
+  "by_matchup": {
+    "G7_vs_G2": {
+      "clinical_accuracy": {
+        "n": 230,
+        "raw_agreement_count": 230,
+        "raw_agreement_rate": 1.0,
+        "non_tie_both_n": 0,
+        "non_tie_agreement_count": 0,
+        "non_tie_agreement_rate": null,
+        "cohen_kappa": 1.0,
+        "cohen_kappa_decisive": null,
+        "primary_judge": {
+          "n": 230,
+          "g7_wins": 0,
+          "ties": 230,
+          "comparator_wins": 0,
+          "g7_win_rate": 0.0,
+          "tie_rate": 1.0,
+          "comparator_win_rate": 0.0,
+          "decisive_n": 0,
+          "g7_non_tie_win_rate": null,
+          "exact_binomial_p_two_sided": 1.0
+        },
+        "cross_family_judge": {
+          "n": 230,
+          "g7_wins": 0,
+          "ties": 230,
+          "comparator_wins": 0,
+          "g7_win_rate": 0.0,
+          "tie_rate": 1.0,
+          "comparator_win_rate": 0.0,
+          "decisive_n": 0,
+          "g7_non_tie_win_rate": null,
+          "exact_binomial_p_two_sided": 1.0
+        }
+      },
+      "lead_traceability": {
+        "n": 230,
+        "raw_agreement_count": 227,
+        "raw_agreement_rate": 0.9869565217391304,
+        "non_tie_both_n": 137,
+        "non_tie_agreement_count": 137,
+        "non_tie_agreement_rate": 1.0,
+        "cohen_kappa": 0.9769907963185274,
+        "cohen_kappa_decisive": 1.0,
+        "primary_judge": {
+          "n": 230,
+          "g7_wins": 118,
+          "ties": 92,
+          "comparator_wins": 20,
+          "g7_win_rate": 0.5130434782608696,
+          "tie_rate": 0.4,
+          "comparator_win_rate": 0.08695652173913043,
+          "decisive_n": 138,
+          "g7_non_tie_win_rate": 0.855072463768116,
+          "exact_binomial_p_two_sided": 4.178152785938489e-18
+        },
+        "cross_family_judge": {
+          "n": 230,
+          "g7_wins": 120,
+          "ties": 91,
+          "comparator_wins": 19,
+          "g7_win_rate": 0.5217391304347826,
+          "tie_rate": 0.39565217391304347,
+          "comparator_win_rate": 0.08260869565217391,
+          "decisive_n": 139,
+          "g7_non_tie_win_rate": 0.8633093525179856,
+          "exact_binomial_p_two_sided": 4.014723454584784e-19
+        }
+      },
+      "logical_consistency": {
+        "n": 230,
+        "raw_agreement_count": 230,
+        "raw_agreement_rate": 1.0,
+        "non_tie_both_n": 225,
+        "non_tie_agreement_count": 225,
+        "non_tie_agreement_rate": 1.0,
+        "cohen_kappa": 1.0,
+        "cohen_kappa_decisive": 1.0,
+        "primary_judge": {
+          "n": 230,
+          "g7_wins": 224,
+          "ties": 5,
+          "comparator_wins": 1,
+          "g7_win_rate": 0.9739130434782609,
+          "tie_rate": 0.021739130434782608,
+          "comparator_win_rate": 0.004347826086956522,
+          "decisive_n": 225,
+          "g7_non_tie_win_rate": 0.9955555555555555,
+          "exact_binomial_p_two_sided": 8.382805900553572e-66
+        },
+        "cross_family_judge": {
+          "n": 230,
+          "g7_wins": 224,
+          "ties": 5,
+          "comparator_wins": 1,
+          "g7_win_rate": 0.9739130434782609,
+          "tie_rate": 0.021739130434782608,
+          "comparator_win_rate": 0.004347826086956522,
+          "decisive_n": 225,
+          "g7_non_tie_win_rate": 0.9955555555555555,
+          "exact_binomial_p_two_sided": 8.382805900553572e-66
+        }
+      },
+      "overall": {
+        "n": 230,
+        "raw_agreement_count": 228,
+        "raw_agreement_rate": 0.991304347826087,
+        "non_tie_both_n": 201,
+        "non_tie_agreement_count": 201,
+        "non_tie_agreement_rate": 1.0,
+        "cohen_kappa": 0.963223536936361,
+        "cohen_kappa_decisive": 1.0,
+        "primary_judge": {
+          "n": 230,
+          "g7_wins": 200,
+          "ties": 27,
+          "comparator_wins": 3,
+          "g7_win_rate": 0.8695652173913043,
+          "tie_rate": 0.11739130434782609,
+          "comparator_win_rate": 0.013043478260869565,
+          "decisive_n": 203,
+          "g7_non_tie_win_rate": 0.9852216748768473,
+          "exact_binomial_p_two_sided": 2.1693555718929497e-55
+        },
+        "cross_family_judge": {
+          "n": 230,
+          "g7_wins": 198,
+          "ties": 29,
+          "comparator_wins": 3,
+          "g7_win_rate": 0.8608695652173913,
+          "tie_rate": 0.12608695652173912,
+          "comparator_win_rate": 0.013043478260869565,
+          "decisive_n": 201,
+          "g7_non_tie_win_rate": 0.9850746268656716,
+          "exact_binomial_p_two_sided": 8.423485926143397e-55
+        }
+      }
+    },
+    "G7_vs_G3": {
+      "clinical_accuracy": {
+        "n": 226,
+        "raw_agreement_count": 226,
+        "raw_agreement_rate": 1.0,
+        "non_tie_both_n": 0,
+        "non_tie_agreement_count": 0,
+        "non_tie_agreement_rate": null,
+        "cohen_kappa": 1.0,
+        "cohen_kappa_decisive": null,
+        "primary_judge": {
+          "n": 226,
+          "g7_wins": 0,
+          "ties": 226,
+          "comparator_wins": 0,
+          "g7_win_rate": 0.0,
+          "tie_rate": 1.0,
+          "comparator_win_rate": 0.0,
+          "decisive_n": 0,
+          "g7_non_tie_win_rate": null,
+          "exact_binomial_p_two_sided": 1.0
+        },
+        "cross_family_judge": {
+          "n": 226,
+          "g7_wins": 0,
+          "ties": 226,
+          "comparator_wins": 0,
+          "g7_win_rate": 0.0,
+          "tie_rate": 1.0,
+          "comparator_win_rate": 0.0,
+          "decisive_n": 0,
+          "g7_non_tie_win_rate": null,
+          "exact_binomial_p_two_sided": 1.0
+        }
+      },
+      "lead_traceability": {
+        "n": 226,
+        "raw_agreement_count": 225,
+        "raw_agreement_rate": 0.995575221238938,
+        "non_tie_both_n": 173,
+        "non_tie_agreement_count": 173,
+        "non_tie_agreement_rate": 1.0,
+        "cohen_kappa": 0.9891689830346018,
+        "cohen_kappa_decisive": 1.0,
+        "primary_judge": {
+          "n": 226,
+          "g7_wins": 165,
+          "ties": 53,
+          "comparator_wins": 8,
+          "g7_win_rate": 0.7300884955752213,
+          "tie_rate": 0.2345132743362832,
+          "comparator_win_rate": 0.035398230088495575,
+          "decisive_n": 173,
+          "g7_non_tie_win_rate": 0.953757225433526,
+          "exact_binomial_p_two_sided": 2.9625685282015926e-39
+        },
+        "cross_family_judge": {
+          "n": 226,
+          "g7_wins": 166,
+          "ties": 52,
+          "comparator_wins": 8,
+          "g7_win_rate": 0.7345132743362832,
+          "tie_rate": 0.23008849557522124,
+          "comparator_win_rate": 0.035398230088495575,
+          "decisive_n": 174,
+          "g7_non_tie_win_rate": 0.9540229885057471,
+          "exact_binomial_p_two_sided": 1.552207320699993e-39
+        }
+      },
+      "logical_consistency": {
+        "n": 226,
+        "raw_agreement_count": 223,
+        "raw_agreement_rate": 0.9867256637168141,
+        "non_tie_both_n": 218,
+        "non_tie_agreement_count": 217,
+        "non_tie_agreement_rate": 0.9954128440366973,
+        "cohen_kappa": 0.8518032786885241,
+        "cohen_kappa_decisive": 0.7977736549165133,
+        "primary_judge": {
+          "n": 226,
+          "g7_wins": 216,
+          "ties": 7,
+          "comparator_wins": 3,
+          "g7_win_rate": 0.9557522123893806,
+          "tie_rate": 0.030973451327433628,
+          "comparator_win_rate": 0.01327433628318584,
+          "decisive_n": 219,
+          "g7_non_tie_win_rate": 0.9863013698630136,
+          "exact_binomial_p_two_sided": 4.1561150466416063e-60
+        },
+        "cross_family_judge": {
+          "n": 226,
+          "g7_wins": 215,
+          "ties": 7,
+          "comparator_wins": 4,
+          "g7_win_rate": 0.9513274336283186,
+          "tie_rate": 0.030973451327433628,
+          "comparator_win_rate": 0.017699115044247787,
+          "decisive_n": 219,
+          "g7_non_tie_win_rate": 0.9817351598173516,
+          "exact_binomial_p_two_sided": 2.254980983106865e-58
+        }
+      },
+      "overall": {
+        "n": 226,
+        "raw_agreement_count": 225,
+        "raw_agreement_rate": 0.995575221238938,
+        "non_tie_both_n": 212,
+        "non_tie_agreement_count": 212,
+        "non_tie_agreement_rate": 1.0,
+        "cohen_kappa": 0.9718028696194635,
+        "cohen_kappa_decisive": 1.0,
+        "primary_judge": {
+          "n": 226,
+          "g7_wins": 207,
+          "ties": 13,
+          "comparator_wins": 6,
+          "g7_win_rate": 0.915929203539823,
+          "tie_rate": 0.05752212389380531,
+          "comparator_win_rate": 0.02654867256637168,
+          "decisive_n": 213,
+          "g7_non_tie_win_rate": 0.971830985915493,
+          "exact_binomial_p_two_sided": 1.889655025606247e-53
+        },
+        "cross_family_judge": {
+          "n": 226,
+          "g7_wins": 207,
+          "ties": 14,
+          "comparator_wins": 5,
+          "g7_win_rate": 0.915929203539823,
+          "tie_rate": 0.061946902654867256,
+          "comparator_win_rate": 0.022123893805309734,
+          "decisive_n": 212,
+          "g7_non_tie_win_rate": 0.9764150943396226,
+          "exact_binomial_p_two_sided": 1.0593782498164916e-54
+        }
+      }
+    }
+  }
+}

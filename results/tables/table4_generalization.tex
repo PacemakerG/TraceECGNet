@@ -1,0 +1,33 @@
+\begin{table*}[t]
+\centering
+\scriptsize
+\caption{Cross-backbone (XResNet1d101 vs.\ Inception1D) and cross-model (Gemini 4 Hydrogen Low vs.\ DeepSeek-V4.1-Flash) generalization on Fold 10.}
+\label{tab:table4-generalization}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llllrrrrrrrrrrr}
+\hline
+Axis & Model & Backbone & Group & $N$ & Clin F1 & Lead P & Lead R & Lead F1 & Lead HR & NORM HR & Morph. F. & BERT F1 & 1st Pass & Final \\
+\hline
+Backbone & Hydrogen-Low & XResNet1d101 & G1 & 250 & 0.7329 & -- & 0.0000 & 0.0000 & -- & 0.0000 & -- & 0.8361 & -- & -- \\
+Backbone & Hydrogen-Low & XResNet1d101 & G2 & 250 & 0.7329 & 0.5512 & 0.3434 & 0.4232 & 0.4488 & 0.1000 & -- & 0.8359 & -- & -- \\
+Backbone & Hydrogen-Low & XResNet1d101 & G6 & 250 & 0.7329 & 0.6085 & 0.3805 & 0.4682 & 0.3915 & 0.1000 & 0.9876 & 0.8336 & -- & -- \\
+Backbone & Hydrogen-Low & XResNet1d101 & G7 & 250 & 0.7329 & 0.6085 & 0.3805 & 0.4682 & 0.3915 & 0.1000 & 0.9922 & 0.8336 & 0.9720 & 0.9920 \\
+Backbone & Hydrogen-Low & Inception1D & G1 & 250 & 0.7271 & -- & 0.0000 & 0.0000 & -- & 0.0000 & -- & 0.8360 & -- & -- \\
+Backbone & Hydrogen-Low & Inception1D & G2 & 250 & 0.7271 & 0.5746 & 0.3353 & 0.4234 & 0.4254 & 0.1250 & -- & 0.8355 & -- & -- \\
+Backbone & Hydrogen-Low & Inception1D & G6 & 250 & 0.7271 & 0.6282 & 0.3666 & 0.4630 & 0.3718 & 0.1250 & 1.0000 & 0.8344 & -- & -- \\
+Backbone & Hydrogen-Low & Inception1D & G7 & 250 & 0.7271 & 0.6282 & 0.3666 & 0.4630 & 0.3718 & 0.1250 & 1.0000 & 0.8346 & 0.9040 & 0.9920 \\
+Model (910) & DeepSeek-Flash & XResNet1d101 & G1 & 910 & 0.7250 & -- & 0.0000 & 0.0000 & -- & 0.0000 & -- & 0.8425 & -- & -- \\
+Model (910) & DeepSeek-Flash & XResNet1d101 & G2 & 910 & 0.7447 & 0.5558 & 0.3096 & 0.3977 & 0.4442 & 0.1127 & 0.3158 & 0.8413 & -- & -- \\
+Model (910) & DeepSeek-Flash & XResNet1d101 & G5 & 910 & 0.7424 & 0.6140 & 0.3562 & 0.4508 & 0.3860 & 0.1535 & 0.9987 & 0.8402 & 0.9077 & 0.9681 \\
+Model (910) & DeepSeek-Flash & XResNet1d101 & G6 & 910 & 0.7428 & 0.6076 & 0.3492 & 0.4435 & 0.3924 & 0.1511 & 0.9954 & 0.8442 & -- & -- \\
+Paired (112) & Hydrogen-Low & XResNet1d101 & G1 & 112 & 0.7651 & -- & 0.0000 & 0.0000 & -- & 0.0000 & -- & 0.8390 & -- & -- \\
+Paired (112) & Hydrogen-Low & XResNet1d101 & G2 & 112 & 0.7651 & 0.5251 & 0.3249 & 0.4014 & 0.4749 & 0.0833 & -- & 0.8392 & -- & -- \\
+Paired (112) & Hydrogen-Low & XResNet1d101 & G5 & 112 & 0.7651 & 0.6073 & 0.3757 & 0.4642 & 0.3927 & 0.0833 & 1.0000 & 0.8351 & 0.8929 & 0.9643 \\
+Paired (112) & Hydrogen-Low & XResNet1d101 & G6 & 112 & 0.7651 & 0.6073 & 0.3757 & 0.4642 & 0.3927 & 0.0833 & 0.9963 & 0.8365 & -- & -- \\
+Paired (112) & DeepSeek-Flash & XResNet1d101 & G1 & 112 & 0.7550 & -- & 0.0000 & 0.0000 & -- & 0.0000 & -- & 0.8437 & -- & -- \\
+Paired (112) & DeepSeek-Flash & XResNet1d101 & G2 & 112 & 0.7651 & 0.5275 & 0.3249 & 0.4021 & 0.4725 & 0.0000 & 0.2500 & 0.8421 & -- & -- \\
+Paired (112) & DeepSeek-Flash & XResNet1d101 & G5 & 112 & 0.7651 & 0.6111 & 0.3729 & 0.4632 & 0.3889 & 0.0833 & 0.9962 & 0.8423 & 0.9107 & 0.9821 \\
+Paired (112) & DeepSeek-Flash & XResNet1d101 & G6 & 112 & 0.7625 & 0.6085 & 0.3644 & 0.4558 & 0.3915 & 0.0417 & 0.9922 & 0.8453 & -- & -- \\
+\hline
+\end{tabular}
+\end{table*}

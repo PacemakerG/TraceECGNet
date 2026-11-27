@@ -1,0 +1,3361 @@
+{
+  "counts": {
+    "all": 250,
+    "external_localization": 156,
+    "pure_norm": 40,
+    "single_disease": 155,
+    "multimorbidity": 55,
+    "single_label_disease": 155,
+    "stratum_NORM": 40,
+    "stratum_localized_MI": 55,
+    "stratum_CD": 40,
+    "stratum_STTC": 35,
+    "stratum_HYP": 25,
+    "stratum_multimorbidity": 55
+  },
+  "groups": {
+    "G1": {
+      "all": {
+        "n": 250,
+        "clinical_macro_f1": 0.7329228155051672,
+        "clinical_f1_by_class": {
+          "NORM": 0.7692307692307693,
+          "MI": 0.7751196172248804,
+          "STTC": 0.7549668874172185,
+          "CD": 0.6986301369863014,
+          "HYP": 0.6666666666666666
+        },
+        "anatomical_lead_consistency": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 862,
+          "localized_cases": 156
+        },
+        "lead_hallucination_rate": null,
+        "pure_norm_abnormal_lead_rate": 0.0,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 40
+        },
+        "high_confidence_morphology": {
+          "fidelity": null,
+          "correct": 0,
+          "claims": 0,
+          "cases_with_claims": 0,
+          "eligible_cases": 248
+        },
+        "bertscore_f1": 0.8360886707305908
+      },
+      "external_localization": {
+        "n": 156,
+        "clinical_macro_f1": 0.5899727327578204,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.8229166666666666,
+          "STTC": 0.6736842105263158,
+          "CD": 0.7619047619047619,
+          "HYP": 0.691358024691358
+        },
+        "anatomical_lead_consistency": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 862,
+          "localized_cases": 156
+        },
+        "lead_hallucination_rate": null,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": null,
+          "correct": 0,
+          "claims": 0,
+          "cases_with_claims": 0,
+          "eligible_cases": 154
+        },
+        "bertscore_f1": 0.8347183783084918
+      },
+      "pure_norm": {
+        "n": 40,
+        "clinical_macro_f1": 0.2,
+        "clinical_f1_by_class": {
+          "NORM": 1.0,
+          "MI": 0.0,
+          "STTC": 0.0,
+          "CD": 0.0,
+          "HYP": 0.0
+        },
+        "anatomical_lead_consistency": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "localized_cases": 0
+        },
+        "lead_hallucination_rate": null,
+        "pure_norm_abnormal_lead_rate": 0.0,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 40
+        },
+        "high_confidence_morphology": {
+          "fidelity": null,
+          "correct": 0,
+          "claims": 0,
+          "cases_with_claims": 0,
+          "eligible_cases": 40
+        },
+        "bertscore_f1": 0.8406257480382919
+      },
+      "single_disease": {
+        "n": 155,
+        "clinical_macro_f1": 0.5401199483195387,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.732824427480916,
+          "STTC": 0.6829268292682927,
+          "CD": 0.6666666666666666,
+          "HYP": 0.6181818181818182
+        },
+        "anatomical_lead_consistency": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 541,
+          "localized_cases": 107
+        },
+        "lead_hallucination_rate": null,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": null,
+          "correct": 0,
+          "claims": 0,
+          "cases_with_claims": 0,
+          "eligible_cases": 154
+        },
+        "bertscore_f1": 0.8355464385401818
+      },
+      "multimorbidity": {
+        "n": 55,
+        "clinical_macro_f1": 0.6400835970155083,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.8571428571428571,
+          "STTC": 0.8405797101449275,
+          "CD": 0.7857142857142857,
+          "HYP": 0.7169811320754716
+        },
+        "anatomical_lead_consistency": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 321,
+          "localized_cases": 49
+        },
+        "lead_hallucination_rate": null,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": null,
+          "correct": 0,
+          "claims": 0,
+          "cases_with_claims": 0,
+          "eligible_cases": 54
+        },
+        "bertscore_f1": 0.8343170870434155
+      },
+      "single_label_disease": {
+        "n": 155,
+        "clinical_macro_f1": 0.5401199483195387,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.732824427480916,
+          "STTC": 0.6829268292682927,
+          "CD": 0.6666666666666666,
+          "HYP": 0.6181818181818182
+        },
+        "anatomical_lead_consistency": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 541,
+          "localized_cases": 107
+        },
+        "lead_hallucination_rate": null,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": null,
+          "correct": 0,
+          "claims": 0,
+          "cases_with_claims": 0,
+          "eligible_cases": 154
+        },
+        "bertscore_f1": 0.8355464385401818
+      },
+      "stratum_NORM": {
+        "n": 40,
+        "clinical_macro_f1": 0.2,
+        "clinical_f1_by_class": {
+          "NORM": 1.0,
+          "MI": 0.0,
+          "STTC": 0.0,
+          "CD": 0.0,
+          "HYP": 0.0
+        },
+        "anatomical_lead_consistency": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "localized_cases": 0
+        },
+        "lead_hallucination_rate": null,
+        "pure_norm_abnormal_lead_rate": 0.0,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 40
+        },
+        "high_confidence_morphology": {
+          "fidelity": null,
+          "correct": 0,
+          "claims": 0,
+          "cases_with_claims": 0,
+          "eligible_cases": 40
+        },
+        "bertscore_f1": 0.8406257480382919
+      },
+      "stratum_localized_MI": {
+        "n": 55,
+        "clinical_macro_f1": 0.18640776699029127,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.9320388349514563,
+          "STTC": 0.0,
+          "CD": 0.0,
+          "HYP": 0.0
+        },
+        "anatomical_lead_consistency": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 284,
+          "localized_cases": 55
+        },
+        "lead_hallucination_rate": null,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": null,
+          "correct": 0,
+          "claims": 0,
+          "cases_with_claims": 0,
+          "eligible_cases": 55
+        },
+        "bertscore_f1": 0.8359649647365917
+      },
+      "stratum_CD": {
+        "n": 40,
+        "clinical_macro_f1": 0.1681159420289855,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.0,
+          "STTC": 0.0,
+          "CD": 0.8405797101449275,
+          "HYP": 0.0
+        },
+        "anatomical_lead_consistency": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 154,
+          "localized_cases": 33
+        },
+        "lead_hallucination_rate": null,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": null,
+          "correct": 0,
+          "claims": 0,
+          "cases_with_claims": 0,
+          "eligible_cases": 39
+        },
+        "bertscore_f1": 0.8270696416497231
+      },
+      "stratum_STTC": {
+        "n": 35,
+        "clinical_macro_f1": 0.17777777777777776,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.0,
+          "STTC": 0.8888888888888888,
+          "CD": 0.0,
+          "HYP": 0.0
+        },
+        "anatomical_lead_consistency": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 47,
+          "localized_cases": 8
+        },
+        "lead_hallucination_rate": null,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": null,
+          "correct": 0,
+          "claims": 0,
+          "cases_with_claims": 0,
+          "eligible_cases": 35
+        },
+        "bertscore_f1": 0.8334405354091099
+      },
+      "stratum_HYP": {
+        "n": 25,
+        "clinical_macro_f1": 0.1619047619047619,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.0,
+          "STTC": 0.0,
+          "CD": 0.0,
+          "HYP": 0.8095238095238095
+        },
+        "anatomical_lead_consistency": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 56,
+          "localized_cases": 11
+        },
+        "lead_hallucination_rate": null,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": null,
+          "correct": 0,
+          "claims": 0,
+          "cases_with_claims": 0,
+          "eligible_cases": 25
+        },
+        "bertscore_f1": 0.8511368203163147
+      },
+      "stratum_multimorbidity": {
+        "n": 55,
+        "clinical_macro_f1": 0.6400835970155083,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.8571428571428571,
+          "STTC": 0.8405797101449275,
+          "CD": 0.7857142857142857,
+          "HYP": 0.7169811320754716
+        },
+        "anatomical_lead_consistency": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 321,
+          "localized_cases": 49
+        },
+        "lead_hallucination_rate": null,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": null,
+          "correct": 0,
+          "claims": 0,
+          "cases_with_claims": 0,
+          "eligible_cases": 54
+        },
+        "bertscore_f1": 0.8343170870434155
+      }
+    },
+    "G2": {
+      "all": {
+        "n": 250,
+        "clinical_macro_f1": 0.7329228155051672,
+        "clinical_f1_by_class": {
+          "NORM": 0.7692307692307693,
+          "MI": 0.7751196172248804,
+          "STTC": 0.7549668874172185,
+          "CD": 0.6986301369863014,
+          "HYP": 0.6666666666666666
+        },
+        "anatomical_lead_consistency": {
+          "precision": 0.5512104283054003,
+          "recall": 0.3433874709976798,
+          "f1": 0.42315939957112225,
+          "tp": 296,
+          "fp": 241,
+          "fn": 566,
+          "localized_cases": 156
+        },
+        "lead_hallucination_rate": 0.44878957169459965,
+        "pure_norm_abnormal_lead_rate": 0.1,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 4,
+          "total": 40
+        },
+        "high_confidence_morphology": {
+          "fidelity": null,
+          "correct": 0,
+          "claims": 0,
+          "cases_with_claims": 0,
+          "eligible_cases": 248
+        },
+        "bertscore_f1": 0.8359335219860077
+      },
+      "external_localization": {
+        "n": 156,
+        "clinical_macro_f1": 0.5899727327578204,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.8229166666666666,
+          "STTC": 0.6736842105263158,
+          "CD": 0.7619047619047619,
+          "HYP": 0.691358024691358
+        },
+        "anatomical_lead_consistency": {
+          "precision": 0.5512104283054003,
+          "recall": 0.3433874709976798,
+          "f1": 0.42315939957112225,
+          "tp": 296,
+          "fp": 241,
+          "fn": 566,
+          "localized_cases": 156
+        },
+        "lead_hallucination_rate": 0.44878957169459965,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": null,
+          "correct": 0,
+          "claims": 0,
+          "cases_with_claims": 0,
+          "eligible_cases": 154
+        },
+        "bertscore_f1": 0.8336635980850611
+      },
+      "pure_norm": {
+        "n": 40,
+        "clinical_macro_f1": 0.2,
+        "clinical_f1_by_class": {
+          "NORM": 1.0,
+          "MI": 0.0,
+          "STTC": 0.0,
+          "CD": 0.0,
+          "HYP": 0.0
+        },
+        "anatomical_lead_consistency": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "localized_cases": 0
+        },
+        "lead_hallucination_rate": null,
+        "pure_norm_abnormal_lead_rate": 0.1,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 4,
+          "total": 40
+        },
+        "high_confidence_morphology": {
+          "fidelity": null,
+          "correct": 0,
+          "claims": 0,
+          "cases_with_claims": 0,
+          "eligible_cases": 40
+        },
+        "bertscore_f1": 0.8447969004511833
+      },
+      "single_disease": {
+        "n": 155,
+        "clinical_macro_f1": 0.5401199483195387,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.732824427480916,
+          "STTC": 0.6829268292682927,
+          "CD": 0.6666666666666666,
+          "HYP": 0.6181818181818182
+        },
+        "anatomical_lead_consistency": {
+          "precision": 0.5014409221902018,
+          "recall": 0.32162661737523107,
+          "f1": 0.3918918918918919,
+          "tp": 174,
+          "fp": 173,
+          "fn": 367,
+          "localized_cases": 107
+        },
+        "lead_hallucination_rate": 0.49855907780979825,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": null,
+          "correct": 0,
+          "claims": 0,
+          "cases_with_claims": 0,
+          "eligible_cases": 154
+        },
+        "bertscore_f1": 0.8339004039764404
+      },
+      "multimorbidity": {
+        "n": 55,
+        "clinical_macro_f1": 0.6400835970155083,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.8571428571428571,
+          "STTC": 0.8405797101449275,
+          "CD": 0.7857142857142857,
+          "HYP": 0.7169811320754716
+        },
+        "anatomical_lead_consistency": {
+          "precision": 0.6421052631578947,
+          "recall": 0.38006230529595014,
+          "f1": 0.4774951076320939,
+          "tp": 122,
+          "fp": 68,
+          "fn": 199,
+          "localized_cases": 49
+        },
+        "lead_hallucination_rate": 0.35789473684210527,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": null,
+          "correct": 0,
+          "claims": 0,
+          "cases_with_claims": 0,
+          "eligible_cases": 54
+        },
+        "bertscore_f1": 0.8352171247655695
+      },
+      "single_label_disease": {
+        "n": 155,
+        "clinical_macro_f1": 0.5401199483195387,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.732824427480916,
+          "STTC": 0.6829268292682927,
+          "CD": 0.6666666666666666,
+          "HYP": 0.6181818181818182
+        },
+        "anatomical_lead_consistency": {
+          "precision": 0.5014409221902018,
+          "recall": 0.32162661737523107,
+          "f1": 0.3918918918918919,
+          "tp": 174,
+          "fp": 173,
+          "fn": 367,
+          "localized_cases": 107
+        },
+        "lead_hallucination_rate": 0.49855907780979825,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": null,
+          "correct": 0,
+          "claims": 0,
+          "cases_with_claims": 0,
+          "eligible_cases": 154
+        },
+        "bertscore_f1": 0.8339004039764404
+      },
+      "stratum_NORM": {
+        "n": 40,
+        "clinical_macro_f1": 0.2,
+        "clinical_f1_by_class": {
+          "NORM": 1.0,
+          "MI": 0.0,
+          "STTC": 0.0,
+          "CD": 0.0,
+          "HYP": 0.0
+        },
+        "anatomical_lead_consistency": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "localized_cases": 0
+        },
+        "lead_hallucination_rate": null,
+        "pure_norm_abnormal_lead_rate": 0.1,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 4,
+          "total": 40
+        },
+        "high_confidence_morphology": {
+          "fidelity": null,
+          "correct": 0,
+          "claims": 0,
+          "cases_with_claims": 0,
+          "eligible_cases": 40
+        },
+        "bertscore_f1": 0.8447969004511833
+      },
+      "stratum_localized_MI": {
+        "n": 55,
+        "clinical_macro_f1": 0.18640776699029127,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.9320388349514563,
+          "STTC": 0.0,
+          "CD": 0.0,
+          "HYP": 0.0
+        },
+        "anatomical_lead_consistency": {
+          "precision": 0.5549132947976878,
+          "recall": 0.3380281690140845,
+          "f1": 0.4201312910284464,
+          "tp": 96,
+          "fp": 77,
+          "fn": 188,
+          "localized_cases": 55
+        },
+        "lead_hallucination_rate": 0.44508670520231214,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": null,
+          "correct": 0,
+          "claims": 0,
+          "cases_with_claims": 0,
+          "eligible_cases": 55
+        },
+        "bertscore_f1": 0.8334162831306458
+      },
+      "stratum_CD": {
+        "n": 40,
+        "clinical_macro_f1": 0.1681159420289855,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.0,
+          "STTC": 0.0,
+          "CD": 0.8405797101449275,
+          "HYP": 0.0
+        },
+        "anatomical_lead_consistency": {
+          "precision": 0.44642857142857145,
+          "recall": 0.3246753246753247,
+          "f1": 0.37593984962406013,
+          "tp": 50,
+          "fp": 62,
+          "fn": 104,
+          "localized_cases": 33
+        },
+        "lead_hallucination_rate": 0.5535714285714286,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": null,
+          "correct": 0,
+          "claims": 0,
+          "cases_with_claims": 0,
+          "eligible_cases": 39
+        },
+        "bertscore_f1": 0.8238469123840332
+      },
+      "stratum_STTC": {
+        "n": 35,
+        "clinical_macro_f1": 0.17777777777777776,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.0,
+          "STTC": 0.8888888888888888,
+          "CD": 0.0,
+          "HYP": 0.0
+        },
+        "anatomical_lead_consistency": {
+          "precision": 0.35714285714285715,
+          "recall": 0.2127659574468085,
+          "f1": 0.26666666666666666,
+          "tp": 10,
+          "fp": 18,
+          "fn": 37,
+          "localized_cases": 8
+        },
+        "lead_hallucination_rate": 0.6428571428571429,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": null,
+          "correct": 0,
+          "claims": 0,
+          "cases_with_claims": 0,
+          "eligible_cases": 35
+        },
+        "bertscore_f1": 0.8330478634153093
+      },
+      "stratum_HYP": {
+        "n": 25,
+        "clinical_macro_f1": 0.1619047619047619,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.0,
+          "STTC": 0.0,
+          "CD": 0.0,
+          "HYP": 0.8095238095238095
+        },
+        "anatomical_lead_consistency": {
+          "precision": 0.5294117647058824,
+          "recall": 0.32142857142857145,
+          "f1": 0.4,
+          "tp": 18,
+          "fp": 16,
+          "fn": 38,
+          "localized_cases": 11
+        },
+        "lead_hallucination_rate": 0.47058823529411764,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": null,
+          "correct": 0,
+          "claims": 0,
+          "cases_with_claims": 0,
+          "eligible_cases": 25
+        },
+        "bertscore_f1": 0.8522446131706238
+      },
+      "stratum_multimorbidity": {
+        "n": 55,
+        "clinical_macro_f1": 0.6400835970155083,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.8571428571428571,
+          "STTC": 0.8405797101449275,
+          "CD": 0.7857142857142857,
+          "HYP": 0.7169811320754716
+        },
+        "anatomical_lead_consistency": {
+          "precision": 0.6421052631578947,
+          "recall": 0.38006230529595014,
+          "f1": 0.4774951076320939,
+          "tp": 122,
+          "fp": 68,
+          "fn": 199,
+          "localized_cases": 49
+        },
+        "lead_hallucination_rate": 0.35789473684210527,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": null,
+          "correct": 0,
+          "claims": 0,
+          "cases_with_claims": 0,
+          "eligible_cases": 54
+        },
+        "bertscore_f1": 0.8352171247655695
+      }
+    },
+    "G3": {
+      "all": {
+        "n": 250,
+        "clinical_macro_f1": 0.7329228155051672,
+        "clinical_f1_by_class": {
+          "NORM": 0.7692307692307693,
+          "MI": 0.7751196172248804,
+          "STTC": 0.7549668874172185,
+          "CD": 0.6986301369863014,
+          "HYP": 0.6666666666666666
+        },
+        "anatomical_lead_consistency": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 862,
+          "localized_cases": 156
+        },
+        "lead_hallucination_rate": null,
+        "pure_norm_abnormal_lead_rate": 0.0,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 40
+        },
+        "high_confidence_morphology": {
+          "fidelity": null,
+          "correct": 0,
+          "claims": 0,
+          "cases_with_claims": 0,
+          "eligible_cases": 248
+        },
+        "bertscore_f1": 0.837274884223938
+      },
+      "external_localization": {
+        "n": 156,
+        "clinical_macro_f1": 0.5899727327578204,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.8229166666666666,
+          "STTC": 0.6736842105263158,
+          "CD": 0.7619047619047619,
+          "HYP": 0.691358024691358
+        },
+        "anatomical_lead_consistency": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 862,
+          "localized_cases": 156
+        },
+        "lead_hallucination_rate": null,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": null,
+          "correct": 0,
+          "claims": 0,
+          "cases_with_claims": 0,
+          "eligible_cases": 154
+        },
+        "bertscore_f1": 0.8357775207513418
+      },
+      "pure_norm": {
+        "n": 40,
+        "clinical_macro_f1": 0.2,
+        "clinical_f1_by_class": {
+          "NORM": 1.0,
+          "MI": 0.0,
+          "STTC": 0.0,
+          "CD": 0.0,
+          "HYP": 0.0
+        },
+        "anatomical_lead_consistency": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "localized_cases": 0
+        },
+        "lead_hallucination_rate": null,
+        "pure_norm_abnormal_lead_rate": 0.0,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 40
+        },
+        "high_confidence_morphology": {
+          "fidelity": null,
+          "correct": 0,
+          "claims": 0,
+          "cases_with_claims": 0,
+          "eligible_cases": 40
+        },
+        "bertscore_f1": 0.8440358489751816
+      },
+      "single_disease": {
+        "n": 155,
+        "clinical_macro_f1": 0.5401199483195387,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.732824427480916,
+          "STTC": 0.6829268292682927,
+          "CD": 0.6666666666666666,
+          "HYP": 0.6181818181818182
+        },
+        "anatomical_lead_consistency": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 541,
+          "localized_cases": 107
+        },
+        "lead_hallucination_rate": null,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": null,
+          "correct": 0,
+          "claims": 0,
+          "cases_with_claims": 0,
+          "eligible_cases": 154
+        },
+        "bertscore_f1": 0.8358373030539482
+      },
+      "multimorbidity": {
+        "n": 55,
+        "clinical_macro_f1": 0.6400835970155083,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.8571428571428571,
+          "STTC": 0.8405797101449275,
+          "CD": 0.7857142857142857,
+          "HYP": 0.7169811320754716
+        },
+        "anatomical_lead_consistency": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 321,
+          "localized_cases": 49
+        },
+        "lead_hallucination_rate": null,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": null,
+          "correct": 0,
+          "claims": 0,
+          "cases_with_claims": 0,
+          "eligible_cases": 54
+        },
+        "bertscore_f1": 0.8364091840657321
+      },
+      "single_label_disease": {
+        "n": 155,
+        "clinical_macro_f1": 0.5401199483195387,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.732824427480916,
+          "STTC": 0.6829268292682927,
+          "CD": 0.6666666666666666,
+          "HYP": 0.6181818181818182
+        },
+        "anatomical_lead_consistency": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 541,
+          "localized_cases": 107
+        },
+        "lead_hallucination_rate": null,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": null,
+          "correct": 0,
+          "claims": 0,
+          "cases_with_claims": 0,
+          "eligible_cases": 154
+        },
+        "bertscore_f1": 0.8358373030539482
+      },
+      "stratum_NORM": {
+        "n": 40,
+        "clinical_macro_f1": 0.2,
+        "clinical_f1_by_class": {
+          "NORM": 1.0,
+          "MI": 0.0,
+          "STTC": 0.0,
+          "CD": 0.0,
+          "HYP": 0.0
+        },
+        "anatomical_lead_consistency": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "localized_cases": 0
+        },
+        "lead_hallucination_rate": null,
+        "pure_norm_abnormal_lead_rate": 0.0,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 40
+        },
+        "high_confidence_morphology": {
+          "fidelity": null,
+          "correct": 0,
+          "claims": 0,
+          "cases_with_claims": 0,
+          "eligible_cases": 40
+        },
+        "bertscore_f1": 0.8440358489751816
+      },
+      "stratum_localized_MI": {
+        "n": 55,
+        "clinical_macro_f1": 0.18640776699029127,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.9320388349514563,
+          "STTC": 0.0,
+          "CD": 0.0,
+          "HYP": 0.0
+        },
+        "anatomical_lead_consistency": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 284,
+          "localized_cases": 55
+        },
+        "lead_hallucination_rate": null,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": null,
+          "correct": 0,
+          "claims": 0,
+          "cases_with_claims": 0,
+          "eligible_cases": 55
+        },
+        "bertscore_f1": 0.83653954484246
+      },
+      "stratum_CD": {
+        "n": 40,
+        "clinical_macro_f1": 0.1681159420289855,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.0,
+          "STTC": 0.0,
+          "CD": 0.8405797101449275,
+          "HYP": 0.0
+        },
+        "anatomical_lead_consistency": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 154,
+          "localized_cases": 33
+        },
+        "lead_hallucination_rate": null,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": null,
+          "correct": 0,
+          "claims": 0,
+          "cases_with_claims": 0,
+          "eligible_cases": 39
+        },
+        "bertscore_f1": 0.8266489490866661
+      },
+      "stratum_STTC": {
+        "n": 35,
+        "clinical_macro_f1": 0.17777777777777776,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.0,
+          "STTC": 0.8888888888888888,
+          "CD": 0.0,
+          "HYP": 0.0
+        },
+        "anatomical_lead_consistency": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 47,
+          "localized_cases": 8
+        },
+        "lead_hallucination_rate": null,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": null,
+          "correct": 0,
+          "claims": 0,
+          "cases_with_claims": 0,
+          "eligible_cases": 35
+        },
+        "bertscore_f1": 0.8338686466217041
+      },
+      "stratum_HYP": {
+        "n": 25,
+        "clinical_macro_f1": 0.1619047619047619,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.0,
+          "STTC": 0.0,
+          "CD": 0.0,
+          "HYP": 0.8095238095238095
+        },
+        "anatomical_lead_consistency": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 56,
+          "localized_cases": 11
+        },
+        "lead_hallucination_rate": null,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": null,
+          "correct": 0,
+          "claims": 0,
+          "cases_with_claims": 0,
+          "eligible_cases": 25
+        },
+        "bertscore_f1": 0.8517498564720154
+      },
+      "stratum_multimorbidity": {
+        "n": 55,
+        "clinical_macro_f1": 0.6400835970155083,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.8571428571428571,
+          "STTC": 0.8405797101449275,
+          "CD": 0.7857142857142857,
+          "HYP": 0.7169811320754716
+        },
+        "anatomical_lead_consistency": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 321,
+          "localized_cases": 49
+        },
+        "lead_hallucination_rate": null,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": null,
+          "correct": 0,
+          "claims": 0,
+          "cases_with_claims": 0,
+          "eligible_cases": 54
+        },
+        "bertscore_f1": 0.8364091840657321
+      }
+    },
+    "G4": {
+      "all": {
+        "n": 250,
+        "clinical_macro_f1": 0.7329228155051672,
+        "clinical_f1_by_class": {
+          "NORM": 0.7692307692307693,
+          "MI": 0.7751196172248804,
+          "STTC": 0.7549668874172185,
+          "CD": 0.6986301369863014,
+          "HYP": 0.6666666666666666
+        },
+        "anatomical_lead_consistency": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 862,
+          "localized_cases": 156
+        },
+        "lead_hallucination_rate": null,
+        "pure_norm_abnormal_lead_rate": 0.0,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 40
+        },
+        "high_confidence_morphology": {
+          "fidelity": null,
+          "correct": 0,
+          "claims": 0,
+          "cases_with_claims": 0,
+          "eligible_cases": 248
+        },
+        "bertscore_f1": 0.8363915448188781,
+        "verification": {
+          "n": 250,
+          "first_pass": 248,
+          "first_pass_rate": 0.992,
+          "triggered": 2,
+          "trigger_rate": 0.008000000000000007,
+          "final_pass": 250,
+          "final_pass_rate": 1.0,
+          "repair_rounds": 2,
+          "initial_violation_types": {
+            "normal_and_disease": 2
+          }
+        }
+      },
+      "external_localization": {
+        "n": 156,
+        "clinical_macro_f1": 0.5899727327578204,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.8229166666666666,
+          "STTC": 0.6736842105263158,
+          "CD": 0.7619047619047619,
+          "HYP": 0.691358024691358
+        },
+        "anatomical_lead_consistency": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 862,
+          "localized_cases": 156
+        },
+        "lead_hallucination_rate": null,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": null,
+          "correct": 0,
+          "claims": 0,
+          "cases_with_claims": 0,
+          "eligible_cases": 154
+        },
+        "bertscore_f1": 0.8332291551125355,
+        "verification": {
+          "n": 156,
+          "first_pass": 155,
+          "first_pass_rate": 0.9935897435897436,
+          "triggered": 1,
+          "trigger_rate": 0.0064102564102563875,
+          "final_pass": 156,
+          "final_pass_rate": 1.0,
+          "repair_rounds": 1,
+          "initial_violation_types": {
+            "normal_and_disease": 1
+          }
+        }
+      },
+      "pure_norm": {
+        "n": 40,
+        "clinical_macro_f1": 0.2,
+        "clinical_f1_by_class": {
+          "NORM": 1.0,
+          "MI": 0.0,
+          "STTC": 0.0,
+          "CD": 0.0,
+          "HYP": 0.0
+        },
+        "anatomical_lead_consistency": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "localized_cases": 0
+        },
+        "lead_hallucination_rate": null,
+        "pure_norm_abnormal_lead_rate": 0.0,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 40
+        },
+        "high_confidence_morphology": {
+          "fidelity": null,
+          "correct": 0,
+          "claims": 0,
+          "cases_with_claims": 0,
+          "eligible_cases": 40
+        },
+        "bertscore_f1": 0.8485639870166779,
+        "verification": {
+          "n": 40,
+          "first_pass": 39,
+          "first_pass_rate": 0.975,
+          "triggered": 1,
+          "trigger_rate": 0.025000000000000022,
+          "final_pass": 40,
+          "final_pass_rate": 1.0,
+          "repair_rounds": 1,
+          "initial_violation_types": {
+            "normal_and_disease": 1
+          }
+        }
+      },
+      "single_disease": {
+        "n": 155,
+        "clinical_macro_f1": 0.5401199483195387,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.732824427480916,
+          "STTC": 0.6829268292682927,
+          "CD": 0.6666666666666666,
+          "HYP": 0.6181818181818182
+        },
+        "anatomical_lead_consistency": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 541,
+          "localized_cases": 107
+        },
+        "lead_hallucination_rate": null,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": null,
+          "correct": 0,
+          "claims": 0,
+          "cases_with_claims": 0,
+          "eligible_cases": 154
+        },
+        "bertscore_f1": 0.8339981782820917,
+        "verification": {
+          "n": 155,
+          "first_pass": 154,
+          "first_pass_rate": 0.9935483870967742,
+          "triggered": 1,
+          "trigger_rate": 0.006451612903225823,
+          "final_pass": 155,
+          "final_pass_rate": 1.0,
+          "repair_rounds": 1,
+          "initial_violation_types": {
+            "normal_and_disease": 1
+          }
+        }
+      },
+      "multimorbidity": {
+        "n": 55,
+        "clinical_macro_f1": 0.6400835970155083,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.8571428571428571,
+          "STTC": 0.8405797101449275,
+          "CD": 0.7857142857142857,
+          "HYP": 0.7169811320754716
+        },
+        "anatomical_lead_consistency": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 321,
+          "localized_cases": 49
+        },
+        "lead_hallucination_rate": null,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": null,
+          "correct": 0,
+          "claims": 0,
+          "cases_with_claims": 0,
+          "eligible_cases": 54
+        },
+        "bertscore_f1": 0.8342838016423312,
+        "verification": {
+          "n": 55,
+          "first_pass": 55,
+          "first_pass_rate": 1.0,
+          "triggered": 0,
+          "trigger_rate": 0.0,
+          "final_pass": 55,
+          "final_pass_rate": 1.0,
+          "repair_rounds": 0,
+          "initial_violation_types": {}
+        }
+      },
+      "single_label_disease": {
+        "n": 155,
+        "clinical_macro_f1": 0.5401199483195387,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.732824427480916,
+          "STTC": 0.6829268292682927,
+          "CD": 0.6666666666666666,
+          "HYP": 0.6181818181818182
+        },
+        "anatomical_lead_consistency": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 541,
+          "localized_cases": 107
+        },
+        "lead_hallucination_rate": null,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": null,
+          "correct": 0,
+          "claims": 0,
+          "cases_with_claims": 0,
+          "eligible_cases": 154
+        },
+        "bertscore_f1": 0.8339981782820917,
+        "verification": {
+          "n": 155,
+          "first_pass": 154,
+          "first_pass_rate": 0.9935483870967742,
+          "triggered": 1,
+          "trigger_rate": 0.006451612903225823,
+          "final_pass": 155,
+          "final_pass_rate": 1.0,
+          "repair_rounds": 1,
+          "initial_violation_types": {
+            "normal_and_disease": 1
+          }
+        }
+      },
+      "stratum_NORM": {
+        "n": 40,
+        "clinical_macro_f1": 0.2,
+        "clinical_f1_by_class": {
+          "NORM": 1.0,
+          "MI": 0.0,
+          "STTC": 0.0,
+          "CD": 0.0,
+          "HYP": 0.0
+        },
+        "anatomical_lead_consistency": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "localized_cases": 0
+        },
+        "lead_hallucination_rate": null,
+        "pure_norm_abnormal_lead_rate": 0.0,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 40
+        },
+        "high_confidence_morphology": {
+          "fidelity": null,
+          "correct": 0,
+          "claims": 0,
+          "cases_with_claims": 0,
+          "eligible_cases": 40
+        },
+        "bertscore_f1": 0.8485639870166779,
+        "verification": {
+          "n": 40,
+          "first_pass": 39,
+          "first_pass_rate": 0.975,
+          "triggered": 1,
+          "trigger_rate": 0.025000000000000022,
+          "final_pass": 40,
+          "final_pass_rate": 1.0,
+          "repair_rounds": 1,
+          "initial_violation_types": {
+            "normal_and_disease": 1
+          }
+        }
+      },
+      "stratum_localized_MI": {
+        "n": 55,
+        "clinical_macro_f1": 0.18640776699029127,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.9320388349514563,
+          "STTC": 0.0,
+          "CD": 0.0,
+          "HYP": 0.0
+        },
+        "anatomical_lead_consistency": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 284,
+          "localized_cases": 55
+        },
+        "lead_hallucination_rate": null,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": null,
+          "correct": 0,
+          "claims": 0,
+          "cases_with_claims": 0,
+          "eligible_cases": 55
+        },
+        "bertscore_f1": 0.8322723594578829,
+        "verification": {
+          "n": 55,
+          "first_pass": 55,
+          "first_pass_rate": 1.0,
+          "triggered": 0,
+          "trigger_rate": 0.0,
+          "final_pass": 55,
+          "final_pass_rate": 1.0,
+          "repair_rounds": 0,
+          "initial_violation_types": {}
+        }
+      },
+      "stratum_CD": {
+        "n": 40,
+        "clinical_macro_f1": 0.1681159420289855,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.0,
+          "STTC": 0.0,
+          "CD": 0.8405797101449275,
+          "HYP": 0.0
+        },
+        "anatomical_lead_consistency": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 154,
+          "localized_cases": 33
+        },
+        "lead_hallucination_rate": null,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": null,
+          "correct": 0,
+          "claims": 0,
+          "cases_with_claims": 0,
+          "eligible_cases": 39
+        },
+        "bertscore_f1": 0.8255089148879051,
+        "verification": {
+          "n": 40,
+          "first_pass": 39,
+          "first_pass_rate": 0.975,
+          "triggered": 1,
+          "trigger_rate": 0.025000000000000022,
+          "final_pass": 40,
+          "final_pass_rate": 1.0,
+          "repair_rounds": 1,
+          "initial_violation_types": {
+            "normal_and_disease": 1
+          }
+        }
+      },
+      "stratum_STTC": {
+        "n": 35,
+        "clinical_macro_f1": 0.17777777777777776,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.0,
+          "STTC": 0.8888888888888888,
+          "CD": 0.0,
+          "HYP": 0.0
+        },
+        "anatomical_lead_consistency": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 47,
+          "localized_cases": 8
+        },
+        "lead_hallucination_rate": null,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": null,
+          "correct": 0,
+          "claims": 0,
+          "cases_with_claims": 0,
+          "eligible_cases": 35
+        },
+        "bertscore_f1": 0.8321948085512434,
+        "verification": {
+          "n": 35,
+          "first_pass": 35,
+          "first_pass_rate": 1.0,
+          "triggered": 0,
+          "trigger_rate": 0.0,
+          "final_pass": 35,
+          "final_pass_rate": 1.0,
+          "repair_rounds": 0,
+          "initial_violation_types": {}
+        }
+      },
+      "stratum_HYP": {
+        "n": 25,
+        "clinical_macro_f1": 0.1619047619047619,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.0,
+          "STTC": 0.0,
+          "CD": 0.0,
+          "HYP": 0.8095238095238095
+        },
+        "anatomical_lead_consistency": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 56,
+          "localized_cases": 11
+        },
+        "lead_hallucination_rate": null,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": null,
+          "correct": 0,
+          "claims": 0,
+          "cases_with_claims": 0,
+          "eligible_cases": 25
+        },
+        "bertscore_f1": 0.8539025187492371,
+        "verification": {
+          "n": 25,
+          "first_pass": 25,
+          "first_pass_rate": 1.0,
+          "triggered": 0,
+          "trigger_rate": 0.0,
+          "final_pass": 25,
+          "final_pass_rate": 1.0,
+          "repair_rounds": 0,
+          "initial_violation_types": {}
+        }
+      },
+      "stratum_multimorbidity": {
+        "n": 55,
+        "clinical_macro_f1": 0.6400835970155083,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.8571428571428571,
+          "STTC": 0.8405797101449275,
+          "CD": 0.7857142857142857,
+          "HYP": 0.7169811320754716
+        },
+        "anatomical_lead_consistency": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 321,
+          "localized_cases": 49
+        },
+        "lead_hallucination_rate": null,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": null,
+          "correct": 0,
+          "claims": 0,
+          "cases_with_claims": 0,
+          "eligible_cases": 54
+        },
+        "bertscore_f1": 0.8342838016423312,
+        "verification": {
+          "n": 55,
+          "first_pass": 55,
+          "first_pass_rate": 1.0,
+          "triggered": 0,
+          "trigger_rate": 0.0,
+          "final_pass": 55,
+          "final_pass_rate": 1.0,
+          "repair_rounds": 0,
+          "initial_violation_types": {}
+        }
+      }
+    },
+    "G5": {
+      "all": {
+        "n": 250,
+        "clinical_macro_f1": 0.7329228155051672,
+        "clinical_f1_by_class": {
+          "NORM": 0.7692307692307693,
+          "MI": 0.7751196172248804,
+          "STTC": 0.7549668874172185,
+          "CD": 0.6986301369863014,
+          "HYP": 0.6666666666666666
+        },
+        "anatomical_lead_consistency": {
+          "precision": 0.6070763500931099,
+          "recall": 0.37819025522041766,
+          "f1": 0.4660471765546819,
+          "tp": 326,
+          "fp": 211,
+          "fn": 536,
+          "localized_cases": 156
+        },
+        "lead_hallucination_rate": 0.3929236499068901,
+        "pure_norm_abnormal_lead_rate": 0.1,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 4,
+          "total": 40
+        },
+        "high_confidence_morphology": {
+          "fidelity": 1.0,
+          "correct": 736,
+          "claims": 736,
+          "cases_with_claims": 185,
+          "eligible_cases": 248
+        },
+        "bertscore_f1": 0.8318420345783234,
+        "verification": {
+          "n": 250,
+          "first_pass": 224,
+          "first_pass_rate": 0.896,
+          "triggered": 26,
+          "trigger_rate": 0.10399999999999998,
+          "final_pass": 244,
+          "final_pass_rate": 0.976,
+          "repair_rounds": 32,
+          "initial_violation_types": {
+            "normal_and_disease": 8,
+            "unsupported_voltage": 18
+          }
+        }
+      },
+      "external_localization": {
+        "n": 156,
+        "clinical_macro_f1": 0.5899727327578204,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.8229166666666666,
+          "STTC": 0.6736842105263158,
+          "CD": 0.7619047619047619,
+          "HYP": 0.691358024691358
+        },
+        "anatomical_lead_consistency": {
+          "precision": 0.6070763500931099,
+          "recall": 0.37819025522041766,
+          "f1": 0.4660471765546819,
+          "tp": 326,
+          "fp": 211,
+          "fn": 536,
+          "localized_cases": 156
+        },
+        "lead_hallucination_rate": 0.3929236499068901,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": 1.0,
+          "correct": 579,
+          "claims": 579,
+          "cases_with_claims": 142,
+          "eligible_cases": 154
+        },
+        "bertscore_f1": 0.8292346000671387,
+        "verification": {
+          "n": 156,
+          "first_pass": 138,
+          "first_pass_rate": 0.8846153846153846,
+          "triggered": 18,
+          "trigger_rate": 0.11538461538461542,
+          "final_pass": 154,
+          "final_pass_rate": 0.9871794871794872,
+          "repair_rounds": 20,
+          "initial_violation_types": {
+            "normal_and_disease": 3,
+            "unsupported_voltage": 15
+          }
+        }
+      },
+      "pure_norm": {
+        "n": 40,
+        "clinical_macro_f1": 0.2,
+        "clinical_f1_by_class": {
+          "NORM": 1.0,
+          "MI": 0.0,
+          "STTC": 0.0,
+          "CD": 0.0,
+          "HYP": 0.0
+        },
+        "anatomical_lead_consistency": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "localized_cases": 0
+        },
+        "lead_hallucination_rate": null,
+        "pure_norm_abnormal_lead_rate": 0.1,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 4,
+          "total": 40
+        },
+        "high_confidence_morphology": {
+          "fidelity": 1.0,
+          "correct": 14,
+          "claims": 14,
+          "cases_with_claims": 4,
+          "eligible_cases": 40
+        },
+        "bertscore_f1": 0.842248658835888,
+        "verification": {
+          "n": 40,
+          "first_pass": 37,
+          "first_pass_rate": 0.925,
+          "triggered": 3,
+          "trigger_rate": 0.07499999999999996,
+          "final_pass": 37,
+          "final_pass_rate": 0.925,
+          "repair_rounds": 6,
+          "initial_violation_types": {
+            "normal_and_disease": 3
+          }
+        }
+      },
+      "single_disease": {
+        "n": 155,
+        "clinical_macro_f1": 0.5401199483195387,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.732824427480916,
+          "STTC": 0.6829268292682927,
+          "CD": 0.6666666666666666,
+          "HYP": 0.6181818181818182
+        },
+        "anatomical_lead_consistency": {
+          "precision": 0.5677233429394812,
+          "recall": 0.36414048059149723,
+          "f1": 0.4436936936936937,
+          "tp": 197,
+          "fp": 150,
+          "fn": 344,
+          "localized_cases": 107
+        },
+        "lead_hallucination_rate": 0.4322766570605187,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": 1.0,
+          "correct": 502,
+          "claims": 502,
+          "cases_with_claims": 132,
+          "eligible_cases": 154
+        },
+        "bertscore_f1": 0.8290994017354903,
+        "verification": {
+          "n": 155,
+          "first_pass": 144,
+          "first_pass_rate": 0.9290322580645162,
+          "triggered": 11,
+          "trigger_rate": 0.07096774193548383,
+          "final_pass": 152,
+          "final_pass_rate": 0.9806451612903225,
+          "repair_rounds": 14,
+          "initial_violation_types": {
+            "normal_and_disease": 5,
+            "unsupported_voltage": 6
+          }
+        }
+      },
+      "multimorbidity": {
+        "n": 55,
+        "clinical_macro_f1": 0.6400835970155083,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.8571428571428571,
+          "STTC": 0.8405797101449275,
+          "CD": 0.7857142857142857,
+          "HYP": 0.7169811320754716
+        },
+        "anatomical_lead_consistency": {
+          "precision": 0.6789473684210526,
+          "recall": 0.40186915887850466,
+          "f1": 0.5048923679060665,
+          "tp": 129,
+          "fp": 61,
+          "fn": 192,
+          "localized_cases": 49
+        },
+        "lead_hallucination_rate": 0.32105263157894737,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": 1.0,
+          "correct": 220,
+          "claims": 220,
+          "cases_with_claims": 49,
+          "eligible_cases": 54
+        },
+        "bertscore_f1": 0.8320028185844421,
+        "verification": {
+          "n": 55,
+          "first_pass": 43,
+          "first_pass_rate": 0.7818181818181819,
+          "triggered": 12,
+          "trigger_rate": 0.21818181818181814,
+          "final_pass": 55,
+          "final_pass_rate": 1.0,
+          "repair_rounds": 12,
+          "initial_violation_types": {
+            "unsupported_voltage": 12
+          }
+        }
+      },
+      "single_label_disease": {
+        "n": 155,
+        "clinical_macro_f1": 0.5401199483195387,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.732824427480916,
+          "STTC": 0.6829268292682927,
+          "CD": 0.6666666666666666,
+          "HYP": 0.6181818181818182
+        },
+        "anatomical_lead_consistency": {
+          "precision": 0.5677233429394812,
+          "recall": 0.36414048059149723,
+          "f1": 0.4436936936936937,
+          "tp": 197,
+          "fp": 150,
+          "fn": 344,
+          "localized_cases": 107
+        },
+        "lead_hallucination_rate": 0.4322766570605187,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": 1.0,
+          "correct": 502,
+          "claims": 502,
+          "cases_with_claims": 132,
+          "eligible_cases": 154
+        },
+        "bertscore_f1": 0.8290994017354903,
+        "verification": {
+          "n": 155,
+          "first_pass": 144,
+          "first_pass_rate": 0.9290322580645162,
+          "triggered": 11,
+          "trigger_rate": 0.07096774193548383,
+          "final_pass": 152,
+          "final_pass_rate": 0.9806451612903225,
+          "repair_rounds": 14,
+          "initial_violation_types": {
+            "normal_and_disease": 5,
+            "unsupported_voltage": 6
+          }
+        }
+      },
+      "stratum_NORM": {
+        "n": 40,
+        "clinical_macro_f1": 0.2,
+        "clinical_f1_by_class": {
+          "NORM": 1.0,
+          "MI": 0.0,
+          "STTC": 0.0,
+          "CD": 0.0,
+          "HYP": 0.0
+        },
+        "anatomical_lead_consistency": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "localized_cases": 0
+        },
+        "lead_hallucination_rate": null,
+        "pure_norm_abnormal_lead_rate": 0.1,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 4,
+          "total": 40
+        },
+        "high_confidence_morphology": {
+          "fidelity": 1.0,
+          "correct": 14,
+          "claims": 14,
+          "cases_with_claims": 4,
+          "eligible_cases": 40
+        },
+        "bertscore_f1": 0.842248658835888,
+        "verification": {
+          "n": 40,
+          "first_pass": 37,
+          "first_pass_rate": 0.925,
+          "triggered": 3,
+          "trigger_rate": 0.07499999999999996,
+          "final_pass": 37,
+          "final_pass_rate": 0.925,
+          "repair_rounds": 6,
+          "initial_violation_types": {
+            "normal_and_disease": 3
+          }
+        }
+      },
+      "stratum_localized_MI": {
+        "n": 55,
+        "clinical_macro_f1": 0.18640776699029127,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.9320388349514563,
+          "STTC": 0.0,
+          "CD": 0.0,
+          "HYP": 0.0
+        },
+        "anatomical_lead_consistency": {
+          "precision": 0.6011560693641619,
+          "recall": 0.36619718309859156,
+          "f1": 0.4551422319474836,
+          "tp": 104,
+          "fp": 69,
+          "fn": 180,
+          "localized_cases": 55
+        },
+        "lead_hallucination_rate": 0.3988439306358382,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": 1.0,
+          "correct": 195,
+          "claims": 195,
+          "cases_with_claims": 52,
+          "eligible_cases": 55
+        },
+        "bertscore_f1": 0.8297732743349943,
+        "verification": {
+          "n": 55,
+          "first_pass": 51,
+          "first_pass_rate": 0.9272727272727272,
+          "triggered": 4,
+          "trigger_rate": 0.07272727272727275,
+          "final_pass": 54,
+          "final_pass_rate": 0.9818181818181818,
+          "repair_rounds": 5,
+          "initial_violation_types": {
+            "normal_and_disease": 2,
+            "unsupported_voltage": 2
+          }
+        }
+      },
+      "stratum_CD": {
+        "n": 40,
+        "clinical_macro_f1": 0.1681159420289855,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.0,
+          "STTC": 0.0,
+          "CD": 0.8405797101449275,
+          "HYP": 0.0
+        },
+        "anatomical_lead_consistency": {
+          "precision": 0.4732142857142857,
+          "recall": 0.34415584415584416,
+          "f1": 0.39849624060150374,
+          "tp": 53,
+          "fp": 59,
+          "fn": 101,
+          "localized_cases": 33
+        },
+        "lead_hallucination_rate": 0.5267857142857143,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": 1.0,
+          "correct": 128,
+          "claims": 128,
+          "cases_with_claims": 31,
+          "eligible_cases": 39
+        },
+        "bertscore_f1": 0.818039259314537,
+        "verification": {
+          "n": 40,
+          "first_pass": 38,
+          "first_pass_rate": 0.95,
+          "triggered": 2,
+          "trigger_rate": 0.050000000000000044,
+          "final_pass": 39,
+          "final_pass_rate": 0.975,
+          "repair_rounds": 3,
+          "initial_violation_types": {
+            "unsupported_voltage": 1,
+            "normal_and_disease": 1
+          }
+        }
+      },
+      "stratum_STTC": {
+        "n": 35,
+        "clinical_macro_f1": 0.17777777777777776,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.0,
+          "STTC": 0.8888888888888888,
+          "CD": 0.0,
+          "HYP": 0.0
+        },
+        "anatomical_lead_consistency": {
+          "precision": 0.5357142857142857,
+          "recall": 0.3191489361702128,
+          "f1": 0.4,
+          "tp": 15,
+          "fp": 13,
+          "fn": 32,
+          "localized_cases": 8
+        },
+        "lead_hallucination_rate": 0.4642857142857143,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": 1.0,
+          "correct": 112,
+          "claims": 112,
+          "cases_with_claims": 30,
+          "eligible_cases": 35
+        },
+        "bertscore_f1": 0.829303468976702,
+        "verification": {
+          "n": 35,
+          "first_pass": 33,
+          "first_pass_rate": 0.9428571428571428,
+          "triggered": 2,
+          "trigger_rate": 0.05714285714285716,
+          "final_pass": 35,
+          "final_pass_rate": 1.0,
+          "repair_rounds": 2,
+          "initial_violation_types": {
+            "unsupported_voltage": 2
+          }
+        }
+      },
+      "stratum_HYP": {
+        "n": 25,
+        "clinical_macro_f1": 0.1619047619047619,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.0,
+          "STTC": 0.0,
+          "CD": 0.0,
+          "HYP": 0.8095238095238095
+        },
+        "anatomical_lead_consistency": {
+          "precision": 0.7352941176470589,
+          "recall": 0.44642857142857145,
+          "f1": 0.5555555555555556,
+          "tp": 25,
+          "fp": 9,
+          "fn": 31,
+          "localized_cases": 11
+        },
+        "lead_hallucination_rate": 0.2647058823529412,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": 1.0,
+          "correct": 67,
+          "claims": 67,
+          "cases_with_claims": 19,
+          "eligible_cases": 25
+        },
+        "bertscore_f1": 0.8450274157524109,
+        "verification": {
+          "n": 25,
+          "first_pass": 22,
+          "first_pass_rate": 0.88,
+          "triggered": 3,
+          "trigger_rate": 0.12,
+          "final_pass": 24,
+          "final_pass_rate": 0.96,
+          "repair_rounds": 4,
+          "initial_violation_types": {
+            "normal_and_disease": 2,
+            "unsupported_voltage": 1
+          }
+        }
+      },
+      "stratum_multimorbidity": {
+        "n": 55,
+        "clinical_macro_f1": 0.6400835970155083,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.8571428571428571,
+          "STTC": 0.8405797101449275,
+          "CD": 0.7857142857142857,
+          "HYP": 0.7169811320754716
+        },
+        "anatomical_lead_consistency": {
+          "precision": 0.6789473684210526,
+          "recall": 0.40186915887850466,
+          "f1": 0.5048923679060665,
+          "tp": 129,
+          "fp": 61,
+          "fn": 192,
+          "localized_cases": 49
+        },
+        "lead_hallucination_rate": 0.32105263157894737,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": 1.0,
+          "correct": 220,
+          "claims": 220,
+          "cases_with_claims": 49,
+          "eligible_cases": 54
+        },
+        "bertscore_f1": 0.8320028185844421,
+        "verification": {
+          "n": 55,
+          "first_pass": 43,
+          "first_pass_rate": 0.7818181818181819,
+          "triggered": 12,
+          "trigger_rate": 0.21818181818181814,
+          "final_pass": 55,
+          "final_pass_rate": 1.0,
+          "repair_rounds": 12,
+          "initial_violation_types": {
+            "unsupported_voltage": 12
+          }
+        }
+      }
+    },
+    "G6": {
+      "all": {
+        "n": 250,
+        "clinical_macro_f1": 0.7329228155051672,
+        "clinical_f1_by_class": {
+          "NORM": 0.7692307692307693,
+          "MI": 0.7751196172248804,
+          "STTC": 0.7549668874172185,
+          "CD": 0.6986301369863014,
+          "HYP": 0.6666666666666666
+        },
+        "anatomical_lead_consistency": {
+          "precision": 0.608534322820037,
+          "recall": 0.3805104408352668,
+          "f1": 0.46823697359029265,
+          "tp": 328,
+          "fp": 211,
+          "fn": 534,
+          "localized_cases": 156
+        },
+        "lead_hallucination_rate": 0.3914656771799629,
+        "pure_norm_abnormal_lead_rate": 0.1,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 4,
+          "total": 40
+        },
+        "high_confidence_morphology": {
+          "fidelity": 0.9876352395672334,
+          "correct": 639,
+          "claims": 647,
+          "cases_with_claims": 185,
+          "eligible_cases": 248
+        },
+        "bertscore_f1": 0.8336055033206939
+      },
+      "external_localization": {
+        "n": 156,
+        "clinical_macro_f1": 0.5899727327578204,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.8229166666666666,
+          "STTC": 0.6736842105263158,
+          "CD": 0.7619047619047619,
+          "HYP": 0.691358024691358
+        },
+        "anatomical_lead_consistency": {
+          "precision": 0.608534322820037,
+          "recall": 0.3805104408352668,
+          "f1": 0.46823697359029265,
+          "tp": 328,
+          "fp": 211,
+          "fn": 534,
+          "localized_cases": 156
+        },
+        "lead_hallucination_rate": 0.3914656771799629,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": 0.984251968503937,
+          "correct": 500,
+          "claims": 508,
+          "cases_with_claims": 142,
+          "eligible_cases": 154
+        },
+        "bertscore_f1": 0.8317102610300748
+      },
+      "pure_norm": {
+        "n": 40,
+        "clinical_macro_f1": 0.2,
+        "clinical_f1_by_class": {
+          "NORM": 1.0,
+          "MI": 0.0,
+          "STTC": 0.0,
+          "CD": 0.0,
+          "HYP": 0.0
+        },
+        "anatomical_lead_consistency": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "localized_cases": 0
+        },
+        "lead_hallucination_rate": null,
+        "pure_norm_abnormal_lead_rate": 0.1,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 4,
+          "total": 40
+        },
+        "high_confidence_morphology": {
+          "fidelity": 1.0,
+          "correct": 15,
+          "claims": 15,
+          "cases_with_claims": 4,
+          "eligible_cases": 40
+        },
+        "bertscore_f1": 0.8402390375733375
+      },
+      "single_disease": {
+        "n": 155,
+        "clinical_macro_f1": 0.5401199483195387,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.732824427480916,
+          "STTC": 0.6829268292682927,
+          "CD": 0.6666666666666666,
+          "HYP": 0.6181818181818182
+        },
+        "anatomical_lead_consistency": {
+          "precision": 0.5689655172413793,
+          "recall": 0.3659889094269871,
+          "f1": 0.4454443194600675,
+          "tp": 198,
+          "fp": 150,
+          "fn": 343,
+          "localized_cases": 107
+        },
+        "lead_hallucination_rate": 0.43103448275862066,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": 0.9911111111111112,
+          "correct": 446,
+          "claims": 450,
+          "cases_with_claims": 132,
+          "eligible_cases": 154
+        },
+        "bertscore_f1": 0.8316736413586524
+      },
+      "multimorbidity": {
+        "n": 55,
+        "clinical_macro_f1": 0.6400835970155083,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.8571428571428571,
+          "STTC": 0.8405797101449275,
+          "CD": 0.7857142857142857,
+          "HYP": 0.7169811320754716
+        },
+        "anatomical_lead_consistency": {
+          "precision": 0.680628272251309,
+          "recall": 0.40498442367601245,
+          "f1": 0.5078125,
+          "tp": 130,
+          "fp": 61,
+          "fn": 191,
+          "localized_cases": 49
+        },
+        "lead_hallucination_rate": 0.3193717277486911,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": 0.978021978021978,
+          "correct": 178,
+          "claims": 182,
+          "cases_with_claims": 49,
+          "eligible_cases": 54
+        },
+        "bertscore_f1": 0.8342254530299794
+      },
+      "single_label_disease": {
+        "n": 155,
+        "clinical_macro_f1": 0.5401199483195387,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.732824427480916,
+          "STTC": 0.6829268292682927,
+          "CD": 0.6666666666666666,
+          "HYP": 0.6181818181818182
+        },
+        "anatomical_lead_consistency": {
+          "precision": 0.5689655172413793,
+          "recall": 0.3659889094269871,
+          "f1": 0.4454443194600675,
+          "tp": 198,
+          "fp": 150,
+          "fn": 343,
+          "localized_cases": 107
+        },
+        "lead_hallucination_rate": 0.43103448275862066,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": 0.9911111111111112,
+          "correct": 446,
+          "claims": 450,
+          "cases_with_claims": 132,
+          "eligible_cases": 154
+        },
+        "bertscore_f1": 0.8316736413586524
+      },
+      "stratum_NORM": {
+        "n": 40,
+        "clinical_macro_f1": 0.2,
+        "clinical_f1_by_class": {
+          "NORM": 1.0,
+          "MI": 0.0,
+          "STTC": 0.0,
+          "CD": 0.0,
+          "HYP": 0.0
+        },
+        "anatomical_lead_consistency": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "localized_cases": 0
+        },
+        "lead_hallucination_rate": null,
+        "pure_norm_abnormal_lead_rate": 0.1,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 4,
+          "total": 40
+        },
+        "high_confidence_morphology": {
+          "fidelity": 1.0,
+          "correct": 15,
+          "claims": 15,
+          "cases_with_claims": 4,
+          "eligible_cases": 40
+        },
+        "bertscore_f1": 0.8402390375733375
+      },
+      "stratum_localized_MI": {
+        "n": 55,
+        "clinical_macro_f1": 0.18640776699029127,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.9320388349514563,
+          "STTC": 0.0,
+          "CD": 0.0,
+          "HYP": 0.0
+        },
+        "anatomical_lead_consistency": {
+          "precision": 0.603448275862069,
+          "recall": 0.36971830985915494,
+          "f1": 0.4585152838427948,
+          "tp": 105,
+          "fp": 69,
+          "fn": 179,
+          "localized_cases": 55
+        },
+        "lead_hallucination_rate": 0.39655172413793105,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": 0.9779005524861878,
+          "correct": 177,
+          "claims": 181,
+          "cases_with_claims": 52,
+          "eligible_cases": 55
+        },
+        "bertscore_f1": 0.8313674818385731
+      },
+      "stratum_CD": {
+        "n": 40,
+        "clinical_macro_f1": 0.1681159420289855,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.0,
+          "STTC": 0.0,
+          "CD": 0.8405797101449275,
+          "HYP": 0.0
+        },
+        "anatomical_lead_consistency": {
+          "precision": 0.4732142857142857,
+          "recall": 0.34415584415584416,
+          "f1": 0.39849624060150374,
+          "tp": 53,
+          "fp": 59,
+          "fn": 101,
+          "localized_cases": 33
+        },
+        "lead_hallucination_rate": 0.5267857142857143,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": 1.0,
+          "correct": 111,
+          "claims": 111,
+          "cases_with_claims": 31,
+          "eligible_cases": 39
+        },
+        "bertscore_f1": 0.8215249717235565
+      },
+      "stratum_STTC": {
+        "n": 35,
+        "clinical_macro_f1": 0.17777777777777776,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.0,
+          "STTC": 0.8888888888888888,
+          "CD": 0.0,
+          "HYP": 0.0
+        },
+        "anatomical_lead_consistency": {
+          "precision": 0.5357142857142857,
+          "recall": 0.3191489361702128,
+          "f1": 0.4,
+          "tp": 15,
+          "fp": 13,
+          "fn": 32,
+          "localized_cases": 8
+        },
+        "lead_hallucination_rate": 0.4642857142857143,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": 1.0,
+          "correct": 99,
+          "claims": 99,
+          "cases_with_claims": 30,
+          "eligible_cases": 35
+        },
+        "bertscore_f1": 0.8331663574491228
+      },
+      "stratum_HYP": {
+        "n": 25,
+        "clinical_macro_f1": 0.1619047619047619,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.0,
+          "STTC": 0.0,
+          "CD": 0.0,
+          "HYP": 0.8095238095238095
+        },
+        "anatomical_lead_consistency": {
+          "precision": 0.7352941176470589,
+          "recall": 0.44642857142857145,
+          "f1": 0.5555555555555556,
+          "tp": 25,
+          "fp": 9,
+          "fn": 31,
+          "localized_cases": 11
+        },
+        "lead_hallucination_rate": 0.2647058823529412,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": 1.0,
+          "correct": 59,
+          "claims": 59,
+          "cases_with_claims": 19,
+          "eligible_cases": 25
+        },
+        "bertscore_f1": 0.8464952611923218
+      },
+      "stratum_multimorbidity": {
+        "n": 55,
+        "clinical_macro_f1": 0.6400835970155083,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.8571428571428571,
+          "STTC": 0.8405797101449275,
+          "CD": 0.7857142857142857,
+          "HYP": 0.7169811320754716
+        },
+        "anatomical_lead_consistency": {
+          "precision": 0.680628272251309,
+          "recall": 0.40498442367601245,
+          "f1": 0.5078125,
+          "tp": 130,
+          "fp": 61,
+          "fn": 191,
+          "localized_cases": 49
+        },
+        "lead_hallucination_rate": 0.3193717277486911,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": 0.978021978021978,
+          "correct": 178,
+          "claims": 182,
+          "cases_with_claims": 49,
+          "eligible_cases": 54
+        },
+        "bertscore_f1": 0.8342254530299794
+      }
+    },
+    "G7": {
+      "all": {
+        "n": 250,
+        "clinical_macro_f1": 0.7329228155051672,
+        "clinical_f1_by_class": {
+          "NORM": 0.7692307692307693,
+          "MI": 0.7751196172248804,
+          "STTC": 0.7549668874172185,
+          "CD": 0.6986301369863014,
+          "HYP": 0.6666666666666666
+        },
+        "anatomical_lead_consistency": {
+          "precision": 0.608534322820037,
+          "recall": 0.3805104408352668,
+          "f1": 0.46823697359029265,
+          "tp": 328,
+          "fp": 211,
+          "fn": 534,
+          "localized_cases": 156
+        },
+        "lead_hallucination_rate": 0.3914656771799629,
+        "pure_norm_abnormal_lead_rate": 0.1,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 4,
+          "total": 40
+        },
+        "high_confidence_morphology": {
+          "fidelity": 0.9922360248447205,
+          "correct": 639,
+          "claims": 644,
+          "cases_with_claims": 185,
+          "eligible_cases": 248
+        },
+        "bertscore_f1": 0.8335986800193786,
+        "verification": {
+          "n": 250,
+          "first_pass": 243,
+          "first_pass_rate": 0.972,
+          "triggered": 7,
+          "trigger_rate": 0.028000000000000025,
+          "final_pass": 248,
+          "final_pass_rate": 0.992,
+          "repair_rounds": 9,
+          "initial_violation_types": {
+            "normal_and_disease": 2,
+            "diagnosis_missing_in_text": 1,
+            "morphology_polarity": 5,
+            "unsupported_voltage": 1
+          }
+        }
+      },
+      "external_localization": {
+        "n": 156,
+        "clinical_macro_f1": 0.5899727327578204,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.8229166666666666,
+          "STTC": 0.6736842105263158,
+          "CD": 0.7619047619047619,
+          "HYP": 0.691358024691358
+        },
+        "anatomical_lead_consistency": {
+          "precision": 0.608534322820037,
+          "recall": 0.3805104408352668,
+          "f1": 0.46823697359029265,
+          "tp": 328,
+          "fp": 211,
+          "fn": 534,
+          "localized_cases": 156
+        },
+        "lead_hallucination_rate": 0.3914656771799629,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": 0.9900990099009901,
+          "correct": 500,
+          "claims": 505,
+          "cases_with_claims": 142,
+          "eligible_cases": 154
+        },
+        "bertscore_f1": 0.8317050991150049,
+        "verification": {
+          "n": 156,
+          "first_pass": 151,
+          "first_pass_rate": 0.967948717948718,
+          "triggered": 5,
+          "trigger_rate": 0.03205128205128205,
+          "final_pass": 154,
+          "final_pass_rate": 0.9871794871794872,
+          "repair_rounds": 7,
+          "initial_violation_types": {
+            "morphology_polarity": 5,
+            "normal_and_disease": 1,
+            "unsupported_voltage": 1
+          }
+        }
+      },
+      "pure_norm": {
+        "n": 40,
+        "clinical_macro_f1": 0.2,
+        "clinical_f1_by_class": {
+          "NORM": 1.0,
+          "MI": 0.0,
+          "STTC": 0.0,
+          "CD": 0.0,
+          "HYP": 0.0
+        },
+        "anatomical_lead_consistency": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "localized_cases": 0
+        },
+        "lead_hallucination_rate": null,
+        "pure_norm_abnormal_lead_rate": 0.1,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 4,
+          "total": 40
+        },
+        "high_confidence_morphology": {
+          "fidelity": 1.0,
+          "correct": 15,
+          "claims": 15,
+          "cases_with_claims": 4,
+          "eligible_cases": 40
+        },
+        "bertscore_f1": 0.8402165234088897,
+        "verification": {
+          "n": 40,
+          "first_pass": 38,
+          "first_pass_rate": 0.95,
+          "triggered": 2,
+          "trigger_rate": 0.050000000000000044,
+          "final_pass": 40,
+          "final_pass_rate": 1.0,
+          "repair_rounds": 2,
+          "initial_violation_types": {
+            "normal_and_disease": 1,
+            "diagnosis_missing_in_text": 1
+          }
+        }
+      },
+      "single_disease": {
+        "n": 155,
+        "clinical_macro_f1": 0.5401199483195387,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.732824427480916,
+          "STTC": 0.6829268292682927,
+          "CD": 0.6666666666666666,
+          "HYP": 0.6181818181818182
+        },
+        "anatomical_lead_consistency": {
+          "precision": 0.5689655172413793,
+          "recall": 0.3659889094269871,
+          "f1": 0.4454443194600675,
+          "tp": 198,
+          "fp": 150,
+          "fn": 343,
+          "localized_cases": 107
+        },
+        "lead_hallucination_rate": 0.43103448275862066,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": 0.9932885906040269,
+          "correct": 444,
+          "claims": 447,
+          "cases_with_claims": 132,
+          "eligible_cases": 154
+        },
+        "bertscore_f1": 0.8316065219140822,
+        "verification": {
+          "n": 155,
+          "first_pass": 152,
+          "first_pass_rate": 0.9806451612903225,
+          "triggered": 3,
+          "trigger_rate": 0.01935483870967747,
+          "final_pass": 154,
+          "final_pass_rate": 0.9935483870967742,
+          "repair_rounds": 4,
+          "initial_violation_types": {
+            "morphology_polarity": 2,
+            "normal_and_disease": 1,
+            "unsupported_voltage": 1
+          }
+        }
+      },
+      "multimorbidity": {
+        "n": 55,
+        "clinical_macro_f1": 0.6400835970155083,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.8571428571428571,
+          "STTC": 0.8405797101449275,
+          "CD": 0.7857142857142857,
+          "HYP": 0.7169811320754716
+        },
+        "anatomical_lead_consistency": {
+          "precision": 0.680628272251309,
+          "recall": 0.40498442367601245,
+          "f1": 0.5078125,
+          "tp": 130,
+          "fp": 61,
+          "fn": 191,
+          "localized_cases": 49
+        },
+        "lead_hallucination_rate": 0.3193717277486911,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": 0.989010989010989,
+          "correct": 180,
+          "claims": 182,
+          "cases_with_claims": 49,
+          "eligible_cases": 54
+        },
+        "bertscore_f1": 0.8343999667601152,
+        "verification": {
+          "n": 55,
+          "first_pass": 53,
+          "first_pass_rate": 0.9636363636363636,
+          "triggered": 2,
+          "trigger_rate": 0.036363636363636376,
+          "final_pass": 54,
+          "final_pass_rate": 0.9818181818181818,
+          "repair_rounds": 3,
+          "initial_violation_types": {
+            "morphology_polarity": 3
+          }
+        }
+      },
+      "single_label_disease": {
+        "n": 155,
+        "clinical_macro_f1": 0.5401199483195387,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.732824427480916,
+          "STTC": 0.6829268292682927,
+          "CD": 0.6666666666666666,
+          "HYP": 0.6181818181818182
+        },
+        "anatomical_lead_consistency": {
+          "precision": 0.5689655172413793,
+          "recall": 0.3659889094269871,
+          "f1": 0.4454443194600675,
+          "tp": 198,
+          "fp": 150,
+          "fn": 343,
+          "localized_cases": 107
+        },
+        "lead_hallucination_rate": 0.43103448275862066,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": 0.9932885906040269,
+          "correct": 444,
+          "claims": 447,
+          "cases_with_claims": 132,
+          "eligible_cases": 154
+        },
+        "bertscore_f1": 0.8316065219140822,
+        "verification": {
+          "n": 155,
+          "first_pass": 152,
+          "first_pass_rate": 0.9806451612903225,
+          "triggered": 3,
+          "trigger_rate": 0.01935483870967747,
+          "final_pass": 154,
+          "final_pass_rate": 0.9935483870967742,
+          "repair_rounds": 4,
+          "initial_violation_types": {
+            "morphology_polarity": 2,
+            "normal_and_disease": 1,
+            "unsupported_voltage": 1
+          }
+        }
+      },
+      "stratum_NORM": {
+        "n": 40,
+        "clinical_macro_f1": 0.2,
+        "clinical_f1_by_class": {
+          "NORM": 1.0,
+          "MI": 0.0,
+          "STTC": 0.0,
+          "CD": 0.0,
+          "HYP": 0.0
+        },
+        "anatomical_lead_consistency": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "localized_cases": 0
+        },
+        "lead_hallucination_rate": null,
+        "pure_norm_abnormal_lead_rate": 0.1,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 4,
+          "total": 40
+        },
+        "high_confidence_morphology": {
+          "fidelity": 1.0,
+          "correct": 15,
+          "claims": 15,
+          "cases_with_claims": 4,
+          "eligible_cases": 40
+        },
+        "bertscore_f1": 0.8402165234088897,
+        "verification": {
+          "n": 40,
+          "first_pass": 38,
+          "first_pass_rate": 0.95,
+          "triggered": 2,
+          "trigger_rate": 0.050000000000000044,
+          "final_pass": 40,
+          "final_pass_rate": 1.0,
+          "repair_rounds": 2,
+          "initial_violation_types": {
+            "normal_and_disease": 1,
+            "diagnosis_missing_in_text": 1
+          }
+        }
+      },
+      "stratum_localized_MI": {
+        "n": 55,
+        "clinical_macro_f1": 0.18640776699029127,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.9320388349514563,
+          "STTC": 0.0,
+          "CD": 0.0,
+          "HYP": 0.0
+        },
+        "anatomical_lead_consistency": {
+          "precision": 0.603448275862069,
+          "recall": 0.36971830985915494,
+          "f1": 0.4585152838427948,
+          "tp": 105,
+          "fp": 69,
+          "fn": 179,
+          "localized_cases": 55
+        },
+        "lead_hallucination_rate": 0.39655172413793105,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": 0.9831460674157303,
+          "correct": 175,
+          "claims": 178,
+          "cases_with_claims": 52,
+          "eligible_cases": 55
+        },
+        "bertscore_f1": 0.8310771812092174,
+        "verification": {
+          "n": 55,
+          "first_pass": 53,
+          "first_pass_rate": 0.9636363636363636,
+          "triggered": 2,
+          "trigger_rate": 0.036363636363636376,
+          "final_pass": 54,
+          "final_pass_rate": 0.9818181818181818,
+          "repair_rounds": 3,
+          "initial_violation_types": {
+            "morphology_polarity": 2
+          }
+        }
+      },
+      "stratum_CD": {
+        "n": 40,
+        "clinical_macro_f1": 0.1681159420289855,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.0,
+          "STTC": 0.0,
+          "CD": 0.8405797101449275,
+          "HYP": 0.0
+        },
+        "anatomical_lead_consistency": {
+          "precision": 0.4732142857142857,
+          "recall": 0.34415584415584416,
+          "f1": 0.39849624060150374,
+          "tp": 53,
+          "fp": 59,
+          "fn": 101,
+          "localized_cases": 33
+        },
+        "lead_hallucination_rate": 0.5267857142857143,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": 1.0,
+          "correct": 111,
+          "claims": 111,
+          "cases_with_claims": 31,
+          "eligible_cases": 39
+        },
+        "bertscore_f1": 0.8216640472412109,
+        "verification": {
+          "n": 40,
+          "first_pass": 39,
+          "first_pass_rate": 0.975,
+          "triggered": 1,
+          "trigger_rate": 0.025000000000000022,
+          "final_pass": 40,
+          "final_pass_rate": 1.0,
+          "repair_rounds": 1,
+          "initial_violation_types": {
+            "normal_and_disease": 1,
+            "unsupported_voltage": 1
+          }
+        }
+      },
+      "stratum_STTC": {
+        "n": 35,
+        "clinical_macro_f1": 0.17777777777777776,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.0,
+          "STTC": 0.8888888888888888,
+          "CD": 0.0,
+          "HYP": 0.0
+        },
+        "anatomical_lead_consistency": {
+          "precision": 0.5357142857142857,
+          "recall": 0.3191489361702128,
+          "f1": 0.4,
+          "tp": 15,
+          "fp": 13,
+          "fn": 32,
+          "localized_cases": 8
+        },
+        "lead_hallucination_rate": 0.4642857142857143,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": 1.0,
+          "correct": 99,
+          "claims": 99,
+          "cases_with_claims": 30,
+          "eligible_cases": 35
+        },
+        "bertscore_f1": 0.8331663574491228,
+        "verification": {
+          "n": 35,
+          "first_pass": 35,
+          "first_pass_rate": 1.0,
+          "triggered": 0,
+          "trigger_rate": 0.0,
+          "final_pass": 35,
+          "final_pass_rate": 1.0,
+          "repair_rounds": 0,
+          "initial_violation_types": {}
+        }
+      },
+      "stratum_HYP": {
+        "n": 25,
+        "clinical_macro_f1": 0.1619047619047619,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.0,
+          "STTC": 0.0,
+          "CD": 0.0,
+          "HYP": 0.8095238095238095
+        },
+        "anatomical_lead_consistency": {
+          "precision": 0.7352941176470589,
+          "recall": 0.44642857142857145,
+          "f1": 0.5555555555555556,
+          "tp": 25,
+          "fp": 9,
+          "fn": 31,
+          "localized_cases": 11
+        },
+        "lead_hallucination_rate": 0.2647058823529412,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": 1.0,
+          "correct": 59,
+          "claims": 59,
+          "cases_with_claims": 19,
+          "eligible_cases": 25
+        },
+        "bertscore_f1": 0.8464952611923218,
+        "verification": {
+          "n": 25,
+          "first_pass": 25,
+          "first_pass_rate": 1.0,
+          "triggered": 0,
+          "trigger_rate": 0.0,
+          "final_pass": 25,
+          "final_pass_rate": 1.0,
+          "repair_rounds": 0,
+          "initial_violation_types": {}
+        }
+      },
+      "stratum_multimorbidity": {
+        "n": 55,
+        "clinical_macro_f1": 0.6400835970155083,
+        "clinical_f1_by_class": {
+          "NORM": 0.0,
+          "MI": 0.8571428571428571,
+          "STTC": 0.8405797101449275,
+          "CD": 0.7857142857142857,
+          "HYP": 0.7169811320754716
+        },
+        "anatomical_lead_consistency": {
+          "precision": 0.680628272251309,
+          "recall": 0.40498442367601245,
+          "f1": 0.5078125,
+          "tp": 130,
+          "fp": 61,
+          "fn": 191,
+          "localized_cases": 49
+        },
+        "lead_hallucination_rate": 0.3193717277486911,
+        "pure_norm_abnormal_lead_rate": null,
+        "pure_norm_abnormal_lead_counts": {
+          "false_positive": 0,
+          "total": 0
+        },
+        "high_confidence_morphology": {
+          "fidelity": 0.989010989010989,
+          "correct": 180,
+          "claims": 182,
+          "cases_with_claims": 49,
+          "eligible_cases": 54
+        },
+        "bertscore_f1": 0.8343999667601152,
+        "verification": {
+          "n": 55,
+          "first_pass": 53,
+          "first_pass_rate": 0.9636363636363636,
+          "triggered": 2,
+          "trigger_rate": 0.036363636363636376,
+          "final_pass": 54,
+          "final_pass_rate": 0.9818181818181818,
+          "repair_rounds": 3,
+          "initial_violation_types": {
+            "morphology_polarity": 3
+          }
+        }
+      }
+    }
+  }
+}

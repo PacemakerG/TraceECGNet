@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering
+\scriptsize
+\caption{Fold 10 ECG report generation ablation with Gemini 4 Hydrogen (Low) on XResNet1d101 ($N=250$).}
+\label{tab:table3-report-generation}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrrrrrrrr}
+\hline
+Group & Clinical F1 & Lead P & Lead R & Lead F1 & Lead HR & NORM HR & Morph. F. & BERT F1 & 1st Pass & Trigger & Final Pass \\
+\hline
+G1 & 0.7329 & -- & 0.0000 & 0.0000 & -- & 0.0000 & -- & 0.8361 & -- & -- & -- \\
+G2 & 0.7329 & 0.5512 & 0.3434 & 0.4232 & 0.4488 & 0.1000 & -- & 0.8359 & -- & -- & -- \\
+G3 & 0.7329 & -- & 0.0000 & 0.0000 & -- & 0.0000 & -- & 0.8373 & -- & -- & -- \\
+G4 & 0.7329 & -- & 0.0000 & 0.0000 & -- & 0.0000 & -- & 0.8364 & 0.9920 & 0.0080 & 1.0000 \\
+G5 & 0.7329 & 0.6071 & 0.3782 & 0.4660 & 0.3929 & 0.1000 & 1.0000 & 0.8318 & 0.8960 & 0.1040 & 0.9760 \\
+G6 & 0.7329 & 0.6085 & 0.3805 & 0.4682 & 0.3915 & 0.1000 & 0.9876 & 0.8336 & -- & -- & -- \\
+G7 & 0.7329 & 0.6085 & 0.3805 & 0.4682 & 0.3915 & 0.1000 & 0.9922 & 0.8336 & 0.9720 & 0.0280 & 0.9920 \\
+\hline
+\end{tabular}
+\end{table*}

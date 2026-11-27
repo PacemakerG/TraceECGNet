@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Fig.~4 Sweep A: Top-$k$ style retrieval sensitivity ($N=250$, XResNet1d101, Gemini 4 Hydrogen (Low)).}
+\label{tab:fig4-sweep-a}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrrrr}
+\hline
+Top-$k$ & Clin F1 & Lead F1 & Lead HR & Morph. F. & BERT F1 & 1st Pass & Final Pass \\
+\hline
+k=0 & 0.7329 & 0.4660 & 0.3929 & 1.0000 & 0.8318 & 0.8960 & 0.9760 \\
+k=1 & 0.7329 & 0.4660 & 0.3929 & 0.9984 & 0.8330 & 0.9040 & 0.9880 \\
+k=3 & 0.7329 & 0.4682 & 0.3915 & 0.9922 & 0.8336 & 0.9720 & 0.9920 \\
+k=5 & 0.7329 & 0.4660 & 0.3929 & 0.9985 & 0.8323 & 0.8560 & 0.9920 \\
+\hline
+\end{tabular}
+\end{table}
