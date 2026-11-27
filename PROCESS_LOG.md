@@ -107,3 +107,16 @@
   - **跨家族交叉审计（456 对，`Gemini 4 Neon Low` vs `Claude Sonnet 5.5 Medium`）**：`overall` 原始一致率 **`99.3%`**、非平局一致率 **`100.0% (413/413)`**、**Cohen's $\kappa = 0.967$**（Neon G7 胜率 `89.3%` vs Claude `88.8%`）。
 - **Fig. 4 Sweep A（Top-$k$）**：$k=3$ 在首轮通过率（`97.2%`）、BERTScore（`0.8336`）、Lead F1（`46.82%`）与 Lead HR（`39.15%`）全面达到单峰最优。
 - **Fig. 1–5 视觉验收**：全部 5 张 300 DPI `.pdf` + `.png` 矢量图均已由主控逐张审图通过，无重叠、无截断、全部基于真实实验数据与真实 Fold 10 病例 `ECG #18712`。
+
+---
+
+## Phase 4：IEEEtran 双栏论文撰写、本地与 Overleaf 编译定稿（完成于 2026-11-27 14:46）
+
+- **核心产出**：
+  - 完整双盲匿名 IEEEtran 源码：`paper/main.tex`、`paper/references.bib`（29 篇核验权威 BibTeX 引用）、自包含矢量图库 `paper/figures/fig{1..5}*.pdf`。
+  - 本地编译终稿：`paper/main.pdf`（10 页双栏，675 KB；`pdflatex → bibtex → pdflatex × 2` 实测 **0 error、0 warning、0 undefined citation/ref、0 Overfull `\hbox`**）。
+  - 逐页视觉审查：`paper/preview/page_01.png`–`page_10.png` 已逐页人工审阅，修正 2 处微瑕（`Inception1D` 500→32 精确等时汇聚口径 + 等宽字体 `--` 连字符清理）后二次重编验证零告警。
+  - 双盲匿名审计：`grep -inE "medea|elon2ge" paper/main.tex paper/references.bib` 命中 0 条；保留注释态 camera-ready 作者块占位供录用后一键启用。
+  - **Overleaf 同步与在线编译**：已将自包含压缩包 `paper/TraceECG_Overleaf.zip`（358 KB）上传至用户 Overleaf 账号并实时编译验收通过（`pdfLaTeX`, TeX Live 2026, `main.tex`, **0 errors, 0 warnings**, `10 pages`）：
+    - 在线工程链接：https://www.overleaf.com/project/6b092617cf620310d8b06028
+- **全流程收官自检**：全仓 `pytest` 50/50 通过、协议锁完整未破损、所有实验数据与图表 100% 真实可复现、模型署名 100% 诚实透明，目标达成。

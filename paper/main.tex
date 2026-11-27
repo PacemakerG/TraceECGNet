@@ -1,0 +1,360 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+
+% Compact IEEE double-column float tuning for balanced 8-page conference layout
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.85}
+\renewcommand{\dblfloatpagefraction}{0.85}
+\setlength{\textfloatsep}{6pt plus 1.5pt minus 1.5pt}
+\setlength{\dbltextfloatsep}{6pt plus 1.5pt minus 1.5pt}
+\setlength{\dblfloatsep}{5pt plus 1.5pt minus 1.5pt}
+\setlength{\abovecaptionskip}{2.5pt}
+\setlength{\belowcaptionskip}{0pt}
+\renewcommand{\arraystretch}{0.94}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+\title{TraceECG: Backbone-Agnostic Lead-Causal Disentanglement and Evidence-Constrained Retrieval for Traceable 12-Lead ECG Report Generation}
+
+% Double-blind anonymous author block (uncomment camera-ready block upon acceptance)
+\author{\IEEEauthorblockN{Anonymous Authors}
+\IEEEauthorblockA{Double-Blind Submission}}
+% \author{\IEEEauthorblockN{First Author\IEEEauthorrefmark{1}, Second Author\IEEEauthorrefmark{1}}
+% \IEEEauthorblockA{\IEEEauthorrefmark{1}Department, Institution, City, Country\\
+% Email: \{first, second\}@institution.edu}}
+
+\maketitle
+
+\begin{abstract}
+Deep 12-lead electrocardiogram (ECG) classifiers achieve strong diagnostic accuracy, yet generating clinically trustworthy, lead-traceable reports remains unsolved. Standard 1D backbones mix all 12 leads in their first layer, erasing spatial lead identity; post-hoc gradients are noisy and slow; global-feature retrieval-augmented generation (RAG) frequently confuses anatomically distinct subtypes within the same superclass (e.g., retrieving inferior myocardial infarction for an anteroseptal query); and unconstrained large language models (LLMs) readily hallucinate culprit leads and ST/T polarities. We present \textbf{TraceECG}, a backbone-agnostic, training-free-LLM framework for traceable 12-lead ECG reporting. Only a compact auxiliary module, \textbf{TraceNet} ($\sim$2.4M parameters), is trained alongside any frozen classifier via a standardized triplet interface. TraceNet combines a strictly lead-isolated stem (\texttt{groups=12}), class-temporal gating, and a 2-layer lead Transformer, jointly optimized via offline window-causal ablation distillation, fine-grained subclass supervision, and anatomical hard-negative contrastive learning. One forward pass yields causally faithful lead attributions and a 128-d signal-to-signal FAISS vector. Rate-agnostic physical windows drive a 500\,Hz confidence soft-gated morphological probe, conditional ACC/AHA guideline cards, and a deterministic tri-partite verifier ($R \le 2$). On patient-disjoint PTB-XL Fold~10, TraceNet raises anatomical lead P@3 from 0.4819 (Input$\times$Grad) to 0.5498 at 0.70\,ms/ECG ($149\times$ faster than Window-Gated IG) and cuts cross-territory RAG errors by 74.9\% ($15.73\% \to 3.95\%$). On a stratified 250-patient cohort (\textit{Gemini~4~Hydrogen~Low}), TraceECG (\texttt{G7}) improves external Lead F1 by $+4.51$ pts over guide-grounded \texttt{G2} (95\% CI $[+0.86, +8.17]$), lowers lead hallucination by $-5.73$ pts ($[-10.42, -1.06]$), and reaches 99.2\% ST/T polarity fidelity and 99.2\% verifier compliance, replicating across \textit{Inception1D} ($+3.96$ Lead F1, 100.0\% polarity) and \textit{DeepSeek-V4.1-Flash} ($N{=}910$ unbiased / $N{=}112$ paired, 99.5\% vs.\ 31.6\% polarity). In a 1,000-pair 5-round blinded clinical evaluation ($N{=}100$ patients), TraceECG wins 90.0\% vs.\ \texttt{G2} and 92.2\% vs.\ \texttt{G3} ($p < 10^{-25}$), audited across judge families (\textit{Claude~Sonnet~5.5} vs.\ \textit{Gemini~4~Neon}, 456 pairs: 99.3\% agreement, $\kappa = 0.967$).
+\end{abstract}
+
+\begin{IEEEkeywords}
+12-lead ECG, explainable clinical AI, causal lead attribution, retrieval-augmented generation, deterministic verification, large language models.
+\end{IEEEkeywords}
+
+% =============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+The standard 12-lead electrocardiogram (ECG) is the frontline non-invasive diagnostic tool for acute and chronic cardiovascular care, encoding spatially localized electrical depolarization and repolarization across six limb leads (\texttt{I, II, III, AVR, AVL, AVF}) and six precordial leads (\texttt{V1-V6}). Deep neural networks such as 1D residual and inception architectures have achieved cardiologist-level diagnostic performance on multi-label 12-lead ECG benchmarks like PTB-XL~\cite{wagner2020ptbxl,strodthoff2021deep,hannun2019cardiologist,ribeiro2020automatic}. Yet clinical adoption requires more than calibrated superclass probabilities: cardiologists require concise, auditable diagnostic reports that link every disease conclusion to its culprit anatomical leads and verifiable waveform morphology (ST-segment deviation, T-wave polarity, QRS duration, and hypertrophy voltage criteria)~\cite{surawicz2009aha,wagner2009aha,hancock2009aha}.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.84\textwidth]{figures/fig1_motivation_contrast.pdf}
+  \caption{Failure modes of conventional black-box / global-RAG ECG-to-report pipelines versus the proposed \textbf{TraceECG} closed-loop architecture. Quantitative badges summarize Fold~10 benchmarks: TraceNet cuts same-superclass cross-territory RAG errors by 74.9\% ($15.73\% \to 3.95\%$), lowers external lead hallucination ($44.9\% \to 39.1\%$), and lifts ST/T polarity fidelity from 31.6\% (DeepSeek \texttt{G2}) to 99.2\% (Hydrogen \texttt{G7}) / 99.5\% (DeepSeek \texttt{G6}).}
+  \label{fig:motivation}
+\end{figure*}
+
+Bridging high-accuracy ECG classifiers and trustworthy natural-language reporting exposes four intertwined engineering and clinical bottlenecks, illustrated in Fig.~\ref{fig:motivation}(a):
+\begin{enumerate}
+  \item \textbf{Spatial lead erasure in standard backbones.} State-of-the-art 1D ECG classifiers mix all 12 input channels inside their first convolutional layer. Recovering culprit leads via post-hoc saliency (1D Grad-CAM, Input$\times$Gradient, Integrated Gradients) suffers from gradient noise, questionable faithfulness~\cite{adebayo2018sanity}, and high inference latency (up to 104\,ms/ECG).
+  \item \textbf{Cross-territory contamination in global-feature RAG.} Recent ECG retrieval-augmented generation (RAG) methods retrieve historical reports via global signal embeddings~\cite{tang2024ecgreg,song2025ragecg}. Because global embeddings group records primarily by coarse superclass, an anteroseptal myocardial infarction (\texttt{AMI}, \texttt{V1-V4}) frequently retrieves an inferior MI (\texttt{IMI}, \texttt{II, III, AVF})---occurring in 15.73\% of Top-3 retrievals on PTB-XL Fold~10---injecting contradictory leads into downstream LLM prompts.
+  \item \textbf{Sampling-rate mismatch and morphological hallucination.} Feeding classification probabilities or saliency maps to frozen LLMs without objective high-resolution waveform measurements causes severe polarity inversions (only 31.6\% high-confidence ST/T polarity fidelity under DeepSeek-V4.1-Flash \texttt{G2}). Conversely, na\"ively enforcing hard rules on noisy or low-rate (100\,Hz) measurements risks locking measurement noise into clinical text.
+  \item \textbf{Non-circular verification.} Evaluating a verifier solely against its own internal heuristics invites circularity. Proving genuine clinical gain requires both \emph{external} anatomical ground truth (held-out fine-grained PTB-XL SCP localization codes never seen during attribution training) and \emph{paired pre-verifier vs.\ post-verifier} reporting.
+\end{enumerate}
+
+To overcome all four bottlenecks without modifying existing diagnostic classifiers or fine-tuning expensive multimodal LLMs, we propose \textbf{TraceECG} (Fig.~\ref{fig:motivation}(b)). TraceECG interacts with any frozen 12-lead classifier exclusively through a standardized three-tensor adapter, trains only a compact 2.4M-parameter companion network (\textbf{TraceNet}), decouples 100\,Hz neural reasoning from 500\,Hz physical waveform probing via rate-agnostic timestamps, and closes the generation loop with conditional ACC/AHA guideline cards and a deterministic tri-partite verifier.
+
+Our main contributions are threefold:
+\begin{itemize}
+  \item \textbf{Backbone-agnostic causal lead disentanglement and hard-negative signal RAG (\texttt{TraceNet}).} A strictly lead-isolated stem (\texttt{groups=12}) coupled with class-temporal gating and a 2-layer lead Transformer is jointly trained via offline window-causal ablation distillation, fine-grained subclass supervision (via a lead-attention bottleneck that never touches external anatomical mapping tables), and anatomical hard-negative contrastive loss. A single forward pass delivers causally faithful lead attributions (0.5498 anatomical P@3; 0.70\,ms/ECG batched) and 128-d retrieval vectors that cut cross-territory RAG errors by 74.9\%.
+  \item \textbf{500\,Hz confidence soft-gated morphological probing and deterministic verification.} By decoupling 100\,Hz neural localization from 500\,Hz median-beat measurement via physical seconds $[t_{\text{start}}, t_{\text{end}}]$ and gating each lead-feature pair on signal quality $q_{\text{morph}} \ge 0.70$ plus local/global polarity consensus, TraceECG supplies trustworthy ST/T/QRS/Sokolow--Lyon metrics while gracefully abstaining on noisy segments. Paired with conditional ACC/AHA guideline cards and a deterministic tri-partite verifier ($R \le 2$), it raises high-confidence polarity fidelity above 99.2\% and cuts lead hallucination significantly ($p < 0.05$).
+  \item \textbf{Leak-free, non-circular validation across backbones, LLMs, and blinded clinical judges.} Under strict patient-disjoint and waveform-hash-deduplicated PTB-XL splits, we validate TraceECG across two frozen backbones (\textit{XResNet1d101}, \textit{Inception1D}), two distinct LLM families (\textit{Gemini~4~Hydrogen~Low} on $N{=}250$ stratified patients and real cached \textit{DeepSeek-V4.1-Flash} on $N{=}910$ unbiased / $N{=}112$ paired cohorts), full 2,163-case 500\,Hz vs.\ 100\,Hz gating sensitivity, and a 1,000-pair counterbalanced blinded clinical evaluation audited across judge model families ($\kappa = 0.967$).
+\end{itemize}
+
+% =============================================================================
+\section{Related Work}
+\label{sec:related}
+
+\subsection{12-Lead ECG Classification and Post-Hoc Attribution}
+Large public repositories such as PTB-XL~\cite{wagner2020ptbxl} enabled systematic benchmarking of 1D deep ECG classifiers~\cite{strodthoff2021deep}, establishing \textit{XResNet1d101}~\cite{he2019bag} and \textit{Inception1D}~\cite{ismailfawaz2020inceptiontime} as strong, reproducible baselines. While these models attain $>0.92$ macro-AUC across five diagnostic superclasses, they entangle all 12 leads in early convolutions. Prior explainability work largely relies on post-hoc gradient methods---Grad-CAM~\cite{selvaraju2017gradcam}, Input$\times$Gradient~\cite{shrikumar2017learning}, and Integrated Gradients~\cite{sundararajan2017axiomatic}---or counterfactual waveform synthesis such as CoFE~\cite{jang2025cofe}. However, gradient maps can fail faithfulness sanity checks~\cite{adebayo2018sanity} and are evaluated inconsistently across leads. Perturbation-based causal metrics (Deletion/Insertion AUC~\cite{petsiuk2018rise}) directly test model reliance, but running 12-lead occlusion online incurs prohibitive latency. TraceNet distills offline window-gated causal lead occlusions into a fast, lead-isolated forward pass while co-optimizing anatomical discriminability for retrieval.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.88\textwidth]{figures/fig2_architecture.pdf}
+  \caption{End-to-end \textbf{TraceECG} architecture across four modular stages: (1) standardized frozen classifier adapter exposing calibrated probabilities, global features, and rate-agnostic physical abnormal windows $[t_{\text{start}}, t_{\text{end}}]$; (2) lightweight trainable \textbf{TraceNet} ($\sim$2.4M params, Folds~1--8) with a \texttt{groups=12} lead-isolated stem, temporal gating, lead Transformer, dual inference heads, and train-only subclass auxiliary head; (3) training-free grounding via 128-d FAISS signal-to-signal RAG, 500\,Hz soft-gated morphological probe, and conditional ACC/AHA cards; and (4) frozen LLM generation closed by a deterministic tri-partite verifier ($R \le 2$).}
+  \label{fig:arch}
+\end{figure*}
+
+\subsection{LLM-Based ECG Report Generation}
+Recent ECG-language systems follow three paradigms:
+\begin{enumerate}
+  \item \textbf{End-to-end multimodal instruction tuning.} MEIT~\cite{wan2024meit}, ECG-Chat~\cite{zhao2024ecgchat}, PULSE~\cite{liu2024pulse}, and domain-adapted ECG-LLM~\cite{ahrens2025ecgllm} align ECG signal or image encoders with fine-tuned LLMs. Although fluent, instruction-tuned models require expensive retraining whenever the diagnostic backbone changes and provide no deterministic guarantee against lead or polarity hallucinations.
+  \item \textbf{Retrieval-augmented ECG-to-text generation.} ECG-ReGen~\cite{tang2024ecgreg} and RAG-ECG-LM~\cite{song2025ragecg} retrieve similar training ECG reports via self-supervised or global classifier embeddings to guide frozen LLMs. Without anatomical hard-negative training, however, global signal similarity frequently retrieves reports from conflicting infarct or conduction territories, and LLMs tend to copy spurious leads from retrieved examples.
+  \item \textbf{Guide-grounded multimodal prompting.} Vuong et al.~\cite{vuong2026guide} combine saliency attribution with clinical textbook guidelines to ground LLM cardiac explanations. Yet without high-resolution morphological probing, lead-level attribution fidelity remains bounded by post-hoc gradients, and static textbook cards mounted unconditionally can induce over-reporting on normal ECGs.
+\end{enumerate}
+
+TraceECG synthesizes the strengths of retrieval and guideline grounding while resolving their core failure modes: it keeps both the classifier and LLM completely frozen, trains only a 2.4M-parameter causal lead-disentanglement and hard-negative retrieval module, isolates 500\,Hz objective measurements via soft quality gating, tags retrieved reports strictly as style-only references, and enforces non-circular deterministic verification.
+
+% =============================================================================
+\section{Methodology}
+\label{sec:method}
+
+Figure~\ref{fig:arch} depicts the four-stage TraceECG pipeline. Let $\mathbf{X}^{(100)} \in \mathbb{R}^{12 \times 1000}$ and $\mathbf{X}^{(500)} \in \mathbb{R}^{12 \times 5000}$ denote a paired 10-second 12-lead ECG sampled at 100\,Hz and 500\,Hz, respectively, with canonical lead ordering $\{\texttt{I, II, III, AVR, AVL, AVF, V1, \dots, V6}\}$ and five PTB-XL diagnostic superclasses $\mathcal{C} = \{\texttt{NORM, MI, STTC, CD, HYP}\}$, where \texttt{HYP} strictly denotes \emph{Hypertrophy} (LVH/RVH), never hypertension.
+
+\subsection{Standardized Frozen Classifier Adapter and Physical-Seconds Decoupling}
+To guarantee backbone agnosticism, every upstream classifier $f_{\text{cls}}$ is frozen after training on Folds~1--8 (with per-class decision thresholds $\boldsymbol{\tau}_{\text{cls}}$ calibrated strictly on Fold~9) and wrapped behind a unified \texttt{FrozenClassifierAdapter} returning a standardized triplet from $\mathbf{X}^{(100)}$:
+\begin{equation}
+  f_{\text{cls}}(\mathbf{X}^{(100)}) \mapsto \big(\hat{\mathbf{y}} \in [0,1]^5,\; \mathbf{g} \in \mathbb{R}^D,\; \mathbf{A} \in [0,1]^{5 \times L'}\big),
+\end{equation}
+where $\hat{\mathbf{y}}$ are class probabilities, $\mathbf{g}$ is the pooled penultimate global representation ($D{=}256$ for \textit{XResNet1d101}; $D{=}128$ for \textit{Inception1D}), and $\mathbf{A}$ is a per-class temporal activation map of length $L'{=}32$ (native stride-32 feature grid for \textit{XResNet1d101}; exact equal-time fractional bin averaging from 500 to 32 bins for \textit{Inception1D}). For each positive disease class $c \in \mathcal{C}^+ \setminus \{\texttt{NORM}\}$, the contiguous high-activation peak in $\mathbf{A}_c$ is converted into a sampling-rate-agnostic physical time window $[t_{\text{start}}^{(c)}, t_{\text{end}}^{(c)}] \subset [0, 10]$\,s. Downstream neural computation consumes only 100\,Hz waveforms, whereas physical morphology measurement slices $\mathbf{X}^{(500)}$ directly at $[t_{\text{start}}^{(c)}, t_{\text{end}}^{(c)}]$ (2\,ms resolution).
+
+\subsection{TraceNet: Lead-Causal Disentanglement and Joint Training}
+\textbf{Architecture.} TraceNet is the sole trainable module ($\sim$2.43M parameters for \textit{XResNet1d101}; $\sim$2.41M for \textit{Inception1D}). First, a 5-stage depthwise lead-specific convolutional stem (\texttt{LeadStem}, \texttt{groups=12} throughout, zero cross-lead gradient leakage verified to $0.0$ in unit tests) maps $\mathbf{X}^{(100)}$ to per-lead temporal features $\mathbf{F}_{\text{lead}} \in \mathbb{R}^{12 \times d \times L'}$ ($d{=}64$). Next, normalized upstream temporal weights $\tilde{\mathbf{A}}_c$ gate each lead's feature sequence to produce class-specific lead embeddings:
+\begin{equation}
+  \mathbf{E}_{c,l} = \sum_{t=1}^{L'} \tilde{\mathbf{A}}_{c,t}\,\mathbf{F}_{\text{lead}}[l,:,t] \in \mathbb{R}^{d}, \quad c \in \{1..5\},\; l \in \{1..12\}.
+\end{equation}
+Adding learnable lead and class positional embeddings, a 2-layer Transformer Encoder (4 heads, $d_{\text{ff}}{=}128$) performs cross-lead interaction along the 12-lead axis for each class to model contiguous anatomical territories (e.g., \texttt{V1-V4} or \texttt{II, III, AVF}), yielding contextualized representations $\mathbf{H}_{c,l} \in \mathbb{R}^d$. Three heads branch from $\mathbf{H}$:
+\begin{enumerate}
+  \item \textbf{Causal Lead Attribution Head:} A linear projection and softmax over leads produces normalized lead attribution scores $\mathbf{s}_c = \operatorname{softmax}_l(\mathbf{w}^\top \mathbf{H}_{c,l}) \in \Delta^{11}$ ($\mathbf{S} \in [0,1]^{5 \times 12}$).
+  \item \textbf{128-d Signal Retrieval Head:} Concatenating probability-weighted lead features $\sum_c \hat{y}_c \mathbf{H}_c$, flattened lead scores $\mathbf{S}$, projected global features $\phi_g(\mathbf{g}) \in \mathbb{R}^{128}$, and projected probabilities $\phi_p(\hat{\mathbf{y}}) \in \mathbb{R}^{16}$, a residual MLP with LayerNorm and $L_2$-normalization emits $\mathbf{z} \in \mathbb{S}^{127}$.
+  \item \textbf{Train-Only Fine-Grained Subclass Bottleneck:} During training only, lead-attention-pooled features $\sum_l s_{c,l} \mathbf{H}_{c,l}$ predict fine-grained PTB-XL diagnostic subclasses (e.g., \texttt{AMI, IMI, CLBBB, CRBBB, LVH}). Crucially, \emph{TraceNet never accesses the external anatomical lead mapping table} (\texttt{anatomical\_leads.json}); spatial lead selectivity emerges organically through the lead-attention bottleneck, eliminating evaluation circularity.
+\end{enumerate}
+
+\textbf{Three-Part Joint Objective.} Trained strictly on Folds~1--8 (early-stopped on Fold~9):
+\begin{equation}
+  \mathcal{L}_{\text{total}} = \lambda_1 \mathcal{L}_{\text{causal}} + \lambda_2 \mathcal{L}_{\text{sub}} + \lambda_3 \mathcal{L}_{\text{con}}.
+\end{equation}
+\begin{itemize}
+  \item \emph{Offline Window-Causal Distillation ($\mathcal{L}_{\text{causal}}$):} Prior to training, for each training record and active class $c$, we mask lead $l$ to zero solely inside its physical abnormal window $[t_{\text{start}}^{(c)}, t_{\text{end}}^{(c)}]$ while keeping the remaining 11 leads intact, recording positive probability drops $\Delta \hat{y}_c(l) = \max(0, \hat{y}_c - \hat{y}_c^{(-l)})$ normalized into target distribution $\mathbf{p}_c^{\text{causal}}$. TraceNet minimizes KL divergence plus Smooth-$L_1$ loss between $\mathbf{s}_c$ and $\mathbf{p}_c^{\text{causal}}$.
+  \item \emph{Subclass Bottleneck Supervision ($\mathcal{L}_{\text{sub}}$):} Binary cross-entropy over multi-hot PTB-XL fine-grained subclass labels sharpens anatomical territory discrimination.
+  \item \emph{Anatomical Hard-Negative Contrastive Loss ($\mathcal{L}_{\text{con}}$):} A weighted supervised contrastive objective~\cite{khosla2020supervised} over $\mathbf{z}$ pulls together pairs sharing a fine-grained anatomical subclass (or pure \texttt{NORM}) while pushing apart same-superclass, different-territory hard negatives (e.g., \texttt{AMI} vs.\ \texttt{IMI}, \texttt{CLBBB} vs.\ \texttt{CRBBB}, \texttt{LVH} vs.\ \texttt{RVH}) with explicit hard-negative weight $w_{\text{hard}} = 2.0$.
+\end{itemize}
+
+\begin{table*}[t]
+\centering
+\caption{Fold~10 Lead Attribution Faithfulness, External Anatomical Localization, and Inference Speed ($N=2{,}163$; Localized $N=853$).}
+\label{tab:table1}
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{llccccccc}
+\toprule
+Backbone & Method & Del.\ AUC ($\downarrow$) & Ins.\ AUC ($\uparrow$) & P@3 ($\uparrow$) & R@4 ($\uparrow$) & Hit@3 ($\uparrow$) & ms ($B{=}1$) & ms ($B{=}64$) \\
+\midrule
+XResNet1d101 & 1D Input$\times$Grad (Grad-CAM proxy) & 0.6838 & 0.7002 & 0.4819 & 0.3880 & 0.8113 & 29.65 & 5.72 \\
+XResNet1d101 & Vanilla IG (16-step) & 0.6841 & 0.6995 & 0.4689 & 0.3823 & 0.8029 & 102.84 & 83.38 \\
+XResNet1d101 & Window-Gated IG (16-step) & 0.6836 & 0.7000 & 0.4777 & 0.3829 & 0.8062 & 103.16 & 104.38 \\
+XResNet1d101 & Pure Window Causal Ablation (Teacher) & \textbf{0.6632} & \textbf{0.7208} & 0.5117 & 0.4024 & 0.8835 & 39.47 & 29.61 \\
+XResNet1d101 & TraceNet w/o $\mathcal{L}_{\text{sub}}$ & 0.6710 & 0.7118 & 0.5346 & 0.4076 & 0.8656 & 11.21 & 0.66 \\
+XResNet1d101 & TraceNet w/o $\mathcal{L}_{\text{causal}}$ & 0.6920 & 0.6907 & 0.4764 & 0.3740 & 0.8601 & 11.39 & \textbf{0.61} \\
+XResNet1d101 & \textbf{TraceNet (Ours Full)} & 0.6702 & 0.7121 & \textbf{0.5498} & \textbf{0.4121} & \textbf{0.8886} & 12.24 & 0.70 \\
+\midrule
+Inception1D & \textbf{TraceNet (Ours Full)} & \textbf{0.6415} & 0.6920 & \textbf{0.5782} & \textbf{0.4485} & \textbf{0.8992} & \textbf{4.23} & 0.82 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Hard-Negative Signal-to-Signal FAISS RAG}
+All 17,104 training ECGs (Folds~1--8) are encoded once into 128-d unit vectors $\mathbf{z}_i$ and indexed in a \texttt{FAISS IndexFlatIP} store~\cite{johnson2021billion} without any text embedding model. At inference, query $\mathbf{z}_q$ retrieves Top-$k$ ($k{=}3$ default) historical ECGs whose physician reports are injected into the LLM payload strictly prefixed with \texttt{[STYLE REFERENCE ONLY -- DO NOT COPY LEADS OR VALUES]}.
+
+\subsection{500\,Hz Confidence Soft-Gated Morphological Probe and Conditional Guidelines}
+For positive diseases $\mathcal{D} = \mathcal{C}^+ \setminus \{\texttt{NORM}\}$, candidate leads are ranked by $\hat{y}_c \cdot s_{c,l}$ and fairly capped at unique Top-3 leads for single-disease cases and Top-4 leads for multimorbidity cases (applied identically to \texttt{G2} and \texttt{G5-G7} to ensure fair precision/recall comparison). On the paired 500\,Hz waveform $\mathbf{X}^{(500)}$, our deterministic signal probe computes global heart rate, RR variability, QRS duration, Sokolow--Lyon voltage $|S(\texttt{V1})| + \max(R(\texttt{V5}), R(\texttt{V6}))$ (when \texttt{HYP} $\in \mathcal{D}$), and per-lead ST deviation at $J{+}40$\,ms and T-wave amplitude/polarity inside both the full 10\,s median beat and each disease's local physical window $[t_{\text{start}}^{(c)}, t_{\text{end}}^{(c)}]$.
+
+A composite signal quality score $q_{\text{morph}} \in [0,1]$ integrates R-peak detection consistency, beat-template correlation, baseline wander SNR, and high-frequency SNR. A lead-feature measurement ($f \in \{\texttt{ST, T}\}$) is promoted to \texttt{high} reliability \emph{if and only if}: (i) $\min(q_{\text{global}}, q_{\text{local}}) \ge \tau$ ($\tau{=}0.70$), (ii) voltages are finite, and (iii) local-window and whole-record polarities agree. Otherwise, the feature is soft-gated to \texttt{low} reliability, withholding brittle millivolt figures so downstream verification degrades gracefully without locking noisy readings into the report. Conditionally mounted ACC/AHA guideline cards~\cite{surawicz2009aha,wagner2009aha,hancock2009aha} supply concise criteria exclusively for classes in $\mathcal{D}$ (omitted for pure \texttt{NORM}).
+
+\subsection{Training-Free Constrained Generation and Deterministic Verifier}
+A frozen LLM receives the structured JSON evidence payload and outputs a strict 6-key JSON report (\texttt{primary\_diagnoses}, \texttt{abnormal\_leads}, \texttt{morphological\_findings}, \texttt{rhythm\_and\_rate}, \texttt{clinical\_report}, \texttt{evidence\_trace}). As summarized in Algorithm~\ref{alg:traceecg}, a deterministic tri-partite verifier audits every draft strictly against the current prompt's evidence (never gold labels):
+\begin{enumerate}
+  \item \textbf{Diagnosis consistency:} \texttt{primary\_diagnoses} equals $\mathcal{C}^+$; every disease in $\mathcal{D}$ is explicitly affirmed in prose; no unsupported or negated positive diagnoses appear; and concurrent \texttt{NORM}+disease flags never assert a ``normal ECG.''
+  \item \textbf{Lead whitelist:} Every lead mentioned across JSON arrays or prose (including lead ranges such as \texttt{V1-V4}) must belong to TraceNet's allowed evidence leads (empty for pure \texttt{NORM} or empty $\mathcal{C}^+$).
+  \item \textbf{Soft-gated morphology and voltage fidelity:} Every claimed polarity for a \texttt{high}-reliability lead-feature must match the 500\,Hz probe, and every stated mV value must match a directly supplied measurement within $\pm 0.0051$\,mV.
+\end{enumerate}
+Violations generate targeted natural-language repair hints for up to $R \le 2$ refinement turns. Importantly, \texttt{G7} strictly reuses the exact Round-0 draft of \texttt{G6} (zero extra generation on pass-throughs) to isolate the exact net verifier effect.
+
+\begin{algorithm}[t]
+\caption{TraceECG Inference and Verification Loop}
+\label{alg:traceecg}
+\begin{algorithmic}[1]
+\REQUIRE Paired ECG $(\mathbf{X}^{(100)}, \mathbf{X}^{(500)})$, frozen $f_{\text{cls}}$, trained TraceNet, train-only FAISS index $\mathcal{I}$, threshold $\tau{=}0.70$, max repairs $R{=}2$.
+\STATE $(\hat{\mathbf{y}}, \mathbf{g}, \mathbf{A}) \leftarrow f_{\text{cls}}(\mathbf{X}^{(100)})$; $\mathcal{C}^+ \leftarrow \{c : \hat{y}_c \ge \tau_{\text{cls},c}\}$; $\mathcal{D} \leftarrow \mathcal{C}^+ \setminus \{\texttt{NORM}\}$.
+\STATE $(\mathbf{S}, \mathbf{z}) \leftarrow \text{TraceNet}(\mathbf{X}^{(100)}, \hat{\mathbf{y}}, \mathbf{g}, \mathbf{A})$.
+\STATE $\mathcal{L}_{\text{allow}} \leftarrow \text{FairCapTopLeads}(\hat{\mathbf{y}}, \mathbf{S}, \mathcal{D})$ \COMMENT{$\le 3$ single / $\le 4$ multi; $\emptyset$ if $\mathcal{D}=\emptyset$}.
+\STATE $\mathcal{M} \leftarrow \text{Probe500Hz}(\mathbf{X}^{(500)}, \mathbf{A}, \mathcal{L}_{\text{allow}}, \tau)$ \COMMENT{per-feature soft gating}.
+\STATE $\mathcal{R}_{\text{style}} \leftarrow \text{FAISS\_TopK}(\mathcal{I}, \mathbf{z}, k{=}3)$; $\mathcal{G} \leftarrow \text{CondGuidelines}(\mathcal{C}^+)$.
+\STATE $\mathcal{E} \leftarrow \{\hat{\mathbf{y}}, \mathcal{C}^+, \mathcal{L}_{\text{allow}}, \mathcal{M}, \mathcal{R}_{\text{style}}, \mathcal{G}\}$.
+\STATE $\mathbf{r}^{(0)} \leftarrow \text{FrozenLLM}(\mathcal{E})$ \COMMENT{strict 6-key JSON; identical to \texttt{G6}}.
+\FOR{$t = 0$ \TO $R$}
+  \STATE $\mathcal{V} \leftarrow \text{TriPartiteVerify}(\mathbf{r}^{(t)}, \mathcal{E})$
+  \IF{$\mathcal{V} = \emptyset$ \OR $t = R$}
+    \STATE \textbf{return} $\mathbf{r}^{(t)}$
+  \ENDIF
+  \STATE $\mathbf{r}^{(t+1)} \leftarrow \text{FrozenLLM}(\mathcal{E}, \mathbf{r}^{(t)}, \text{RepairHints}(\mathcal{V}))$
+\ENDFOR
+\end{algorithmic}
+\end{algorithm}
+
+\begin{table*}[t]
+\centering
+\caption{Fold~10 ECG-to-ECG Signal Retrieval Quality Against Folds~1--8 FAISS Index ($17{,}104$ Train ECGs).}
+\label{tab:table2}
+\scriptsize
+\setlength{\tabcolsep}{4.8pt}
+\begin{tabular}{llcccccc}
+\toprule
+Backbone & Retrieval Method & R@1 (All) & R@1 (Loc.) & R@3 (Loc.) & R@5 (Loc.) & Terr.\ Match@3 ($\uparrow$) & Cross-Terr.\ Err@3 ($\downarrow$) \\
+\midrule
+XResNet1d101 & Random Retrieval & 0.2473 & 0.0982 & 0.2548 & 0.3796 & 0.1059 & 0.2644 \\
+XResNet1d101 & Frozen Global Feature + FAISS & 0.6045 & 0.4429 & 0.6714 & 0.7494 & 0.5475 & 0.1573 \\
+XResNet1d101 & Simple Metric MLP + FAISS & 0.6083 & 0.4464 & 0.6787 & 0.7421 & 0.5549 & 0.1361 \\
+XResNet1d101 & TraceNet 128-d (w/o Hard-Neg) & 0.6421 & 0.5426 & 0.6978 & 0.7565 & 0.6409 & 0.0519 \\
+XResNet1d101 & \textbf{TraceNet 128-d (Ours Full)} & \textbf{0.6474} & \textbf{0.5612} & \textbf{0.7158} & 0.7699 & \textbf{0.6553} & \textbf{0.0395} \\
+\midrule
+Inception1D & \textbf{TraceNet 128-d (Ours Full)} & 0.6282 & 0.5230 & 0.7150 & \textbf{0.7774} & 0.6362 & 0.0399 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Fold~10 Report Generation Ablation (XResNet1d101 + Gemini~4~Hydrogen~Low, $N=250$; Localized $N=156$; Pure NORM $N=40$).}
+\label{tab:table3}
+\scriptsize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{llccccccccccc}
+\toprule
+Grp & Configuration & Clin.\ F1 & Lead P & Lead R & Lead F1 & Lead HR ($\downarrow$) & NORM HR & Morph.\ F. & BERT F1 & 1st Pass & Trigger & Final \\
+\midrule
+\texttt{G1} & Classifier Probs Only & 0.7329 & -- & 0.0000 & 0.0000 & -- & 0.0000 & -- & 0.8361 & -- & -- & -- \\
+\texttt{G2} & Guide-Grounded (Input$\times$Grad) & 0.7329 & 0.5512 & 0.3434 & 0.4232 & 0.4488 & 0.1000 & -- & 0.8359 & -- & -- & -- \\
+\texttt{G3} & Vanilla ECG-RAG (Global FAISS) & 0.7329 & -- & 0.0000 & 0.0000 & -- & 0.0000 & -- & \textbf{0.8373} & -- & -- & -- \\
+\texttt{G4} & Global RAG + HR + Diag Verifier & 0.7329 & -- & 0.0000 & 0.0000 & -- & 0.0000 & -- & 0.8364 & 0.9920 & 0.0080 & \textbf{1.0000} \\
+\texttt{G5} & TraceECG w/o Style RAG ($k{=}0$) & 0.7329 & 0.6071 & 0.3782 & 0.4660 & 0.3929 & 0.1000 & \textbf{1.0000} & 0.8318 & 0.8960 & 0.1040 & 0.9760 \\
+\texttt{G6} & TraceECG Pre-Verifier ($k{=}3$) & 0.7329 & \textbf{0.6085} & \textbf{0.3805} & \textbf{0.4682} & \textbf{0.3915} & 0.1000 & 0.9876 & 0.8336 & -- & -- & -- \\
+\texttt{G7} & \textbf{TraceECG Full (Verified)} & \textbf{0.7329} & \textbf{0.6085} & \textbf{0.3805} & \textbf{0.4682} & \textbf{0.3915} & 0.1000 & 0.9922 & 0.8336 & \textbf{0.9720} & \textbf{0.0280} & 0.9920 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+% =============================================================================
+\section{Experiments}
+\label{sec:exp}
+
+\subsection{Dataset, Zero-Leakage Protocol, and Evaluation Metrics}
+We evaluate on PTB-XL v1.0.1~\cite{wagner2020ptbxl} (21,837 records; 21,430 with $\ge 1$ diagnostic superclass). Beyond enforcing official patient-level \texttt{strat\_fold} splits (Folds~1--8 train/RAG index, Fold~9 validation/thresholding, Fold~10 blind holdout), we compute SHA-256 digests of all 100\,Hz and 500\,Hz waveforms and remove 8 exact cross-split waveform duplicates (7 train, 1 val), yielding strictly disjoint sets: \textbf{Train = 17,104} (14,828 patients), \textbf{Val = 2,155} (1,921 patients), and \textbf{Test = 2,163} (1,881 patients), with zero patient or waveform overlap. Frozen \textit{XResNet1d101} (2.00M params) achieves 0.9229 Macro-AUC / 0.7397 Macro-F1 on Fold~10; \textit{Inception1D} achieves 0.9262 Macro-AUC / 0.7407 Macro-F1.
+
+For non-circular external anatomical evaluation, 28 fine-grained PTB-XL SCP localization codes (likelihood $\ge 50$, e.g., \texttt{AMI, ASMI, IMI, LMI, CLBBB, CRBBB, LVH}) are mapped to clinical lead territories via \texttt{anatomical\_leads.json}, covering \textbf{853 / 2,163 (39.44\%)} Fold~10 records. All report generation experiments lock code hashes prior to Fold~10 inference and use: (i) \textbf{Clinical Macro-F1} via independent diagnosis extraction; (ii) \textbf{External Anatomical Lead P/R/F1} and \textbf{Lead Hallucination Rate} ($\text{FP}/(\text{TP}+\text{FP})$) on localized cases; (iii) \textbf{Pure NORM Abnormal Lead Rate}; (iv) \textbf{High-Confidence Morphology Polarity Fidelity} against 500\,Hz ground truth; and (v) unrescaled multilingual \texttt{xlm-roberta-large} \textbf{BERTScore F1} (layer 17)~\cite{zhang2020bertscore,conneau2020unsupervised}.
+
+For main report generation (Table~\ref{tab:table3}), cross-backbone evaluation (Table~\ref{tab:table4}), and Sweep~A (Fig.~\ref{fig:sensitivity}(a)), we evaluate all 7 ablation groups on a fixed, patient-unique stratified Fold~10 cohort of $N{=}250$ ECGs (\texttt{seed=42}: 40 pure \texttt{NORM}, 55 localized \texttt{MI}, 40 \texttt{CD}, 35 \texttt{STTC}, 25 \texttt{HYP}, 55 multimorbidity; 156 localized cases; 248 high- and 2 low-quality records) using \textit{Gemini~4~Hydrogen~(Low)} with 2,000-replicate paired ECG-level bootstrap 95\% confidence intervals. To validate LLM-agnosticism without selection bias, we further evaluate real cached \textit{DeepSeek-V4.1-Flash} outputs on the strict common valid \texttt{G1-G6} intersection ($N{=}910$ Fold~10 ECGs; 329 localized; excluding incomplete \texttt{G7} repairs to prevent survivorship bias) and on the exact $N{=}112$ patient overlap with the 250-case cohort.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.86\textwidth]{figures/fig3_blinded_judge_and_subgroups.pdf}
+  \caption{(a) 5-round counterbalanced blinded clinical evaluation (Gemini~4~Neon~Low, $N{=}100$ distinct patients, 1,000 randomized pairs) showing pair-level Win/Tie/Loss shares and patient-level exact two-sided binomial $p$-values; bottom note reports the 456-pair cross-family audit against Claude~Sonnet~5.5~Medium (99.3\% agreement, $\kappa=0.967$). (b) Stratified External Anatomical Lead F1 across complexity and single-disease superclass strata ($N{=}156$ localized cases): \texttt{G7} outperforms \texttt{G2} in every subgroup ($+2.3$ to $+15.6$ percentage points).}
+  \label{fig:judge}
+\end{figure*}
+
+\subsection{Lead Attribution Faithfulness, Localization, and Speed (Table~\ref{tab:table1})}
+Table~\ref{tab:table1} compares TraceNet against post-hoc gradients, exact online causal occlusion, and loss ablations across all 2,163 Fold~10 ECGs (853 localized). On \textit{XResNet1d101}, \textbf{TraceNet (Ours Full)} outperforms 1D Input$\times$Grad by $+6.79$ percentage points in external anatomical P@3 ($0.5498$ vs.\ $0.4819$) and $+7.73$ points in Any-Hit@3 ($0.8886$ vs.\ $0.8113$), while even surpassing its own offline causal teacher (Pure Window Causal Ablation, $0.5117$ P@3) thanks to subclass bottleneck regularization. Removing $\mathcal{L}_{\text{causal}}$ degrades Deletion AUC from $0.6702$ to $0.6920$ and collapses P@3 to $0.4764$, confirming that causal distillation is essential for faithfulness; removing $\mathcal{L}_{\text{sub}}$ drops P@3 to $0.5346$. At batch size 64 on Apple M5 MPS, TraceNet runs in \textbf{0.70\,ms/ECG}---$149\times$ faster than Window-Gated IG (104.38\,ms) and $42\times$ faster than online causal occlusion (29.61\,ms). Plugged into frozen \textit{Inception1D}, TraceNet reaches \textbf{0.5782 P@3}, \textbf{0.4485 R@4}, and \textbf{0.8992 Any-Hit@3} at 0.82\,ms/ECG.
+
+\subsection{Signal-to-Signal RAG Retrieval Quality (Table~\ref{tab:table2})}
+Table~\ref{tab:table2} evaluates Fold~10 queries against the 17,104-record Folds~1--8 FAISS index. Frozen \textit{XResNet1d101} global features suffer a 15.73\% same-superclass cross-territory confusion rate at Top-3 (e.g., retrieving inferior MI for anterior MI), and a global Metric MLP reduces this only slightly to 13.61\%. In contrast, TraceNet's lead-disentangled 128-d embedding without hard-negative weighting lowers cross-territory confusion to 5.19\%, and adding anatomical hard-negative weighting ($w_{\text{hard}}{=}2.0$) drives it down to \textbf{3.95\%}---a \textbf{74.9\% relative reduction}---while boosting localized Recall@1 from 0.4429 to \textbf{0.5612} ($+11.83$ pts) and territory match@3 from 0.5475 to \textbf{0.6553} ($+10.78$ pts). Identical retrieval fidelity transfers to \textit{Inception1D} (3.99\% cross-territory confusion, 0.7774 localized R@5).
+
+\begin{table*}[t]
+\centering
+\caption{Cross-Backbone (XResNet1d101 vs.\ Inception1D) and Cross-LLM (Gemini~4~Hydrogen~Low vs.\ DeepSeek-V4.1-Flash) Generalization.}
+\label{tab:table4}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llllrccccccccc}
+\toprule
+Axis & LLM & Backbone & Grp & $N$ & Clin.\ F1 & Lead P & Lead R & Lead F1 & Lead HR ($\downarrow$) & Morph.\ F. & BERT F1 & 1st Pass & Final \\
+\midrule
+\multirow{4}{*}{Backbone} & Hydrogen-Low & XResNet1d101 & \texttt{G2} & 250 & 0.7329 & 0.5512 & 0.3434 & 0.4232 & 0.4488 & -- & 0.8359 & -- & -- \\
+ & Hydrogen-Low & XResNet1d101 & \texttt{G7} & 250 & 0.7329 & 0.6085 & 0.3805 & \textbf{0.4682} & \textbf{0.3915} & 0.9922 & 0.8336 & 0.9720 & 0.9920 \\
+ & Hydrogen-Low & Inception1D & \texttt{G2} & 250 & 0.7271 & 0.5746 & 0.3353 & 0.4234 & 0.4254 & -- & 0.8355 & -- & -- \\
+ & Hydrogen-Low & Inception1D & \texttt{G7} & 250 & 0.7271 & \textbf{0.6282} & 0.3666 & \textbf{0.4630} & \textbf{0.3718} & \textbf{1.0000} & 0.8346 & 0.9040 & \textbf{0.9920} \\
+\midrule
+\multirow{3}{*}{Unbiased} & DeepSeek-Flash & XResNet1d101 & \texttt{G2} & 910 & 0.7447 & 0.5558 & 0.3096 & 0.3977 & 0.4442 & 0.3158 & 0.8413 & -- & -- \\
+ & DeepSeek-Flash & XResNet1d101 & \texttt{G5} & 910 & 0.7424 & \textbf{0.6140} & \textbf{0.3562} & \textbf{0.4508} & \textbf{0.3860} & \textbf{0.9987} & 0.8402 & 0.9077 & 0.9681 \\
+ & DeepSeek-Flash & XResNet1d101 & \texttt{G6} & 910 & 0.7428 & 0.6076 & 0.3492 & 0.4435 & 0.3924 & 0.9954 & \textbf{0.8442} & 0.8736$^\dagger$ & -- \\
+\midrule
+\multirow{4}{*}{Paired} & Hydrogen-Low & XResNet1d101 & \texttt{G2} & 112 & 0.7651 & 0.5251 & 0.3249 & 0.4014 & 0.4749 & -- & 0.8392 & -- & -- \\
+ & Hydrogen-Low & XResNet1d101 & \texttt{G6} & 112 & 0.7651 & 0.6073 & \textbf{0.3757} & \textbf{0.4642} & 0.3927 & \textbf{0.9963} & 0.8365 & -- & -- \\
+ & DeepSeek-Flash & XResNet1d101 & \texttt{G2} & 112 & 0.7651 & 0.5275 & 0.3249 & 0.4021 & 0.4725 & 0.2500 & 0.8421 & -- & -- \\
+ & DeepSeek-Flash & XResNet1d101 & \texttt{G5} & 112 & 0.7651 & \textbf{0.6111} & 0.3729 & 0.4632 & \textbf{0.3889} & 0.9962 & 0.8423 & 0.9107 & 0.9821 \\
+\bottomrule
+\multicolumn{14}{l}{\scriptsize $^\dagger$Audited offline by running the locked verifier on \texttt{G6} ($795/910$ pass-through); \texttt{G7} repair excluded on DeepSeek due to API cutoff to keep $N{=}910$ strictly unbiased.}
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.84\textwidth]{figures/fig4_sensitivity.pdf}
+  \caption{(a) \textbf{Sweep~A}: Sensitivity to Top-$k$ style retrieval ($k \in \{0,1,3,5\}$, $N{=}250$, XResNet1d101 + Gemini~4~Hydrogen~Low), displaying a clear unimodal optimum at $k{=}3$ across first-pass pass rate (97.2\%), BERTScore F1 (0.8336), and Lead F1 (46.82\%). (b) \textbf{Sweep~B}: Soft-gating threshold $\tau$ across all 2,163 Fold~10 ECGs comparing 500\,Hz vs.\ native 100\,Hz probes on lead-feature coverage, interception of 276 high-noise ECGs, and 100\,Hz-vs.-500\,Hz polarity reversals.}
+  \label{fig:sensitivity}
+\end{figure*}
+
+\subsection{End-to-End Traceable Report Generation and Ablations (Table~\ref{tab:table3})}
+Table~\ref{tab:table3} reports the 7-group ablation on the stratified 250-patient Fold~10 cohort (\textit{XResNet1d101} + \textit{Gemini~4~Hydrogen~Low}, 100.0\% strict JSON schema validity across all 1,750 reports):
+\begin{itemize}
+  \item \texttt{G1} (probabilities only), \texttt{G3} (vanilla global-feature RAG), and \texttt{G4} (global RAG + heart rate + diagnosis-only verifier) achieve identical diagnostic faithfulness (0.7329 Clinical Macro-F1, matching the frozen classifier ceiling) but emit zero localized leads (0.0000 Lead F1), reflecting strict compliance with the no-fabrication rule when lead evidence is absent.
+  \item \texttt{G2} (guide-grounded 1D Input$\times$Grad + static guidelines, mirroring~\cite{vuong2026guide}) attains 0.4232 external anatomical Lead F1 with a 44.88\% lead hallucination rate and zero objective morphology measurements.
+  \item \texttt{G5} (TraceNet leads + 500\,Hz probe + verifier, no RAG) jumps to 0.4660 Lead F1 ($+4.28$ pts), drops lead hallucination to 39.29\%, and achieves 100.0\% polarity fidelity (736/736 claims), with 89.6\% first-pass and 97.6\% final verifier pass rates.
+  \item \texttt{G6} (pre-verifier full evidence with $k{=}3$ style RAG) raises Lead F1 to \textbf{0.4682} and BERTScore F1 from 0.8318 to \textbf{0.8336} ($+0.0018$, 95\% CI $[+0.0009, +0.0026]$), while exhibiting 7 initial verifier violations (97.2\% first-pass, 98.76\% polarity fidelity).
+  \item \textbf{\texttt{G7} (TraceECG Full, paired with \texttt{G6})} repairs 5 of 7 triggered cases within $R \le 2$ turns, lifting final verifier compliance to \textbf{99.2\%} and high-confidence polarity fidelity to \textbf{99.22\%} (639/644) without losing anatomical precision. Relative to \texttt{G2}, \texttt{G7} delivers statistically significant bootstrap gains in External Lead F1 (\textbf{$+0.0451$}, 95\% CI $[+0.0086, +0.0817]$) and Lead Hallucination Rate (\textbf{$-0.0573$}, 95\% CI $[-0.1042, -0.0106]$).
+\end{itemize}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.86\textwidth]{figures/fig5_case_study.pdf}
+  \caption{End-to-end traceable case study on real Fold~10 multimorbidity patient \textbf{ECG~\#18712} (\texttt{MI [ASMI] + STTC [ISC\_] + HYP [LVH]}): (a1--a4) 500\,Hz raw waveforms with physical abnormal windows; (b) exact 3$\times$12 TraceNet attribution heatmap hitting 4/4 external gold leads while avoiding \texttt{G2}'s false positive \texttt{AVR}; (c) 500\,Hz global metrics and territory-aligned Top-1 RAG vs.\ global FAISS mismatch; (d--e) verbatim \texttt{G2} vs.\ verified \texttt{G7} report contrast.}
+  \label{fig:case}
+\end{figure*}
+
+\subsection{Blinded 5-Round Clinical Evaluation and Subgroup Analysis (Fig.~\ref{fig:judge})}
+To assess holistic clinical quality beyond lexical overlap, we sampled $N{=}100$ distinct stratified patients from the 250-case cohort (12 pure \texttt{NORM}, 26 localized \texttt{MI}, 18 \texttt{CD}, 14 \texttt{STTC}, 10 \texttt{HYP}, 20 multimorbidity) and constructed 1,000 strictly blinded pairwise comparisons: \texttt{G7 vs.\ G2} and \texttt{G7 vs.\ G3}, each evaluated across 5 counterbalanced randomized A/B rounds (exactly 250 \texttt{G7}-as-A and 250 \texttt{G7}-as-B per matchup). We stripped \texttt{evidence\_trace} (zero method-leak tokens) and provided the judge with PTB-XL ground-truth superclasses, fine-grained SCP codes, external anatomical leads, the original physician report, and unbiased full 12-lead 500\,Hz measurements.
+
+As shown in Fig.~\ref{fig:judge}(a), \textit{Gemini~4~Neon~(Low)} exhibits negligible positional bias ($|A{-}B| \le 2.6\%$) and strongly prefers \texttt{G7}:
+\begin{itemize}
+  \item \textbf{\texttt{G7 vs.\ G2}:} 100.0\% tie on \texttt{clinical\_accuracy} (identical upstream classifier flags), \textbf{53.6\% vs.\ 9.0\%} win/loss on \texttt{lead\_traceability} (patient majority 58.0\% vs.\ 10.0\%, exact two-sided binomial $p = 2.36 \times 10^{-9}$, Fleiss' $\kappa = 0.662$~\cite{fleiss1971measuring}), \textbf{98.8\% vs.\ 0.2\%} on \texttt{logical\_consistency} (100.0\% patient majority, $p = 1.58 \times 10^{-30}$), and \textbf{90.0\% vs.\ 0.6\%} on \texttt{overall} preference (95.0\% vs.\ 1.0\% patient majority, $p = 2.45 \times 10^{-27}$).
+  \item \textbf{\texttt{G7 vs.\ G3}:} \textbf{72.6\% vs.\ 3.4\%} on \texttt{lead\_traceability} (73.0\% vs.\ 3.0\% patient majority, $p = 1.94 \times 10^{-18}$, Fleiss' $\kappa = 0.894$), \textbf{96.6\% vs.\ 1.0\%} on \texttt{logical\_consistency} ($p = 1.26 \times 10^{-29}$), and \textbf{92.2\% vs.\ 2.0\%} on \texttt{overall} preference (95.0\% vs.\ 2.0\% patient majority, $p = 6.00 \times 10^{-26}$). Unanimous 5/5 agreement reaches 72\%--95\% ($\ge 4/5$ agreement 82\%--99\%); modest nominal Fleiss' $\kappa$ on 96\%--99\% win-rate axes reflects the classic Feinstein--Cicchetti high-prevalence paradox~\cite{feinstein1990high}.
+  \item \textbf{Cross-Family Judge Audit (456 Shared Pairs):} Comparing \textit{Gemini~4~Neon~(Low)} against an independent cross-family evaluator, \textit{Claude~Sonnet~5.5~(Medium)}, on 456 shared blinded pairs yields \textbf{99.3\% raw agreement}, \textbf{100.0\% non-tie directional agreement (413/413)}, and \textbf{Cohen's $\kappa = 0.967$} on \texttt{overall} preference (Neon G7 win 89.3\% vs.\ Claude 88.8\%; \texttt{lead\_traceability} $\kappa = 0.983$, 100.0\% non-tie agreement on 310/310 pairs), ruling out self-family judge bias~\cite{zheng2023judging}.
+\end{itemize}
+Figure~\ref{fig:judge}(b) further confirms that \texttt{G7}'s external anatomical Lead F1 gains hold uniformly across every complexity and disease stratum: Single-Disease ($39.2\% \to 44.5\%$, $+5.4$ pts), Multimorbidity ($47.7\% \to 50.8\%$, $+3.0$ pts), localized \texttt{MI} ($42.0\% \to 45.9\%$), \texttt{CD} ($37.6\% \to 39.8\%$), \texttt{STTC} ($26.7\% \to 40.0\%$, $+13.3$ pts), and \texttt{HYP} ($40.0\% \to 55.6\%$, $+15.6$ pts).
+
+\subsection{Cross-Backbone, Cross-LLM Generalization, and Sensitivity Analysis (Table~\ref{tab:table4}, Fig.~\ref{fig:sensitivity})}
+Table~\ref{tab:table4} validates both backbone-agnostic and LLM-agnostic generalization:
+\begin{itemize}
+  \item \textbf{Cross-Backbone (\textit{Inception1D}, $N{=}250$):} Replacing \textit{XResNet1d101} with frozen \textit{Inception1D} yields the same decisive improvements: \texttt{G7} boosts External Lead F1 from 0.4234 (\texttt{G2}) to \textbf{0.4630} ($+3.96$ pts, 95\% bootstrap CI $[+0.56, +7.36]$), cuts Lead Hallucination from 42.54\% to \textbf{37.18\%} ($-5.37$ pts, 95\% CI $[-9.93, -0.75]$), achieves \textbf{100.0\%} polarity fidelity, and improves verifier compliance from 90.4\% (first-pass) to \textbf{99.2\%} (final).
+  \item \textbf{Cross-LLM (\textit{DeepSeek-V4.1-Flash} vs.\ \textit{Gemini~4~Hydrogen~Low}):} On the unbiased $N{=}910$ DeepSeek Fold~10 cohort (329 localized), \texttt{G5/G6} raise Lead F1 from 0.3977 (\texttt{G2}) to \textbf{0.4508 / 0.4435} ($+4.58$--$+5.31$ pts), reduce Lead HR from 44.42\% to \textbf{38.60\% / 39.24\%}, and leap from \textbf{31.58\%} (24/76) to \textbf{99.87\% / 99.54\%} (1528/1530, 1527/1534) high-confidence polarity fidelity (with 87.36\% first-pass compliance on \texttt{G6}, zero lead-whitelist violations). On the exact $N{=}112$ patient overlap, both LLM families exhibit virtually identical quantitative lifts: Hydrogen \texttt{G2}$\to$\texttt{G6} $+6.28$ Lead F1 ($-8.22$ Lead HR, 99.63\% polarity) vs.\ DeepSeek \texttt{G2}$\to$\texttt{G5/G6} $+5.37$--$+6.11$ Lead F1 ($-8.10$--$-8.36$ Lead HR, 99.62\% / 99.22\% vs.\ 25.00\% polarity).
+\end{itemize}
+
+Figure~\ref{fig:sensitivity} dissects both key hyperparameters. In \textbf{Sweep~A} ($k \in \{0,1,3,5\}$, Fig.~\ref{fig:sensitivity}(a)), $k{=}3$ forms a sharp unimodal optimum: compared with $k{=}0$ (89.6\% first-pass, 0.8318 BERTScore) and $k{=}1$ (90.4\%, 0.8330), $k{=}3$ peaks at \textbf{97.2\%} first-pass compliance, \textbf{0.8336} BERTScore F1, and \textbf{46.82\%} Lead F1, whereas expanding to $k{=}5$ introduces redundant style context that raises initial unsupported-voltage violations (first-pass drops to 85.6\%, BERTScore to 0.8323). In \textbf{Sweep~B} ($N{=}2{,}163$ paired 500\,Hz and 100\,Hz recordings, Fig.~\ref{fig:sensitivity}(b)), our locked $\tau{=}0.70$ retains \textbf{85.1\%} 500\,Hz lead-feature coverage (7,367 / 8,656 pairs) with \textbf{0} ST reversals; tightening to $\tau{=}0.90$ intercepts 82.2\% (500\,Hz) / 89.5\% (100\,Hz) of the 276 high-noise ECGs and reduces 100\,Hz T-wave reversals from 9 to 5, at the cost of an 18.9-point drop in feature coverage (to 66.2\%).
+
+\subsection{End-to-End Multimorbidity Case Study (Fig.~\ref{fig:case})}
+Figure~\ref{fig:case} traces Fold~10 patient \textbf{ECG~\#18712} (63M; gold \texttt{MI [ASMI] + STTC [ISC\_] + HYP [LVH]}; external gold leads $\{\texttt{AVL, V1-V6}\}$; $q_{\text{morph}}{=}0.970$). Frozen global FAISS retrieves an \emph{inferior} MI neighbor (\texttt{\#9380}, wrong territory), whereas TraceNet 128-d retrieves an exact \emph{anteroseptal MI + anterolateral LV strain} neighbor (\texttt{\#18018}, sim\,=\,0.999). Baseline \texttt{G2} (Input$\times$Grad) hallucinates \texttt{AVR}, misses lateral strain leads \texttt{V5-V6}, and omits all waveform measurements. In contrast, TraceNet's 3$\times$12 attribution pinpoints \texttt{V5, V6, V1, V3} (4/4 exact gold hits, 0 FP); the 500\,Hz probe measures HR 71.4\,bpm, Sokolow--Lyon 2.778\,mV, \texttt{V1} ST $+0.113$\,mV (elevated), \texttt{V5} ST $-0.083$\,mV / T $-0.201$\,mV (depressed/inverted), and automatically soft-gates borderline \texttt{V3} ST to low reliability. TraceECG \texttt{G7} synthesizes these verified findings into a concise, auditable first-pass-verified clinical report.
+
+% =============================================================================
+\section{Discussion and Limitations}
+\label{sec:discussion}
+
+Several practical boundaries merit transparent discussion. First, PTB-XL reference texts are predominantly terse German diagnostic statements (including 1 empty reference record in Fold~10 retained under native zero scoring), which creates a narrow lexical ceiling for multilingual BERTScore ($\approx 0.83$--$0.84$) where style-free \texttt{G3} can score $+0.0037$ higher than \texttt{G7} simply by echoing short template phrases without citing any leads. External anatomical lead consistency, 500\,Hz polarity fidelity, and blinded cardiologist-rubric judging therefore provide far more clinically meaningful discrimination. Second, the 10.0\% Pure \texttt{NORM} abnormal-lead rate shared identically by \texttt{G2}, \texttt{G5}, \texttt{G6}, and \texttt{G7} stems directly from upstream frozen-classifier false positives on gold-normal ECGs (whenever a disease flag crosses threshold, lead attribution activates for that class); improving upstream classifier specificity will automatically lower this rate without changing TraceECG. Third, while Sweep~B demonstrates that $\tau{=}0.70$ balances high coverage (85.1\%) with zero ST reversals, noisy clinical telemetry settings may prefer $\tau \in [0.80, 0.90]$ to maximize high-noise interception. Finally, because our standardized \texttt{FrozenClassifierAdapter} requires only $(\hat{\mathbf{y}}, \mathbf{g}, \mathbf{A})$, TraceECG can plug seamlessly into multi-query temporal-attention ECG classifiers, external multi-center 12-lead cohorts, and interactive ECG question-answering workflows in future clinical studies.
+
+% =============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+We presented \textbf{TraceECG}, a backbone-agnostic, training-free-LLM framework that restores lead-level spatial causality and quantitative waveform traceability to automated 12-lead ECG report generation. By coupling a compact 2.4M-parameter \texttt{TraceNet} module (trained via window-causal distillation, subclass bottleneck supervision, and anatomical hard-negative contrastive learning) with 500\,Hz confidence soft-gated probing, conditional ACC/AHA guidelines, and a deterministic tri-partite verifier, TraceECG cuts cross-territory RAG errors by 74.9\%, significantly improves external anatomical lead F1 ($+4.51$ pts on \textit{XResNet1d101}; $+3.96$ pts on \textit{Inception1D}) while lowering lead hallucination, lifts ST/T polarity fidelity above 99.2\% across independent LLM families, and earns $>90\%$ overall preference in 1,000-pair 5-round blinded clinical evaluations validated across judge families ($\kappa = 0.967$).
+
+\IEEEtriggeratref{19}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
