@@ -46,10 +46,22 @@ def augment(x, sample_indices):
     return x.gather(2, indices.expand(-1, x.shape[1], -1)) * amplitude
 
 
+def default_device():
+    if torch.cuda.is_available():
+        return "cuda"
+    if torch.backends.mps.is_available():
+        return "mps"
+    return "cpu"
+
+
 def fit(name, args):
     random.seed(SEED)
     np.random.seed(SEED)
     torch.manual_seed(SEED)
+    if args.device == "cuda":
+        torch.cuda.manual_seed_all(SEED)
+    elif args.device == "mps":
+        torch.mps.manual_seed(SEED)
     train = loader("train", args.batch_size, training=True)
     val = loader("val", args.batch_size)
     model = build_backbone(name).to(args.device)
@@ -121,7 +133,7 @@ def fit(name, args):
     y, p = predict(frozen, val, args.device)
     thresholds = fit_f1_thresholds(y, p)
     metrics = classification_metrics(y, p, thresholds)
-    if metrics["macro_auc"] != best_auc:
+    if not np.isclose(metrics["macro_auc"], best_auc, atol=1e-6):
         raise RuntimeError("Validation AUC changed after loading the best weights")
     checkpoint.update(thresholds=thresholds, val=metrics, history=history, training=training)
     save_checkpoint(checkpoint_path, checkpoint)
@@ -167,13 +179,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("fit", "score"))
     parser.add_argument("--model", choices=tuple(TARGETS), required=False)
-    parser.add_argument("--device", choices=("mps", "cpu"), default="mps")
+    parser.add_argument("--device", choices=("cuda", "mps", "cpu"), default=default_device())
     parser.add_argument("--epochs", type=int, default=40)
     parser.add_argument("--patience", type=int, default=12)
     parser.add_argument("--batch-size", type=int, default=64)
     parser.add_argument("--lr", type=float, default=0.001)
     parser.add_argument("--resume", action="store_true")
     args = parser.parse_args()
+    if args.device == "cuda" and not torch.cuda.is_available():
+        parser.error("CUDA is unavailable")
     if args.device == "mps" and not torch.backends.mps.is_available():
         parser.error("MPS is unavailable")
     if args.epochs < 1 or args.patience < 1 or args.batch_size < 1 or args.lr <= 0:

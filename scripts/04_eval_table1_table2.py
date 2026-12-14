@@ -2,7 +2,10 @@
 
 import csv
 from datetime import datetime, timezone
-import fcntl
+try:
+    import fcntl
+except ImportError:
+    fcntl = None
 from importlib import import_module
 import json
 from pathlib import Path
@@ -55,6 +58,21 @@ RETRIEVAL_METRICS = (
 )
 
 
+def select_device():
+    if torch.cuda.is_available():
+        return "cuda"
+    if torch.backends.mps.is_available():
+        return "mps"
+    return "cpu"
+
+
+def sync_device(device):
+    if device == "cuda":
+        torch.cuda.synchronize()
+    elif device == "mps":
+        torch.mps.synchronize()
+
+
 def write_json(path, value, indent=2):
     pending = path.with_suffix(".tmp.json")
     pending.write_text(json.dumps(value, ensure_ascii=False, indent=indent, allow_nan=False) + "\n")
@@ -92,18 +110,18 @@ def publish_full_caches(backbone, by_split):
         elapsed_seconds=np.array([arr["elapsed_seconds"].item() for arr in all_folds]))
 
 
-def rows_of_signals(dataset, start, end):
+def rows_of_signals(dataset, start, end, device):
     indices = dataset.rows[start:end]
-    return torch.from_numpy((dataset.signals[indices] - dataset.mean) / dataset.std).to("mps")
+    return torch.from_numpy((dataset.signals[indices] - dataset.mean) / dataset.std).to(device)
 
 
 @torch.inference_mode()
-def predict_trace(model, dataset, arrays):
+def predict_trace(model, dataset, arrays, device):
     result = {}
     for start in range(0, len(dataset), RECORD_BATCH):
         end = start + RECORD_BATCH
-        signals = rows_of_signals(dataset, start, end)
-        frozen = {key: torch.from_numpy(arrays[key][start:end]).to("mps") for key in FROZEN_KEYS}
+        signals = rows_of_signals(dataset, start, end, device)
+        frozen = {key: torch.from_numpy(arrays[key][start:end]).to(device) for key in FROZEN_KEYS}
         for key, tensor in model(signals, frozen).items():
             result.setdefault(key, []).append(tensor.cpu().numpy())
     return {key: np.concatenate(values) for key, values in result.items()}
@@ -137,13 +155,13 @@ def gradient_scores(model, signals, pairs, mode, windows):
     return (delta * gradient / steps).abs().sum(dim=-1).detach().cpu().numpy()
 
 
-def rank_baselines(model, dataset, windows, required):
+def rank_baselines(model, dataset, windows, required, device):
     result = {name: np.zeros((len(dataset), 5, 12), dtype=np.float32) for name in GRAD_METHODS}
     for start in range(0, len(dataset), RECORD_BATCH):
         end = start + RECORD_BATCH
         pairs = np.argwhere(required[start:end])
         if len(pairs):
-            signals = rows_of_signals(dataset, start, end)
+            signals = rows_of_signals(dataset, start, end, device)
             for mode, scores in result.items():
                 scores[start + pairs[:, 0], pairs[:, 1]] = gradient_scores(
                     model, signals, pairs, mode, windows[start:end],
@@ -158,7 +176,7 @@ def ranked(scores):
     return np.argsort(-scores, axis=-1, kind="stable")
 
 
-def curves(model, dataset, arrays, pairs, orders):
+def curves(model, dataset, arrays, pairs, orders, device):
     samples = sample_bounds(arrays["windows_sec"])
     probabilities = arrays["probs"]
     totals = np.zeros((len(orders), 2, 13), dtype=np.float64)
@@ -184,7 +202,7 @@ def curves(model, dataset, arrays, pairs, orders):
         unchanged = unique[:, 3] == 0
         predicted = np.empty((len(unique), 5), dtype=np.float32)
         predicted[unchanged] = probabilities[unique[unchanged, 0] + start]
-        predicted[~unchanged] = masked_probabilities(model, rows_of_signals(dataset, start, end),
+        predicted[~unchanged] = masked_probabilities(model, rows_of_signals(dataset, start, end, device),
                                                     unique[~unchanged], FORWARD_BATCH)
         forward_count += int((~unchanged).sum())
         totals += predicted[inverse.reshape(masks.shape), classes[:, None]].sum(axis=2, dtype=np.float64)
@@ -244,7 +262,7 @@ def localization_metrics(order, gold):
     return per_record.mean(axis=0).tolist()
 
 
-def attribution_latency(label, model, tracer, dataset, selected_rows):
+def attribution_latency(label, model, tracer, dataset, selected_rows, device):
     def run(signals):
         with torch.inference_mode():
             frozen = model.forward_standardized(signals)
@@ -262,39 +280,39 @@ def attribution_latency(label, model, tracer, dataset, selected_rows):
     means = []
     for size in (1, 64):
         rows = dataset.rows[selected_rows[:size]]
-        batch = torch.from_numpy((dataset.signals[rows] - dataset.mean) / dataset.std).to("mps")
+        batch = torch.from_numpy((dataset.signals[rows] - dataset.mean) / dataset.std).to(device)
         for _ in range(WARMUP):
             run(batch)
-        torch.mps.synchronize()
+        sync_device(device)
         start = time.perf_counter()
         for _ in range(REPEATS):
             run(batch)
-            torch.mps.synchronize()
+            sync_device(device)
         means.append((time.perf_counter() - start) * 1000 / (REPEATS * size))
     return means
 
 
-def attribution_results(backbone, dataset, arrays, gold, model, thresholds, models, trace_predictions):
+def attribution_results(backbone, dataset, arrays, gold, model, thresholds, models, trace_predictions, device):
     abnormal = arrays["probs"] >= np.asarray(thresholds)
     abnormal[:, 0] = False
     pairs = np.argwhere(abnormal)
     score = {}
     matching_tracers = {OURS: models[FULL[backbone]]}
     if backbone == BACKBONES[0]:
-        score.update(rank_baselines(model, dataset, arrays["windows_sec"], abnormal | gold.any(axis=-1)))
+        score.update(rank_baselines(model, dataset, arrays["windows_sec"], abnormal | gold.any(axis=-1), device))
         score[CAUSAL] = arrays["causal_drops"]
         matching_tracers = {**{label: models[tag] for label, tag in TRACENET_METHODS.items()}, **matching_tracers}
         for label, tag in TRACENET_METHODS.items():
-            score[label] = predict_trace(models[tag], dataset, arrays)["lead_dist"]
+            score[label] = predict_trace(models[tag], dataset, arrays, device)["lead_dist"]
     score[OURS] = trace_predictions["lead_dist"]
     orders = {method: ranked(values) for method, values in score.items()}
-    avg_curves, forwards = curves(model, dataset, arrays, pairs, list(orders.values()))
+    avg_curves, forwards = curves(model, dataset, arrays, pairs, list(orders.values()), device)
     outputs = []
     latency_rows = np.random.default_rng(42).choice(len(dataset), size=64, replace=False)
     for idx, (method, order) in enumerate(orders.items()):
         del_auc, ins_auc = np.trapezoid(avg_curves[idx], dx=1 / 12, axis=1).tolist()
         loc = localization_metrics(order, gold)
-        times = attribution_latency(method, model, matching_tracers.get(method), dataset, latency_rows)
+        times = attribution_latency(method, model, matching_tracers.get(method), dataset, latency_rows, device)
         row = {"backbone": backbone, "method": method,
                **dict(zip(ATTRIBUTION_METRICS, (del_auc, ins_auc, *loc, *times), strict=True))}
         row.update(deletion_curve=avg_curves[idx, 0].tolist(), insertion_curve=avg_curves[idx, 1].tolist())
@@ -348,17 +366,17 @@ def retrieval_metrics(train, test, retrieved, test_regions, train_regions):
     return scores
 
 
-def build_indexes(backbone, train_dataset, arrays, models, scratch):
+def build_indexes(backbone, train_dataset, arrays, models, scratch, device):
     train_ids = train_dataset.metadata["ecg_id"].to_numpy()
     if not np.array_equal(train_ids, arrays["ecg_id"]):
         raise ValueError("Training embeddings are not aligned to ECG identifiers")
-    index = build_train_index(predict_trace(models[FULL[backbone]], train_dataset, arrays)["z"], train_ids,
+    index = build_train_index(predict_trace(models[FULL[backbone]], train_dataset, arrays, device)["z"], train_ids,
                               CACHE_DIR / f"faiss_{backbone}.index")
     indexes = {FULL_RETRIEVAL: index}
     if backbone == BACKBONES[0]:
         indexes[BASE_RETRIEVAL] = build_train_index(arrays["global_feat"], train_ids, scratch / "global.index")
         for label, model_name in ((METRIC, "metric_mlp_xresnet1d101"), (HARDNEG, "tracenet_xresnet1d101_wo_hardneg")):
-            indexes[label] = build_train_index(predict_trace(models[model_name], train_dataset, arrays)["z"],
+            indexes[label] = build_train_index(predict_trace(models[model_name], train_dataset, arrays, device)["z"],
                                                train_ids, scratch / f"{model_name}.index")
     return indexes
 
@@ -394,13 +412,13 @@ def evidence(backbone, train, ids, arrays, output, neighbors, similarities, thre
     }, indent=None)
 
 
-def run_retrieval(backbone, train, test, dataset, arrays, full, indexes, regions, thresholds, models):
+def run_retrieval(backbone, train, test, dataset, arrays, full, indexes, regions, thresholds, models, device):
     embeddings = {FULL_RETRIEVAL: full["z"]}
     if backbone == BACKBONES[0]:
         embeddings = {
             BASE_RETRIEVAL: arrays["global_feat"],
-            METRIC: predict_trace(models["metric_mlp_xresnet1d101"], dataset, arrays)["z"],
-            HARDNEG: predict_trace(models["tracenet_xresnet1d101_wo_hardneg"], dataset, arrays)["z"],
+            METRIC: predict_trace(models["metric_mlp_xresnet1d101"], dataset, arrays, device)["z"],
+            HARDNEG: predict_trace(models["tracenet_xresnet1d101_wo_hardneg"], dataset, arrays, device)["z"],
             **embeddings,
         }
     neighbors, full_neighbors, full_sims = {}, None, None
@@ -455,10 +473,18 @@ def write_tables(stem, rows, keys, headings, metadata, caption):
     pending.replace(base.with_suffix(".tex"))
 
 
-def describe_runtime():
-    chip = subprocess.check_output(["sysctl", "-n", "machdep.cpu.brand_string"], text=True).strip()
+def describe_runtime(device):
+    if device == "cuda":
+        chip = torch.cuda.get_device_name(0)
+    elif device == "mps":
+        try:
+            chip = subprocess.check_output(["sysctl", "-n", "machdep.cpu.brand_string"], text=True).strip()
+        except Exception:
+            chip = platform.processor() or platform.machine()
+    else:
+        chip = platform.processor() or platform.machine()
     return {"torch": str(torch.__version__), "python": platform.python_version(),
-            "chip": chip, "device": "mps", "dtype": "float32"}
+            "chip": chip, "device": device, "dtype": "float32"}
 
 
 def evaluate(scratch):
@@ -467,15 +493,14 @@ def evaluate(scratch):
         verify_lock()
         print("Fold 10 run already complete; metric and evidence files are unchanged.")
         return
-    if not torch.backends.mps.is_available():
-        raise RuntimeError("Final evaluation requires MPS")
+    device = select_device()
     torch.set_num_threads(2)
     if LOCK.exists():
         verify_lock()
-    models = {name: load_model(name, "mps")[0] for name in VARIANTS}
+    models = {name: load_model(name, device)[0] for name in VARIANTS}
     train_archive = {name: cache_arrays(name, "train") for name in BACKBONES}
     val_archive = {name: cache_arrays(name, "val") for name in BACKBONES}
-    runtime = describe_runtime()
+    runtime = describe_runtime(device)
     if not LOCK.exists():
         write_json(LOCK, {
             "locked_at": datetime.now(timezone.utc).isoformat(),
@@ -486,12 +511,12 @@ def evaluate(scratch):
     lock = verify_lock()
     if lock["runtime"] != runtime:
         raise ValueError("Final-run runtime differs from the sealed runtime")
-    print(f"All eight weight files locked at {lock['locked_at']}", flush=True)
+    print(f"All eight weight files locked at {lock['locked_at']} on {runtime['chip']} ({device})", flush=True)
     columns = {"ecg_id", "report", "scp_diagnostic_codes", "patient_id", "strat_fold",
                "benchmark_eligible", "signal_index", "sha256_100hz", "sha256_500hz_dat", *SUPERCLASSES}
     include = lambda col: col in columns or SUBCLASS_COLUMNS(col)
     train_dataset = PTBXLDataset("train", columns=include)
-    indexes = {name: build_indexes(name, train_dataset, train_archive[name], models, scratch) for name in BACKBONES}
+    indexes = {name: build_indexes(name, train_dataset, train_archive[name], models, scratch, device) for name in BACKBONES}
     print("Both Train-only indexes saved", flush=True)
 
     first_access = FINAL_RUN / "fold10_first_access.json"
@@ -523,22 +548,22 @@ def evaluate(scratch):
             state = json.loads(state_path.read_text())
         else:
             cache = import_module("scripts.02_cache_causal_targets")
-            cache.cache_split(backbone, "test", FORWARD_BATCH, RECORD_BATCH, committed_test=True)
+            cache.cache_split(backbone, "test", FORWARD_BATCH, RECORD_BATCH, committed_test=True, device=device)
             test_arrays = cache_arrays(backbone, "test")
             if not np.array_equal(test_arrays["ecg_id"], ids) or not (test_arrays["strat_fold"] == 10).all():
                 raise ValueError("Fold 10 identity mismatch")
             publish_full_caches(backbone, {
                 "train": train_archive[backbone], "val": val_archive[backbone], "test": test_arrays,
             })
-            model, checkpoint = load_frozen_checkpoint(frozen_path(backbone), "mps")
+            model, checkpoint = load_frozen_checkpoint(frozen_path(backbone), device)
             thresholds = checkpoint["thresholds"]
-            full = predict_trace(models[FULL[backbone]], test_dataset, test_arrays)
+            full = predict_trace(models[FULL[backbone]], test_dataset, test_arrays, device)
             retrieval_rows = run_retrieval(
                 backbone, train, test, test_dataset, test_arrays, full, indexes[backbone],
-                (test_regions, train_regions), thresholds, models,
+                (test_regions, train_regions), thresholds, models, device,
             )
             attribution_rows, counts = attribution_results(
-                backbone, test_dataset, test_arrays, gold, model, thresholds, models, full,
+                backbone, test_dataset, test_arrays, gold, model, thresholds, models, full, device,
             )
             state = {"attribution": attribution_rows, "retrieval": retrieval_rows, "counts": counts}
             write_json(state_path, state)
@@ -553,7 +578,7 @@ def evaluate(scratch):
             "curves": "Macro-average over locked predicted-positive abnormal pairs, raw probabilities, normalized trapezoids.",
             "localization": "Union of mapped lead sets per ground-truth superclass, average classes within each localized record.",
             "gradients": "Logit gradient with L1 time reduction and 16 IG midpoints. Window IG keeps the outside signal intact.",
-            "latency": "All five class attributions including frozen forward, standardized inputs already on MPS, CPU result.",
+            "latency": f"All five class attributions including frozen forward, standardized inputs already on {device.upper()}, CPU result.",
             "latency_warmup": WARMUP, "latency_repeats": REPEATS, "latency_seed": 42,
         },
     }, "Fold 10 lead attribution. Latency is milliseconds per ECG at batch sizes 1 and 64.")
@@ -575,7 +600,8 @@ def evaluate(scratch):
 def main():
     FINAL_RUN.mkdir(exist_ok=True)
     with (FINAL_RUN / "process.lock").open("a") as guard:
-        fcntl.flock(guard, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if fcntl is not None:
+            fcntl.flock(guard, fcntl.LOCK_EX | fcntl.LOCK_NB)
         with TemporaryDirectory(dir=FINAL_RUN, prefix="indexes-") as scratch:
             evaluate(Path(scratch))
 

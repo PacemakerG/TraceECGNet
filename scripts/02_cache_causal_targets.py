@@ -17,8 +17,16 @@ from src.evaluation import load_frozen_checkpoint
 from src.phase1_models import verify_lock
 
 
+def select_device():
+    if torch.cuda.is_available():
+        return "cuda"
+    if torch.backends.mps.is_available():
+        return "mps"
+    return "cpu"
+
+
 @torch.inference_mode()
-def cache_split(name, split, forward_batch, record_batch, *, committed_test=False):
+def cache_split(name, split, forward_batch, record_batch, *, committed_test=False, device=None):
     if split == "test" and not committed_test:
         raise ValueError("Fold 10 can only be cached during the locked final evaluation")
     if split == "test":
@@ -37,13 +45,14 @@ def cache_split(name, split, forward_batch, record_batch, *, committed_test=Fals
                 if any(not np.array_equal(archive[key], val) for key, val in identity.items()):
                     raise ValueError(f"Cache identity mismatch: {path}")
         return
-    model, _ = load_frozen_checkpoint(frozen_path(name), "mps")
+    device = device or select_device()
+    model, _ = load_frozen_checkpoint(frozen_path(name), device)
     collected = {key: [] for key in (*FROZEN_KEYS, "causal_drops", "windows_sec")}
     start_time = time.perf_counter()
     forwards = 0
     for start in range(0, len(ids), record_batch):
         rows = dataset.rows[start:start + record_batch]
-        signals = torch.from_numpy((dataset.signals[rows] - dataset.mean) / dataset.std).to("mps")
+        signals = torch.from_numpy((dataset.signals[rows] - dataset.mean) / dataset.std).to(device)
         outputs = {key: val.cpu().numpy() for key, val in model.forward_standardized(signals).items()}
         windows = physical_windows(outputs["class_temporal_map"])
         drops, count = causal_drops(model, signals, outputs["probs"], windows, forward_batch)
@@ -67,15 +76,18 @@ def main():
     parser.add_argument("--backbone", choices=BACKBONES)
     parser.add_argument("--forward-batch", type=int, default=128)
     parser.add_argument("--record-batch", type=int, default=64)
+    parser.add_argument("--device", choices=("cuda", "mps", "cpu"), default=select_device())
     args = parser.parse_args()
-    if not torch.backends.mps.is_available():
+    if args.device == "cuda" and not torch.cuda.is_available():
+        parser.error("CUDA is unavailable")
+    if args.device == "mps" and not torch.backends.mps.is_available():
         parser.error("MPS is unavailable")
     if min(args.forward_batch, args.record_batch) < 1:
         parser.error("Batch sizes must be positive")
     torch.set_num_threads(2)
     for name in (args.backbone,) if args.backbone else BACKBONES:
         for split in ("train", "val"):
-            cache_split(name, split, args.forward_batch, args.record_batch)
+            cache_split(name, split, args.forward_batch, args.record_batch, device=args.device)
 
 
 if __name__ == "__main__":

@@ -23,8 +23,17 @@ SEED = 42
 LAMBDA_CON = 0.25
 
 
+def select_device():
+    if torch.cuda.is_available():
+        return "cuda"
+    if torch.backends.mps.is_available():
+        return "mps"
+    return "cpu"
+
+
 class TrainingSplit:
-    def __init__(self, name, split, subclasses=None, vocabulary=None):
+    def __init__(self, name, split, subclasses=None, vocabulary=None, device="cuda"):
+        self.device = device
         if split not in ("train", "val"):
             raise ValueError("Training only supports Folds 1–9")
         dataset = PTBXLDataset(
@@ -50,16 +59,16 @@ class TrainingSplit:
         self.vocabulary = vocabulary
         self.code_parents = torch.tensor(
             [[float(parent == cls) for cls in SUPERCLASSES[1:]] for parent in vocabulary.values()],
-            device="mps",
+            device=device,
         )
         signals = (dataset.signals[dataset.rows] - dataset.mean) / dataset.std
         self.tensors = {
-            "signals": torch.from_numpy(signals).to("mps"),
-            "labels": torch.from_numpy(dataset.targets).to("mps"),
-            "subclasses": torch.tensor(metadata[subclasses].to_numpy(), dtype=torch.float32, device="mps"),
+            "signals": torch.from_numpy(signals).to(device),
+            "labels": torch.from_numpy(dataset.targets).to(device),
+            "subclasses": torch.tensor(metadata[subclasses].to_numpy(), dtype=torch.float32, device=device),
             "codes": torch.tensor(
                 [[code in active for code in vocabulary] for active in raw_codes],
-                dtype=torch.float32, device="mps",
+                dtype=torch.float32, device=device,
             ),
         }
         for path, keys in zip(cache_paths(name, split), (
@@ -70,18 +79,18 @@ class TrainingSplit:
                         or not np.array_equal(archive["strat_fold"], metadata["strat_fold"])
                         or archive["backbone_sha256"].item() != file_hash(frozen_path(name))):
                     raise ValueError(f"Cache identity mismatch: {path}")
-                self.tensors.update({key: torch.from_numpy(archive[key]).to("mps") for key in keys})
+                self.tensors.update({key: torch.from_numpy(archive[key]).to(device) for key in keys})
 
     def batches(self, size, generator=None):
         order = torch.arange(self.count) if generator is None else torch.randperm(self.count, generator=generator)
-        for indices in order.to("mps").split(size):
+        for indices in order.to(self.device).split(size):
             yield {key: value.index_select(0, indices) for key, value in self.tensors.items()}
 
 
 def run_epoch(model, data, args, options, thresholds, generator=None, optimizer=None):
     lambda_causal, lambda_sub, hard_weight = options
     model.train(optimizer is not None)
-    sums = torch.zeros(4, device="mps")
+    sums = torch.zeros(4, device=data.device)
     for batch in data.batches(args.batch_size, generator):
         if optimizer is not None:
             optimizer.zero_grad(set_to_none=True)
@@ -111,13 +120,16 @@ def fit(name, args, train, val):
     random.seed(SEED)
     np.random.seed(SEED)
     torch.manual_seed(SEED)
-    torch.mps.manual_seed(SEED)
+    if args.device == "cuda":
+        torch.cuda.manual_seed_all(SEED)
+    elif args.device == "mps":
+        torch.mps.manual_seed(SEED)
     generator = torch.Generator().manual_seed(SEED)
     backbone, *options = VARIANTS[name]
     frozen = torch.load(frozen_path(backbone), map_location="cpu", weights_only=True)
-    thresholds = torch.tensor(frozen["thresholds"], device="mps")
+    thresholds = torch.tensor(frozen["thresholds"], device=args.device)
     global_dim = train.tensors["global_feat"].shape[1]
-    model = build_model(name, global_dim, len(train.subclasses)).to("mps")
+    model = build_model(name, global_dim, len(train.subclasses)).to(args.device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.01)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, args.epochs, eta_min=1e-5)
     path = model_path(name)
@@ -150,7 +162,7 @@ def fit(name, args, train, val):
         "loss_options": options, "lambda_con": LAMBDA_CON, "temperature": 0.07,
         "fit_folds": list(range(1, 9)), "selection_fold": 9, "fit_records": train.count,
         "selection_records": val.count, "best_epoch": best_epoch, "history": history,
-        "seed": SEED, "device": "mps", "parameters": parameters, "options": vars(args),
+        "seed": SEED, "device": args.device, "parameters": parameters, "options": vars(args),
     }
     path.parent.mkdir(exist_ok=True)
     pending = path.with_suffix(".tmp.pt")
@@ -162,6 +174,7 @@ def fit(name, args, train, val):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", choices=tuple(VARIANTS))
+    parser.add_argument("--device", choices=("cuda", "mps", "cpu"), default=select_device())
     parser.add_argument("--batch-size", type=int, default=256)
     parser.add_argument("--epochs", type=int, default=20)
     parser.add_argument("--patience", type=int, default=5)
@@ -169,15 +182,19 @@ def main():
     args = parser.parse_args()
     if LOCK.exists():
         parser.error("Phase 1 model weights have already been locked")
-    if not torch.backends.mps.is_available() or min(args.batch_size, args.epochs, args.patience) < 1 or args.lr <= 0:
-        parser.error("MPS and positive training options are required")
+    if args.device == "cuda" and not torch.cuda.is_available():
+        parser.error("CUDA is unavailable")
+    if args.device == "mps" and not torch.backends.mps.is_available():
+        parser.error("MPS is unavailable")
+    if min(args.batch_size, args.epochs, args.patience) < 1 or args.lr <= 0:
+        parser.error("Positive training options are required")
     torch.set_num_threads(2)
     current = None
     for name in (args.model,) if args.model else VARIANTS:
         backbone = VARIANTS[name][0]
         if backbone != current:
-            train = TrainingSplit(backbone, "train")
-            val = TrainingSplit(backbone, "val", train.subclasses, train.vocabulary)
+            train = TrainingSplit(backbone, "train", device=args.device)
+            val = TrainingSplit(backbone, "val", train.subclasses, train.vocabulary, device=args.device)
             current = backbone
         fit(name, args, train, val)
 

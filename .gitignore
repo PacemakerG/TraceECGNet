@@ -28,3 +28,15 @@ paper/*.out
 paper/*.bbl
 paper/*.blg
 paper/*.synctex.gz
+paper_tvc/*.aux
+paper_tvc/*.log
+paper_tvc/*.out
+paper_tvc/*.bbl
+paper_tvc/*.blg
+paper_tvc/*.synctex.gz
+
+# Office temporary lock files
+~$*.pptx
+~$*.docx
+~$*.xlsx
+
