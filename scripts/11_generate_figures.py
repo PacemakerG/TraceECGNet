@@ -118,8 +118,11 @@ def generate_fig1():
 
     cross_base = t2_base['same_superclass_cross_territory_confusion_at_3'] * 100
     cross_tn = t2_tn['same_superclass_cross_territory_confusion_at_3'] * 100
+    rel_drop = (1.0 - cross_tn / cross_base) * 100
     p3_ig = t1_ig['precision_at_3'] * 100
     p3_tn = t1_tn['precision_at_3'] * 100
+    ms_ig_b1 = t1_ig['ms_per_sample_batch_1']
+    ms_tn_b64 = t1_tn['ms_per_sample_batch_64']
 
     hr_g2_h = t3['groups']['G2']['lead_hallucination_rate'] * 100
     hr_g7_h = t3['groups']['G7']['lead_hallucination_rate'] * 100
@@ -156,7 +159,7 @@ def generate_fig1():
             fontsize=7.6, fontweight='bold', color=CRIMSON, va='center')
     ax.text(3.6, 39.2,
             f'First conv mixes all 12 leads → spatial lead identity is lost.\n'
-            f'Post-hoc Input×Grad is noisy (Anatomical P@3 = {p3_ig:.1f}%, 29.7 ms).',
+            f'Post-hoc Input×Grad is noisy (Anatomical P@3 = {p3_ig:.1f}%, {ms_ig_b1:.1f} ms).',
             fontsize=6.9, color=SLATE, va='center', linespacing=1.38)
 
     _arrow(ax, 25.2, 35.4, 25.2, 31.8, color=CRIMSON, lw=1.4)
@@ -186,7 +189,7 @@ def generate_fig1():
             fontsize=7.6, fontweight='bold', color=NAVY, va='center')
     ax.text(57.2, 39.2,
             f'Lead-isolated stem + causal occlusion distillation + subclass head:\n'
-            f'Anatomical P@3 = {p3_tn:.1f}% (+{p3_tn - p3_ig:.1f} pts), batch latency 0.70 ms.',
+            f'Anatomical P@3 = {p3_tn:.1f}% (+{p3_tn - p3_ig:.1f} pts), batch latency {ms_tn_b64:.2f} ms.',
             fontsize=6.9, color=SLATE, va='center', linespacing=1.38)
 
     _arrow(ax, 78.8, 35.4, 78.8, 31.8, color=EMERALD, lw=1.4)
@@ -195,7 +198,7 @@ def generate_fig1():
     ax.text(57.2, 29.4, '2. Hard-Neg Signal RAG + 500 Hz Soft-Gated Morph. Probe',
             fontsize=7.6, fontweight='bold', color=NAVY, va='center')
     ax.text(57.2, 24.4,
-            f'128-d hard-neg FAISS cuts cross-territory error to {cross_tn:.2f}% (−74.9%).\n'
+            f'128-d hard-neg FAISS cuts cross-territory error to {cross_tn:.2f}% (−{rel_drop:.1f}%).\n'
             f'Physical [t_start, t_end] slices 500 Hz ST/T/QRS with gate q ≥ 0.7.',
             fontsize=6.9, color=SLATE, va='center', linespacing=1.38)
 
@@ -216,7 +219,7 @@ def generate_fig1():
     # ---- Bottom Quantitative Comparison Strip ----
     gs_bot = gs[1].subgridspec(1, 3, wspace=0.28)
     metrics_bar = [
-        ('Cross-Territory RAG Error@3 (↓)', ['Frozen FAISS', 'TraceNet 128-d'], [cross_base, cross_tn], 21.5, '−74.9%'),
+        ('Cross-Territory RAG Error@3 (↓)', ['Frozen FAISS', 'TraceNet 128-d'], [cross_base, cross_tn], 23.0, f'−{rel_drop:.1f}%'),
         ('External Lead Hallucination (↓)', ['G2 (Input×Grad)', 'G7 (TraceECG)'], [hr_g2_h, hr_g7_h], 56.0, '−5.7 pts'),
         ('High-Conf. Polarity Fidelity (↑)', ['DeepSeek G2', 'TraceECG G7*'], [mf_g2_ds, mf_g7_h], 122.0, '+67.6 pts'),
     ]

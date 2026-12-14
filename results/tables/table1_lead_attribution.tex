@@ -7,14 +7,14 @@
 \hline
 Backbone & Method & Deletion AUC & Insertion AUC & P@3 & R@4 & Hit@3 & ms (1) & ms (64) \\
 \hline
-xresnet1d101 & 1D Input$\times$Grad (Grad-CAM proxy) & 0.6838 & 0.7002 & 0.4819 & 0.3880 & 0.8113 & 29.6526 & 5.7236 \\
-xresnet1d101 & Vanilla IG (16-step) & 0.6841 & 0.6995 & 0.4689 & 0.3823 & 0.8029 & 102.8442 & 83.3794 \\
-xresnet1d101 & Window-Gated IG (16-step) & 0.6836 & 0.7000 & 0.4777 & 0.3829 & 0.8062 & 103.1646 & 104.3845 \\
-xresnet1d101 & Pure Window Causal Ablation & 0.6632 & 0.7208 & 0.5117 & 0.4024 & 0.8835 & 39.4741 & 29.6061 \\
-xresnet1d101 & TraceNet w/o L\_sub & 0.6710 & 0.7118 & 0.5346 & 0.4076 & 0.8656 & 11.2061 & 0.6620 \\
-xresnet1d101 & TraceNet w/o L\_causal & 0.6920 & 0.6907 & 0.4764 & 0.3740 & 0.8601 & 11.3876 & 0.6054 \\
-xresnet1d101 & TraceNet (Ours Full) & 0.6702 & 0.7121 & 0.5498 & 0.4121 & 0.8886 & 12.2357 & 0.6985 \\
-inception1d & TraceNet (Ours Full) & 0.6415 & 0.6920 & 0.5782 & 0.4485 & 0.8992 & 4.2296 & 0.8191 \\
+xresnet1d101 & 1D Input$\times$Grad (Grad-CAM proxy) & 0.7248 & 0.7435 & 0.4896 & 0.3910 & 0.8189 & 43.4687 & 2.6417 \\
+xresnet1d101 & Vanilla IG (16-step) & 0.7252 & 0.7426 & 0.4929 & 0.3947 & 0.8206 & 77.8333 & 39.0338 \\
+xresnet1d101 & Window-Gated IG (16-step) & 0.7244 & 0.7433 & 0.4790 & 0.3912 & 0.8077 & 76.9622 & 39.2330 \\
+xresnet1d101 & Pure Window Causal Ablation & 0.7063 & 0.7608 & 0.5145 & 0.4024 & 0.8759 & 29.5237 & 6.0898 \\
+xresnet1d101 & TraceNet w/o L\_sub & 0.7127 & 0.7551 & 0.5247 & 0.4037 & 0.8580 & 16.2615 & 0.2473 \\
+xresnet1d101 & TraceNet w/o L\_causal & 0.7338 & 0.7343 & 0.4576 & 0.3651 & 0.8279 & 15.5582 & 0.2579 \\
+xresnet1d101 & TraceNet (Ours Full) & 0.7121 & 0.7553 & 0.5410 & 0.4176 & 0.8822 & 15.0703 & 0.2477 \\
+inception1d & TraceNet (Ours Full) & 0.6563 & 0.7067 & 0.5701 & 0.4409 & 0.8884 & 4.6248 & 0.1053 \\
 \hline
 \end{tabular}
 \end{table*}
