@@ -864,7 +864,9 @@ FUNCTION {find.integer}
       and
     }
     { t #1 #1 substring$ 's :=
-      s is.num 
+      s is.num
+      s "e" =
+      or
         {#1 'int :=}
         { t #2 global.max$ substring$ 't := }
       if$
@@ -1280,6 +1282,8 @@ FUNCTION {clearpage}
     {
       t #1 #1 substring$ 's :=
       s is.num not
+      s "e" = not
+      and
         'skip$
         {	l  s * 'l := 	}
       if$
@@ -1296,6 +1300,8 @@ FUNCTION {do.pages}
     {t empty$ not}
     { t #1 #1 substring$  's :=
       s is.num not
+      s "e" = not
+      and
       s "," = not
       and
         { "" j = 
